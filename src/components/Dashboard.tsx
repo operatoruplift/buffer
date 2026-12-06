@@ -651,6 +651,7 @@ export default function Dashboard({
             </span>
           </Link>
           <div className="header-actions">
+            <Link className="button subtle" href="/app/funding">Funding</Link>
             <AccountPanel report={snapshot && scenario && !disabled ? createReport(snapshot, scenario) : null} />
             <button
               className="button subtle method-button"
@@ -675,6 +676,7 @@ export default function Dashboard({
             <div className="workspace-heading-context"><div className="eyebrow">YOUR WORKSPACE</div><span className={`mode ${mode}`}><i />{mode === "sample" ? "Demo mode" : "Live mode"}</span></div>
             <h1 tabIndex={-1}>A little more perspective.</h1>
             <p>Your positions today. A clearer view of a market move.</p>
+            <p className="funding-entry"><Link href="/app/funding">Open funding and liquidations</Link><span>Live hourly rates for Velocity markets, and recent liquidation prints.</span></p>
           </div>
           <div className="workspace-actions">
             <a className="button account-launch" href="#app-account" onClick={(event) => {

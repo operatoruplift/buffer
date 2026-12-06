@@ -1,0 +1,159 @@
+.intro {
+  max-width: 680px;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin: 22px 0 18px;
+}
+.stamp {
+  color: var(--muted);
+  font-size: 12px;
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text);
+}
+.hint,
+.note,
+.detail {
+  color: var(--muted);
+  font-size: 12px;
+}
+.hint {
+  margin: -8px 0 16px;
+}
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.sources li {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11px;
+  background: #fff;
+}
+.sources li[data-state="unavailable"] {
+  color: var(--amber);
+  border-color: #ead7b0;
+  background: #fffaf1;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.stats strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.caption {
+  caption-side: bottom;
+  padding: 10px 12px 12px;
+  text-align: left;
+  color: var(--muted);
+  font-size: 11px;
+}
+.scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 920px;
+}
+.table th,
+.table td {
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.table th {
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--muted);
+  background: #fbfcfe;
+}
+.market {
+  position: sticky;
+  left: 0;
+  background: #fff;
+  min-width: 108px;
+}
+.table th.market {
+  background: #fbfcfe;
+  z-index: 1;
+}
+.market strong {
+  display: block;
+  font-size: 13px;
+}
+.market span,
+.sub {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.pay-long {
+  color: var(--red);
+}
+.pay-short {
+  color: var(--teal);
+}
+.pay-flat {
+  color: var(--text);
+}
+.rate {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.section {
+  margin-top: 34px;
+}
+.section h2 {
+  margin-bottom: 8px;
+}
+.method {
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.method summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.method li {
+  margin: 8px 0;
+}
+.alert {
+  margin: 12px 0;
+  color: var(--red);
+}
+.empty {
+  padding: 18px;
+  color: var(--muted);
+}
+.link {
+  color: var(--blue);
+  font-weight: 600;
+}

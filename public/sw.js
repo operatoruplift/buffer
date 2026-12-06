@@ -42,7 +42,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   // Only public entry points receive a deterministic fallback, never cached live HTML.
-  if (request.mode === 'navigate' && ['/', '/app', '/app/'].includes(url.pathname)) {
+  if (request.mode === 'navigate' && ['/', '/app', '/app/', '/app/funding', '/app/funding/'].includes(url.pathname)) {
     event.respondWith((async () => {
       try {
         return await fetch(request, { cache: 'no-store' });
