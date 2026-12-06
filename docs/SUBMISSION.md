@@ -4,6 +4,18 @@
 
 [Website](https://bufferonsolana.vercel.app) · [Interactive app](https://bufferonsolana.vercel.app/app) · [Demo and films](https://bufferonsolana.vercel.app/demo) · [Public GitHub repository](https://github.com/operatoruplift/buffer)
 
+## built during the december 2026 hackathon
+
+the work below was added during the solana foundation perps and prediction markets hackathon, 1 december 2026 through 8 december 2026. the rest of this draft describes the product as it stood before this window. the price scenario still leaves funding out. this board is the new piece.
+
+what is new:
+
+- a public funding and liquidation board at [/app/funding](https://bufferonsolana.vercel.app/app/funding). it reads live hourly funding for the velocity perpetual markets from velocity, pacifica, and phoenix, and shows hyperliquid as a labeled reference that does not settle on solana. a positive percent means longs pay shorts for that hour. the 8 hour figure is only the hourly percent times 8, and it is labeled as a restatement. recent public velocity liquidation prints sit under the table. a missing source stays unavailable and is never filled with a sample number.
+- tests: vitest covers the join, the unit conversions, and fail closed parsing. playwright covers the page on desktop and mobile with a mocked board, including the case where the read fails. a local production check on 6 december 2026 loaded live prints for sol, btc, eth, hype, and zec, with all five sources ready.
+- screenshots from that check: [desktop](hackathon/funding-desktop.png), [mobile](hackathon/funding-mobile.png), [method](hackathon/funding-method.png), and [8 hour restatement](hackathon/funding-eight-hour.png). the same files are under `docs/hackathon` in the repository.
+
+commit: `44e79d0d010e21766611b62b1acf9a71b56b2942`
+
 ## Short description
 
 Buffer makes Solana perpetual positions easier to understand with read-only price scenarios, explicit coverage, an editable sample portfolio, and dated reports on mobile and desktop.

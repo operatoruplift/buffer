@@ -124,6 +124,10 @@ svg {
   align-items: center;
   gap: 24px;
 }
+.header-actions a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 700;
+}
 .mode {
   font-size: 11px;
   display: flex;
@@ -204,6 +208,14 @@ svg {
   color: var(--muted);
   margin-top: 8px;
   font-size: 13px;
+}
+.funding-entry {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.funding-entry a {
+  font-weight: 650;
+  margin-right: 8px;
 }
 .readonly {
   display: flex;
