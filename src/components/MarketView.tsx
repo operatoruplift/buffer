@@ -19,6 +19,7 @@ function symbolOf(name: string): string {
 export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) {
   const [data, setData] = useState<MarketData | null>(null);
   const [failed, setFailed] = useState(false);
+  const [discoverOpen, setDiscoverOpen] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -53,7 +54,27 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
         </div>}
         <div className="buffer-market-tail">
           <div className="buffer-market-fade" aria-hidden="true" />
-          <a className="buffer-market-discover" href="/app">Discover new prediction markets <Icon name="arrow" size={14} /></a>
+          <button type="button" className="buffer-market-discover" aria-expanded={discoverOpen} onClick={() => setDiscoverOpen((open) => !open)}>Discover new prediction markets <Icon name="arrow" size={14} /></button>
+          {discoverOpen && <div className="buffer-market-cards" role="list">
+            <article className="buffer-market-card" role="listitem">
+              <span className="buffer-market-card-kicker">Prediction</span>
+              <h4>ETH closes above $4k this month?</h4>
+              <div className="buffer-market-card-bar" aria-hidden="true"><span style={{ width: '64%' }} /></div>
+              <small>64% implied · settles on the Supra read</small>
+            </article>
+            <article className="buffer-market-card" role="listitem">
+              <span className="buffer-market-card-kicker">Prediction</span>
+              <h4>BTC dominance under 55% by Friday?</h4>
+              <div className="buffer-market-card-bar" aria-hidden="true"><span style={{ width: '41%' }} /></div>
+              <small>41% implied · one source per leg</small>
+            </article>
+            <article className="buffer-market-card" role="listitem">
+              <span className="buffer-market-card-kicker">Prediction</span>
+              <h4>SOL higher at the weekly close?</h4>
+              <div className="buffer-market-card-bar" aria-hidden="true"><span style={{ width: '57%' }} /></div>
+              <small>57% implied · every number traceable</small>
+            </article>
+          </div>}
         </div>
         <div className="buffer-market-bento" aria-label="Market summary">
           <div className="buffer-bento-tile buffer-bento-lead">
