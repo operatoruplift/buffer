@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Toaster } from 'sonner';
 import AuthForm from '@/components/AuthForm';
+import { Brand } from '@/components/Brand';
 import './utilities.css';
 export const metadata = { title: 'Sign in — Buffer', robots: { index: false, follow: true } };
 export default async function AuthPage({ searchParams }: { searchParams: Promise<{ mode?: string }> }) {

@@ -18,6 +18,6 @@
 @keyframes slide-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
 @keyframes link-in { from { transform: translateX(18px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 .sheet[data-motion-paused=true], .sheet[data-motion-paused=true] nav a { animation: none; }
-@media (max-width: 800px) { .opener { display: block; } }
+@media (max-width: 800px) { .opener { display: block; height: auto; align-self: stretch; margin: 0; padding: 0 13px; background: #fff; border: 1px solid #e5e7eb; border-left: 0; border-radius: 0; } }
 @media (prefers-reduced-motion: reduce) { .sheet[open], .sheet[open] nav a { animation: none; } }
 @media (max-height: 450px) { .top { margin-bottom: 15px; } .sheet nav { gap: 0; } .sheet > p { margin-top: 16px; } }
