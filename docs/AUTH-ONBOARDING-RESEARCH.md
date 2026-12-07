@@ -39,6 +39,25 @@ Where evidence is thin (Perpal's exact auth method, Bench's post-sign-in steps),
 - Progress survives reloads; signed-in people skip the flow after the first completion.
 - Copy says read-only once per screen, and fixture numbers stay labelled.
 
+## From the actual code: Fourcast
+
+Repo: `github.com/thisyearnofear/fourcast` (public, MIT), read through the GitHub API.
+
+- **`app/components/WalletConnect.js`** is the single source of truth for wallet connections. EVM via `wagmi` + ConnectKit, Solana via `@solana/connector/react`, Canton via its own context. One EVM wallet covers both Arc (USDC settlement) and Polygon (Polymarket/Kalshi orders).
+- **`hooks/useWalletAuth.js` + `services/walletAuth.js`** implement sign-once wallet auth for user-scoped API calls:
+  - The client signs one canonical message: `Fourcast: authenticate <address> at <issuedAt>`.
+  - `{address, issuedAt, signature}` is cached in `localStorage` per address and sent as `x-fourcast-address`, `x-fourcast-issued-at`, `x-fourcast-signature`.
+  - The server verifies statelessly with viem `verifyMessage`; there is no session store.
+  - Tokens last 7 days and refresh a day early, allow 5 minutes of clock skew, and are EOA-only (no ERC-1271).
+- **`KalshiLoginModal` + `app/api/kalshi/login`** handle exchange login separately from wallet auth.
+- The landing page is search-first (`SearchLanding`), so nothing is gated behind auth; docs require a wallet only for the on-chain subscribe step.
+
+What to copy for Buffer: one shared wallet component, a canonical human-readable signature message cached client-side and verified statelessly server-side, and no auth before the first useful screen.
+
+## The other projects
+
+Bench, Perpal, DepositScope and CrowdBrain returned no public application repository through the GitHub search API (only landing-page clones or unrelated repos with the same name), so their onboarding could not be verified from source. The public-surface notes above stand, marked as observed.
+
 ## Sources
 
 - https://blog.colosseum.com/announcing-the-winners-of-the-solana-frontier-hackathon/
