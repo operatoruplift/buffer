@@ -20,7 +20,8 @@ function contentSecurityPolicy(): string {
   return [
     "default-src 'self'",
     // Next.js ships an inline bootstrap script; styles are inlined by the build.
-    "script-src 'self' 'unsafe-inline'",
+    // React's dev mode uses eval() for debugging, so development alone allows it.
+    `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "media-src 'self'",
