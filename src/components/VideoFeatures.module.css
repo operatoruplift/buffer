@@ -139,5 +139,6 @@
 
 :global(html[data-theme="dark"]) .section { background: #07090d; color: #e8eef6; }
 :global(html[data-theme="dark"]) .heading > p,
-:global(html[data-theme="dark"]) .sectionNote,
-:global(html[data-theme="dark"]) .cardCopy > p { color: #a9b6c8; }
+:global(html[data-theme="dark"]) .sectionNote { color: #a9b6c8; }
+/* Feature cards keep their light artwork, so the type on them stays dark. */
+:global(html[data-theme="dark"]) .card { color: #232727; }
