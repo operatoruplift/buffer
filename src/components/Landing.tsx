@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { flip, offset, shift, useFloating } from "@floating-ui/react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Icon, Mark } from "@/components/Icons";
 import { Brand } from "@/components/Brand";
 import { TokenIcon } from "@/components/TokenIcon";
@@ -102,17 +101,23 @@ const questions = [
 export default function Landing() {
   const { paused: motionPaused, reducedMotion, toggleMotion } = useMotionPreference();
   const [shock, setShock] = useState(-10);
-  const [navMenuOpen, setNavMenuOpen] = useState(false);
+  const [section, setSection] = useState('');
   const siteRef = useRef<HTMLDivElement>(null);
-  const navCloseTimer = useRef<number | null>(null);
-  const openNavMenu = () => { if (navCloseTimer.current) { window.clearTimeout(navCloseTimer.current); navCloseTimer.current = null; } setNavMenuOpen(true); };
-  const closeNavMenuSoon = () => {
-    if (navCloseTimer.current) window.clearTimeout(navCloseTimer.current);
-    navCloseTimer.current = window.setTimeout(() => { setNavMenuOpen(false); navCloseTimer.current = null; }, 180);
-  };
-  const { refs: navRefs, floatingStyles: navFloatingStyles } = useFloating({ open: navMenuOpen, onOpenChange: setNavMenuOpen, placement: 'bottom-start', middleware: [offset(8), flip(), shift({ padding: 8 })] });
-  const setNavReference = navRefs.setReference;
-  const setNavFloating = navRefs.setFloating;
+  useEffect(() => {
+    if (typeof IntersectionObserver !== 'function') return;
+    const ids = ['features', 'method', 'install'];
+    const nodes = ids.flatMap((id) => {
+      const node = document.getElementById(id);
+      return node ? [node] : [];
+    });
+    if (!nodes.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setSection(visible.target.id);
+    }, { rootMargin: '-40% 0px -45% 0px', threshold: [0.15, 0.4] });
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
   const [scenarioBoardOpen, setScenarioBoardOpen] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
   useLandingMotion(siteRef, motionPaused, reducedMotion);
@@ -194,22 +199,15 @@ export default function Landing() {
       <header className="buffer-nav">
         <nav className="buffer-nav-links" aria-label="Main navigation">
           <Link href="/" aria-label="Buffer home"><Brand /></Link>
-          <div onMouseEnter={openNavMenu} onMouseLeave={closeNavMenuSoon}>
-            {/* eslint-disable-next-line react-hooks/refs -- Floating UI callback ref, not ref.current */}
-            <button ref={setNavReference} type="button" className="buffer-nav-features" aria-expanded={navMenuOpen} aria-haspopup="true" onClick={() => setNavMenuOpen((open) => !open)}>Features <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-            {/* eslint-disable-next-line react-hooks/refs -- Floating UI callback ref, not ref.current */}
-            {navMenuOpen && <div ref={setNavFloating} style={navFloatingStyles} className="buffer-nav-menu" role="menu">
-              <Link href="/app" role="menuitem"><Icon name="wallet" size={15} /> Open Buffer</Link>
-              <Link href="/demo" role="menuitem"><Icon name="arrow" size={15} /> Watch the demo</Link>
-              <Link href="/brand-kit" role="menuitem"><Icon name="external" size={15} /> Brand kit</Link>
-              <a href="https://github.com/operatoruplift/buffer" target="_blank" rel="noreferrer" role="menuitem"><Icon name="external" size={15} /> Source on GitHub</a>
-            </div>}
-          </div>
-          <Link href="/demo">Demo</Link><a href="#method">How it works</a><a href="#install">Get the app</a>
+          <a href="#features" aria-current={section === 'features' ? 'true' : undefined}>Features</a>
+          <a href="#method" aria-current={section === 'method' ? 'true' : undefined}>How it works</a>
+          <Link href="/demo">Demo</Link>
+          <a href="#install" aria-current={section === 'install' ? 'true' : undefined}>Get the app</a>
         </nav>
         <div className="buffer-nav-actions">
           <ThemeToggle />
-          <Link className="buffer-signin" href="/auth">Sign in</Link><Link className="buffer-nav-open" href="/app">Sign Up <Icon name="arrow" size={15} /></Link>
+          <Link className="buffer-signin" href="/auth">Sign in</Link>
+          <Link className="buffer-nav-open" href="/app">Open Buffer <Icon name="arrow" size={15} /></Link>
         </div>
         <MobileNavigation />
       </header>

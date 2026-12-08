@@ -47,7 +47,7 @@ export function MobileNavigation() {
       }}
       onCancel={event => { event.preventDefault(); close(); }}
       onClick={event => { if (event.target === event.currentTarget) close(); }}>
-      <div className={styles.top}><Brand /><button autoFocus type="button" aria-label="Close navigation" onClick={close}><Icon name="close" size={22} /></button></div>
+      <div className={styles.top}><Link href="/" aria-label="Buffer home"><Brand /></Link><button autoFocus type="button" aria-label="Close navigation" onClick={close}><Icon name="close" size={22} /></button></div>
       <nav aria-label="Mobile navigation" onClick={event => {
         const link = (event.target as Element).closest('a');
         if (!link) return;
@@ -63,7 +63,7 @@ export function MobileNavigation() {
         <Link href="/demo">Demo <Icon name="arrow" /></Link>
         <a href="#install">Get the app <Icon name="arrow" /></a>
         <Link href="/auth">Sign in <Icon name="arrow" /></Link>
-        <Link href="/app" className={styles.primary}>Sign Up <Icon name="arrow" /></Link>
+        <Link href="/app" className={styles.primary}>Open Buffer <Icon name="arrow" /></Link>
       </nav>
       <p>More perspective. No trading permissions.</p>
     </dialog>
