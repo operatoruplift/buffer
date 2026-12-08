@@ -3,14 +3,14 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'Buffer — Understand your exposure',
+    name: 'Buffer. Understand your exposure',
     short_name: 'Buffer',
     description: 'Read your Solana perpetual positions, explore price scenarios, and understand what moves your exposure.',
     lang: 'en',
     start_url: '/app',
     scope: '/',
     display: 'standalone',
-    background_color: '#f7f8fa',
+    background_color: '#f5f5ef',
     theme_color: '#315fe8',
     categories: ['finance', 'productivity'],
     icons: [

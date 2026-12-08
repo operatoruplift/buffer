@@ -1,36 +1,36 @@
 [data-auth-shell] {
-  --auth-canvas: #f7f8f5;
+  --auth-canvas: #f5f5ef;
   --auth-ink: #18251e;
-  --auth-card: rgb(255 255 255 / 92%);
+  --auth-card: #fff;
   --auth-frame: #315fe8;
-  --auth-ring: #e5e7eb;
-  --auth-dot: #9ca3af;
-  --auth-muted: #45566c;
-  --auth-label: #2e4054;
-  --auth-input: rgb(255 255 255 / 78%);
-  --auth-input-ink: #15253b;
-  --auth-placeholder: #65748b;
-  --auth-link: #254fc6;
-  --auth-button: #111111;
+  --auth-ring: #e2e2d8;
+  --auth-dot: #315fe8;
+  --auth-muted: #5b6878;
+  --auth-label: #18251e;
+  --auth-input: #fff;
+  --auth-input-ink: #18251e;
+  --auth-placeholder: #5b6878;
+  --auth-link: #315fe8;
+  --auth-button: #315fe8;
   --auth-button-ink: #ffffff;
   background: var(--auth-canvas);
   color: var(--auth-ink);
 }
 html[data-theme="dark"] [data-auth-shell] {
-  --auth-canvas: #07090d;
-  --auth-ink: #e8eef6;
-  --auth-card: rgb(16 22 34 / 92%);
-  --auth-frame: #1d4ed8;
-  --auth-ring: #2a3344;
-  --auth-dot: #64748b;
-  --auth-muted: #b7c3d4;
-  --auth-label: #d5deea;
-  --auth-input: rgb(8 12 20 / 72%);
-  --auth-input-ink: #e8eef6;
-  --auth-placeholder: #8b9bb0;
-  --auth-link: #b9cbff;
-  --auth-button: #e8eef6;
-  --auth-button-ink: #10141c;
+  --auth-canvas: #040507;
+  --auth-ink: #e8edf7;
+  --auth-card: #131316;
+  --auth-frame: #315fe8;
+  --auth-ring: #2e3139;
+  --auth-dot: #315fe8;
+  --auth-muted: #8ea1c0;
+  --auth-label: #e8edf7;
+  --auth-input: #0b0d12;
+  --auth-input-ink: #e8edf7;
+  --auth-placeholder: #8ea1c0;
+  --auth-link: #9db4ff;
+  --auth-button: #315fe8;
+  --auth-button-ink: #ffffff;
 }
 .auth-scene { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
 .auth-card { background: var(--auth-card); color: var(--auth-ink); }
@@ -54,7 +54,7 @@ html[data-theme="dark"] [data-auth-shell] {
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--auth-ring);
   background: var(--auth-card);
   color: var(--auth-ink);

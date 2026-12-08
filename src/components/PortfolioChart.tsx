@@ -23,7 +23,7 @@ export function PortfolioChart({ range = '30D' }: { range?: string }) {
     window.addEventListener('buffer-theme', read);
     return () => window.removeEventListener('buffer-theme', read);
   }, []);
-  const ink = dark ? '#e8eef6' : '#172332';
+  const ink = dark ? '#e8edf7' : '#18251e';
   const grid = dark ? '#2a3344' : '#d5dbe6';
   const tip = dark ? '#121722' : '#ffffff';
   return (

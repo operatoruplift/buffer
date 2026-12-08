@@ -5,7 +5,7 @@
   overflow: hidden;
   border-radius: inherit;
   pointer-events: none;
-  background: rgb(247 250 255 / 76%);
+  background: rgb(255 255 255 / 88%);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -27,9 +27,9 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: rgb(248 250 255 / 63%);
+  background: rgb(255 255 255 / 72%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 84%), inset 1px 0 0 rgb(255 255 255 / 48%), inset 0 -1px 0 rgb(255 255 255 / 38%);
 }
 
-:global(html[data-theme="dark"]) .surface { background: rgb(12 16 24 / 72%); }
-:global(html[data-theme="dark"]) .surface::after { background: rgb(10 14 22 / 55%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%); }
+:global(html[data-theme="dark"]) .surface { background: rgb(19 19 22 / 88%); }
+:global(html[data-theme="dark"]) .surface::after { background: rgb(19 19 22 / 72%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%); }

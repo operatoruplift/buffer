@@ -2,7 +2,7 @@
   --app-nav-fill: #f6f8f4;
   position: fixed;
   left: 24px;
-  top: 112px;
+  top: 80px;
   z-index: 15;
   width: 196px;
   max-height: calc(100dvh - 136px);
@@ -24,7 +24,7 @@
   padding: 11px 12px;
   gap: 12px;
   border: 1px solid transparent;
-  border-radius: 13px;
+  border-radius: 0;
   color: #596353;
   text-decoration: none;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
@@ -48,7 +48,7 @@
 .network i { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: #739468; }
 .context p { margin-top: 10px; color: #727c6c; font-size: 11px; line-height: 1.65; }
 .utilities { display: grid; gap: 2px; margin: 19px 5px 0; }
-.utilities a { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 7px 6px; color: #65715f; font-size: 11px; border-radius: 8px; }
+.utilities a { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 7px 6px; color: #65715f; font-size: 11px; border-radius: 0; }
 .utilities a:hover { color: #315fe8; background: #eef2e9; text-decoration: none; }
 .utilities a > span { width: 17px; text-align: center; font-size: 16px; }
 .utilities .legal { display: flex; align-items: center; gap: 4px; margin: 6px 0 0; padding: 0 6px; color: #a0a89a; font-size: 11px; }
@@ -72,37 +72,37 @@
   }
   .intro, .context, .utilities { display: none; }
   .navigation { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 640px; margin: 0 auto; }
-  .destination { flex-direction: column; justify-content: center; min-height: 57px; gap: 4px; padding: 6px 4px; border-radius: 13px; }
+  .destination { flex-direction: column; justify-content: center; min-height: 57px; gap: 4px; padding: 6px 4px; border-radius: 0; }
   .label { font-size: 10px; line-height: 1.3; }
   .indicator { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .destination { transition: none; } }
 :global(html[data-theme="dark"]) .shell {
-  --app-nav-fill: #121722;
-  border-color: #2a3344;
-  background: #121722;
-  box-shadow: 0 12px 35px #00000055, inset 0 1px 0 #ffffff10;
+  --app-nav-fill: #131316;
+  border-color: #2e3139;
+  background: #131316;
+  box-shadow: none;
 }
 :global(html[data-theme="dark"]) .kicker,
 :global(html[data-theme="dark"]) .context p,
 :global(html[data-theme="dark"]) .utilities .legal { color: #8ea0b4; }
 :global(html[data-theme="dark"]) .intro p { color: #e8eef6; }
 :global(html[data-theme="dark"]) .destination { color: #c5d0de; }
-:global(html[data-theme="dark"]) .destination:hover { background: #1c2636; color: #f4f7fb; }
+:global(html[data-theme="dark"]) .destination:hover { background: #1b1b20; color: #f4f7fb; }
 :global(html[data-theme="dark"]) .destination[aria-current="location"] {
   --app-nav-fill: #1a2744;
-  background: #1a2744;
+  background: #17233c;
   border-color: #31487a;
   color: #b9cbff;
 }
 :global(html[data-theme="dark"]) .destination[aria-disabled="true"] { color: #6d7c90; }
-:global(html[data-theme="dark"]) .context { border-top-color: #2a3344; }
+:global(html[data-theme="dark"]) .context { border-top-color: #2e3139; }
 :global(html[data-theme="dark"]) .network { color: #c5d4c8; }
 :global(html[data-theme="dark"]) .utilities a { color: #b7c3d4; }
-:global(html[data-theme="dark"]) .utilities a:hover { color: #d5e0ff; background: #1c2636; }
+:global(html[data-theme="dark"]) .utilities a:hover { color: #d5e0ff; background: #1b1b20; }
 @media (max-width: 1179px) {
   :global(html[data-theme="dark"]) .shell {
-    border-top-color: #2a3344;
-    background: #10151d;
+    border-top-color: #2e3139;
+    background: #040507;
   }
 }

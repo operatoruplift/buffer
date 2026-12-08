@@ -240,16 +240,16 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
       if (isCurrent()) { operation.current = null; setBusy(false); }
     }
   }
-  const inputClass = 'auth-input h-[50px] w-full rounded-lg border px-3.5 text-base shadow-[inset_0_1px_2px_rgba(55,79,110,0.03)] focus:outline-2 focus:outline-offset-[3px] focus:outline-[#315fe8]';
+  const inputClass = 'auth-input h-[50px] w-full border px-3.5 text-base focus:outline-2 focus:outline-offset-[3px] focus:outline-[#315fe8]';
   const title = mode === 'signup' ? 'Create your account' : mode === 'forgot' ? 'Find your way back' : mode === 'reset' ? 'Choose a new password' : 'Sign in to Buffer';
   const showForm = configured && !emailActionUnavailable;
   return <div className="relative isolate flex h-full flex-col overflow-hidden text-[var(--auth-ink)]">
     <div className="flex min-h-0 flex-1 items-stretch justify-center">
       <div className="flex w-full bg-[var(--auth-ring)] p-2">
-        <div className="relative flex flex-1 items-center justify-center overflow-hidden rounded-[18px] bg-[var(--auth-frame)] px-4 py-6">
+        <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-[var(--auth-frame)] px-4 py-6">
           <DecorativeVideo {...DESIGN_MEDIA.auth} className="auth-scene" paused={paused} onVideoElement={setVideo} name="auth" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] bg-[radial-gradient(circle,rgba(147,180,255,0.35)_4px,transparent_4.5px),radial-gradient(circle,transparent_3px,rgba(147,180,255,0.55)_3.5px,rgba(147,180,255,0.55)_4px,transparent_4.5px)] [background-position:0_0,20px_20px] [background-size:40px_40px]" />
-          <section aria-labelledby="auth-title" className="auth-card relative isolate z-[2] mx-auto w-full max-w-[512px] rounded-2xl p-[clamp(16px,4vw,28px)]">
+          <section aria-labelledby="auth-title" className="auth-card relative isolate z-[2] mx-auto w-full max-w-[512px] border border-[var(--auth-ring)] p-[clamp(16px,4vw,28px)]">
             <LiquidGlass video={video} paused={paused} reducedMotion={reducedMotion} />
             <div className="relative z-[1] text-center">
               <div className="mb-5 flex flex-col items-center">
@@ -268,11 +268,11 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
                   <label htmlFor="auth-password" className="mb-2 block text-[15px] font-semibold text-[var(--auth-label)]">Password</label>
                   <div className="relative">
                     <input id="auth-password" type={passwordVisible ? 'text' : 'password'} name="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} minLength={mode === 'signin' ? 1 : 12} maxLength={128} required placeholder={mode === 'signin' ? 'Your password' : 'At least 12 characters'} disabled={busy} className={`${inputClass} pr-[66px]`} />
-                    <button type="button" className="absolute right-[3px] top-[3px] min-h-11 min-w-[58px] rounded-[5px] px-2.5 text-sm font-semibold text-[var(--auth-link)] hover:bg-[#315fe8]/5" onClick={() => setPasswordVisible(value => !value)} aria-label={passwordVisible ? 'Hide password' : 'Show password'} aria-pressed={passwordVisible}>{passwordVisible ? 'Hide' : 'Show'}</button>
+                    <button type="button" className="absolute right-[3px] top-[3px] min-h-11 min-w-[58px] px-2.5 text-sm font-semibold text-[var(--auth-link)] hover:bg-[#315fe8]/5" onClick={() => setPasswordVisible(value => !value)} aria-label={passwordVisible ? 'Hide password' : 'Show password'} aria-pressed={passwordVisible}>{passwordVisible ? 'Hide' : 'Show'}</button>
                   </div>
                 </div>}
                 {mode === 'signin' && <div className="flex justify-end"><button type="button" className="min-h-8 border-0! bg-transparent! p-0! text-sm font-medium text-[var(--auth-link)]! underline" disabled={busy} onClick={() => changeMode('forgot')}>Forgot password?</button></div>}
-                <button type="submit" className="auth-submit inline-flex min-h-[50px] w-full items-center justify-center rounded-full border px-[18px] py-2.5 text-base font-medium disabled:opacity-50" disabled={busy || !authReady}>{busy ? 'One moment…' : mode === 'signup' ? 'Create account' : mode === 'forgot' ? 'Send recovery link' : mode === 'reset' ? 'Update password' : 'Sign in'}</button>
+                <button type="submit" className="auth-submit inline-flex min-h-[50px] w-full items-center justify-center border px-[18px] py-2.5 text-base font-medium disabled:opacity-50" disabled={busy || !authReady}>{busy ? 'One moment…' : mode === 'signup' ? 'Create account' : mode === 'forgot' ? 'Send recovery link' : mode === 'reset' ? 'Update password' : 'Sign in'}</button>
                 <p role="status" aria-live="polite" className="-mt-2 text-sm leading-[1.7] text-[var(--auth-muted)] empty:hidden">{message}</p>
               </form> : <div role="status" className="text-left text-[15px] leading-[1.8] text-[var(--auth-muted)]">
                 <p>Cloud accounts are being configured. You can explore live accounts, save scenarios on this device, and download reports now. No sign-up is needed.</p>
@@ -284,7 +284,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
                 <div className="mt-3 flex flex-wrap justify-center gap-3">
                   {wallets.length ? wallets.map((wallet) => (
                     <span key={wallet.name} className="group relative inline-flex">
-                      <button type="button" className="grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-[#315fe8] bg-[#315fe8] text-white hover:bg-[#254dcc]" onClick={() => void connectWallet(wallet)} aria-label={`Continue with ${wallet.name}`}>
+                      <button type="button" className="grid h-12 w-12 cursor-pointer place-items-center border border-[#315fe8] bg-[#315fe8] text-white hover:bg-[#254dcc]" onClick={() => void connectWallet(wallet)} aria-label={`Continue with ${wallet.name}`}>
                         {wallet.icon
                           // Wallet icons are data: URIs supplied by the wallet itself; next/image cannot optimize them.
                           // eslint-disable-next-line @next/next/no-img-element
@@ -299,7 +299,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
                     { name: 'Backpack', href: 'https://backpack.app/download', Icon: WalletBackpack },
                   ].map(({ name, href, Icon }) => (
                     <span key={name} className="group relative inline-flex">
-                      <a href={href} target="_blank" rel="noreferrer noopener" className="grid h-12 w-12 place-items-center rounded-full border border-[#315fe8] bg-[#315fe8] hover:bg-[#254dcc]" aria-label={`Install ${name}`}>
+                      <a href={href} target="_blank" rel="noreferrer noopener" className="grid h-12 w-12 place-items-center border border-[#315fe8] bg-[#315fe8] hover:bg-[#254dcc]" aria-label={`Install ${name}`}>
                         <Icon size={28} variant="mono" color="#fff" />
                       </a>
                       <span role="tooltip" className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded bg-[#18251e] px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100">{name}</span>
@@ -310,7 +310,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
               {showForm && mode !== 'reset' && <div className="mt-6 flex flex-col items-center text-base">
                 <p className="text-center font-semibold leading-[1.7] text-[var(--auth-muted)]">{mode === 'signup' || mode === 'forgot' ? 'Already have an account?' : 'New to Buffer?'} <button type="button" className="min-h-6 border-0! bg-transparent! p-0! font-[inherit] font-semibold text-[var(--auth-link)]! underline decoration-[var(--auth-link)]/35 underline-offset-[3px] hover:decoration-current" disabled={busy} onClick={() => changeMode(mode === 'signin' ? 'signup' : 'signin')}>{mode === 'signin' ? 'Create account' : 'Sign in'}</button></p>
               </div>}
-              <Link href="/app" className="auth-guest mt-5 flex min-h-12 items-center justify-between gap-3 rounded-lg px-3.5 text-sm font-semibold no-underline">Continue without an account <span aria-hidden="true">→</span></Link>
+              <Link href="/app" className="auth-guest mt-5 flex min-h-12 items-center justify-between gap-3 px-3.5 text-sm font-semibold no-underline">Continue without an account <span aria-hidden="true">→</span></Link>
             </div>
           </section>
         </div>
