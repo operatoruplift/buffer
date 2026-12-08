@@ -609,6 +609,7 @@ html[data-buffer-scroll="smooth"] { scroll-behavior: smooth; }
 html[data-theme="dark"] .buffer-site .buffer-markets { --mk-bg: #040507; --mk-ink: #e8edf7; --mk-muted: #8ea1c0; --mk-strong: #c9d5ea; --mk-line: #2e3139; --mk-tile: #0b0d12; --mk-card: #0b0d12; --mk-pill: #1b1b20; --mk-pill-hover: #23232a; --mk-fade: #040406; --mk-hover: rgb(255 255 255 / 6%); --mk-token-ring: linear-gradient(90deg, #70717a 0%, #373644 12%, #373644 88%, #70717a 100%); --mk-token-inner: #040507; }
 .buffer-markets-list { display: block; }
 .buffer-markets-inner { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; }
+.buffer-markets-inner:not(:has(.buffer-markets-aside)) { grid-template-columns: minmax(0, 1fr); }
 .buffer-markets-aside { position: sticky; top: 64px; align-self: stretch; max-height: calc(100svh - 96px); overflow-y: auto; }
 .buffer-aside-stack { display: flex; flex-direction: column; gap: 16px; }
 .buffer-aside-stack .buffer-preview, .buffer-aside-stack .buffer-context-card { border-radius: 0; max-width: none; margin: 0; }

@@ -205,7 +205,7 @@ export default function Landing() {
               <a href="https://github.com/operatoruplift/buffer" target="_blank" rel="noreferrer" role="menuitem"><Icon name="external" size={15} /> Source on GitHub</a>
             </div>}
           </div>
-          <Link href="/demo">Demo</Link><a href="#install">Get the app</a>
+          <Link href="/demo">Demo</Link><a href="#method">How it works</a><a href="#install">Get the app</a>
         </nav>
         <div className="buffer-nav-actions">
           <ThemeToggle />
@@ -215,7 +215,39 @@ export default function Landing() {
       </header>
 
       <main id="main">
-        <MarketView aside={<div className="buffer-aside-stack"><ScenarioPreview shock={shock} onShockChange={setShock} /><ScenarioContextCard shock={shock} /></div>} />
+        <section className={`buffer-hero${scenarioBoardOpen ? ' buffer-hero-board-open' : ''}`}>
+          <div ref={heroRef} className="buffer-hero-inner" data-scenario-open={scenarioBoardOpen}>
+            <div className="buffer-hero-copy" aria-hidden={scenarioBoardOpen} inert={scenarioBoardOpen}>
+              <div className="buffer-kicker"><span /> A clearer view of your perps</div>
+              <h1><span>Every position.</span><span>Every price move.</span><span className="buffer-hero-accent">A clearer picture.</span></h1>
+              <p>Explore the price effect on your Solana perpetual positions, with the source, assumptions and coverage in view.</p>
+              <div className="buffer-hero-actions"><ArrowLink href="/app">Open Buffer</ArrowLink><button type="button" className="buffer-text-link buffer-board-toggle" onClick={() => changeScenarioBoard(true)} disabled={scenarioBoardOpen}>Explore the scenario <Icon name="arrow" size={16} /></button></div>
+              <Link className="buffer-live-risk-link" href={LIVE_RISK_LINK}>Explore live risk <Icon name="arrow" size={15} /><span>Public Velocity account</span></Link>
+              <div className="buffer-hero-note"><Icon name="check" size={15} /> Read-only wallet connection. No signatures or trading permissions.</div>
+            </div>
+            <div className={`buffer-hero-stage${scenarioBoardOpen ? ' is-board' : ''}`}>
+              <DecorativeVideo {...DESIGN_MEDIA.meridialLight} paused={motionPaused} className="buffer-hero-video" name="Meridial Light hero" />
+              <div className="buffer-film-wash" aria-hidden="true" />
+              <div className="buffer-shader" aria-hidden="true">
+                <div className="buffer-shader-grid" />
+                <div className="buffer-shader-orb buffer-shader-orb-one" />
+                <div className="buffer-shader-orb buffer-shader-orb-two" />
+                <div className="buffer-shader-orb buffer-shader-orb-three" />
+                <svg className="buffer-shader-line" viewBox="0 0 640 260" preserveAspectRatio="none">
+                  <path d="M-20 214C30 195 47 208 75 181s54-11 76-42 43-2 66-30 41-3 62-42 39-4 59-25 38-9 57-17 34-2 54-19 44 6 65-17 46-1 75-16 54 2 83-16" />
+                  <path d="M-20 234C36 214 55 235 90 205s57-5 84-47 43 1 73-37 44-6 65-39 46 0 67-30 34 0 56-19 40-8 63-29 46 0 69-14 50-5 77-22" />
+                </svg>
+              </div>
+              <div className="buffer-stage-orbit buffer-stage-orbit-one" aria-hidden="true" /><div className="buffer-stage-orbit buffer-stage-orbit-two" aria-hidden="true" />
+              {scenarioBoardOpen && <div className="buffer-hero-stage-top"><button type="button" onClick={() => changeScenarioBoard(false)}><Icon name="arrow" size={14} /> Back to overview</button></div>}
+              <div className="buffer-hero-board"><ScenarioPreview shock={shock} onShockChange={setShock} /><ScenarioContextCard shock={shock} /></div>
+              <div className="buffer-stage-bottom"><span className="buffer-tiny-cross" aria-hidden="true">+</span><span>{scenarioBoardOpen ? 'Scenario board · state preserved' : 'Move the slider. See the difference.'}</span>{motionControl('buffer-hero-motion')}</div>
+            </div>
+          </div>
+        </section>
+        <div className="buffer-facts" aria-label="Product essentials" data-scroll-reveal="fade"><Link className="buffer-launch-link" href="/demo#launch"><span className="buffer-launch-play" aria-hidden="true">▶</span> Watch the launch film <small>30 sec</small></Link><div><span>No trading permissions</span><span>Transparent calculations</span><span>Solana perpetuals</span></div></div>
+        <VideoFeatures paused={motionPaused} />
+        <MarketView />
 
         <section className="buffer-build-deploy" aria-labelledby="build-deploy-heading">
           <div className="buffer-build-gap"><BuildDeploySteps
@@ -227,8 +259,6 @@ export default function Landing() {
             </div>}
             srcs={['/backgrounds/blue8-a.png', '/backgrounds/blue1-b.png', '/backgrounds/blue4-c.png', '/backgrounds/blue8.png', '/backgrounds/blue1.png']} right={<StageExplainer />} /></div>
         </section>
-
-        <VideoFeatures paused={motionPaused} />
 
         <section className="buffer-coverage-story" aria-labelledby="coverage-heading">
           <div className="buffer-coverage-art">

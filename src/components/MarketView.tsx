@@ -129,7 +129,7 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
           </div>
           <div className="buffer-bento-tile">
             <span>Freshness</span>
-            <b>{data?.fetchedAt ? new Date(data.fetchedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '—'}</b>
+            <b>{data?.fetchedAt ? new Date(data.fetchedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Waiting'}</b>
             <small>last read</small>
           </div>
           <div className="buffer-bento-tile buffer-bento-wide">
@@ -141,9 +141,9 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
           </div>
         </div>
       </div>
-      <aside className="buffer-markets-aside">
-        {aside ?? <div className="buffer-markets-image" style={{ background: '#00ff00', ...(src ? { backgroundImage: `url(${src})` } : {}) }} />}
-      </aside>
+      {(aside || src) && <aside className="buffer-markets-aside">
+        {aside ?? <div className="buffer-markets-image" style={{ backgroundImage: `url(${src})` }} />}
+      </aside>}
     </div>
   </section>;
 }
