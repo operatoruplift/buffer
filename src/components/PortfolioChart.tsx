@@ -24,8 +24,8 @@ export function PortfolioChart({ range = '30D' }: { range?: string }) {
     return () => window.removeEventListener('buffer-theme', read);
   }, []);
   const ink = dark ? '#e8edf7' : '#18251e';
-  const grid = dark ? '#2a3344' : '#d5dbe6';
-  const tip = dark ? '#121722' : '#ffffff';
+  const grid = dark ? '#2e3139' : '#e2e2d8';
+  const tip = dark ? '#131316' : '#ffffff';
   return (
     <div className="buffer-bento-graph">
       <ResponsiveContainer width="100%" height="100%">
@@ -40,7 +40,7 @@ export function PortfolioChart({ range = '30D' }: { range?: string }) {
           <YAxis hide width={0} domain={['dataMin - 10', 'dataMax + 5']} />
           <Tooltip
             cursor={{ stroke: grid }}
-            contentStyle={{ background: tip, border: `1px solid ${grid}`, borderRadius: 8, color: ink, fontSize: 12 }}
+            contentStyle={{ background: tip, border: `1px solid ${grid}`, borderRadius: 0, color: ink, fontSize: 12 }}
             labelFormatter={(day) => `Day ${day}`}
             formatter={(value) => [`$${value}`, 'Value']}
           />
