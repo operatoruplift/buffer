@@ -522,7 +522,7 @@
   .buffer-site .buffer-stage-bottom { margin-top: 2px; }
 }
 @media (max-width: 520px) {
-  .buffer-site .buffer-hero-inner, .buffer-site .buffer-hero-inner[data-scenario-open=true] { padding: 43px 20px 42px; gap: 31px; }
+  .buffer-site .buffer-hero-inner, .buffer-site .buffer-hero-inner[data-scenario-open=true] { padding: 72px 20px 42px; gap: 31px; }
   .buffer-site .buffer-hero h1 { margin: 22px 0 23px; font-size: clamp(43px, 12.5vw, 59px); line-height: 1.02; }
   .buffer-site .buffer-hero-copy > p { font-size: 16px; line-height: 1.58; }
   .buffer-site .buffer-hero-actions { gap: 18px; margin-top: 28px; }
@@ -782,6 +782,14 @@ html[data-theme="dark"] .buffer-site {
   color: #e8eef6;
 }
 html[data-theme="dark"] .buffer-site .buffer-hero { background: #07090d; }
+/* The scenario card and coverage card stay white in both themes, so their ink stays dark. */
+html[data-theme="dark"] .buffer-site .buffer-preview,
+html[data-theme="dark"] .buffer-site .buffer-context-card,
+html[data-theme="dark"] .buffer-site .buffer-preview-value {
+  color: #14232d;
+}
+html[data-theme="dark"] .buffer-site .buffer-preview .buffer-up { color: #237969; }
+html[data-theme="dark"] .buffer-site .buffer-preview .buffer-down { color: #a74c53; }
 html[data-theme="dark"] .buffer-site .buffer-facts { background: #0d1118; border-color: #2a3344; }
 html[data-theme="dark"] .buffer-site .buffer-coverage-story { background: #10151c; border-color: #2a3344; }
 html[data-theme="dark"] .buffer-site .buffer-coverage-art { background-color: #0c1210; background-image: radial-gradient(#24302a 1px, transparent 1px); }
