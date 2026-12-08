@@ -18,7 +18,7 @@
 }
 .buffer-app .header-inner {
   max-width: none;
-  height: 64px;
+  height: 56px;
   margin: 0;
   padding: 0 32px;
 }
@@ -31,7 +31,7 @@
   margin: 0 auto;
   padding: 34px 28px 40px;
 }
-.buffer-app :is(#app-overview, #app-scenario, #app-positions, #monitoring, #app-account, #scenario-heading, #positions-heading) { scroll-margin-top: 80px; }
+.buffer-app :is(#app-overview, #app-scenario, #app-positions, #monitoring, #app-account, #scenario-heading, #positions-heading) { scroll-margin-top: 72px; }
 .buffer-app .page-heading { align-items: flex-start; gap: 24px; margin-bottom: 24px; }
 .buffer-app .page-heading h1 { font-size: clamp(26px, 2.4vw, 36px); font-weight: 550; letter-spacing: -1.4px; }
 .buffer-app .page-heading p { font-size: 14px; line-height: 1.7; }
