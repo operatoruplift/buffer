@@ -1,0 +1,68 @@
+[data-auth-shell] {
+  --auth-canvas: #f7f8f5;
+  --auth-ink: #18251e;
+  --auth-card: rgb(255 255 255 / 92%);
+  --auth-frame: #315fe8;
+  --auth-ring: #e5e7eb;
+  --auth-dot: #9ca3af;
+  --auth-muted: #45566c;
+  --auth-label: #2e4054;
+  --auth-input: rgb(255 255 255 / 78%);
+  --auth-input-ink: #15253b;
+  --auth-placeholder: #65748b;
+  --auth-link: #254fc6;
+  --auth-button: #111111;
+  --auth-button-ink: #ffffff;
+  background: var(--auth-canvas);
+  color: var(--auth-ink);
+}
+html[data-theme="dark"] [data-auth-shell] {
+  --auth-canvas: #07090d;
+  --auth-ink: #e8eef6;
+  --auth-card: rgb(16 22 34 / 92%);
+  --auth-frame: #1d4ed8;
+  --auth-ring: #2a3344;
+  --auth-dot: #64748b;
+  --auth-muted: #b7c3d4;
+  --auth-label: #d5deea;
+  --auth-input: rgb(8 12 20 / 72%);
+  --auth-input-ink: #e8eef6;
+  --auth-placeholder: #8b9bb0;
+  --auth-link: #b9cbff;
+  --auth-button: #e8eef6;
+  --auth-button-ink: #10141c;
+}
+.auth-scene { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
+.auth-card { background: var(--auth-card); color: var(--auth-ink); }
+.auth-input {
+  border-color: color-mix(in srgb, var(--auth-label) 28%, transparent);
+  background: var(--auth-input);
+  color: var(--auth-input-ink);
+}
+.auth-input::placeholder { color: var(--auth-placeholder); }
+.auth-submit { border-color: var(--auth-button); background: var(--auth-button); color: var(--auth-button-ink); }
+.auth-submit:hover:not(:disabled) { filter: brightness(1.08); }
+.auth-guest { border: 1px solid color-mix(in srgb, var(--auth-link) 35%, transparent); background: color-mix(in srgb, var(--auth-card) 70%, transparent); color: var(--auth-link); }
+.auth-guest:hover { text-decoration: none; background: var(--auth-card); }
+.auth-tools { position: fixed; top: 16px; right: 16px; z-index: 40; }
+.auth-motion {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--auth-ring);
+  background: var(--auth-card);
+  color: var(--auth-ink);
+}
+.auth-motion:focus-visible, .auth-guest:focus-visible, .auth-submit:focus-visible {
+  outline: 3px solid var(--focus, #7b9af4);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-submit { transition: none; }
+}
