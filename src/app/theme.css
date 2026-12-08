@@ -3,22 +3,22 @@
 html[data-theme="light"] { color-scheme: light; }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #07090d;
-  --surface: #121722;
-  --text: #e8eef6;
-  --muted: #a9b6c8;
-  --border: #2a3344;
+  --bg: #040507;
+  --surface: #131316;
+  --text: #e8edf7;
+  --muted: #8ea1c0;
+  --border: #2e3139;
   --link: #9db4ff;
   --amber: #e2b15a;
   --teal: #3dbeae;
   --red: #ff8f96;
-  --header-bg: #0d1118;
-  --button-bg: #171e2b;
-  --button-hover: #222b3c;
-  --button-border: #364256;
-  --input-bg: #0d121b;
-  --table-head: #171e2b;
-  --line-soft: #243044;
+  --header-bg: #040507;
+  --button-bg: #131316;
+  --button-hover: #1b1b20;
+  --button-border: #2e3139;
+  --input-bg: #0b0d12;
+  --table-head: #131316;
+  --line-soft: #2e3139;
   --focus: #9db4ff;
   --skeleton: #1a2230;
   --skeleton-shine: #263044;
@@ -114,17 +114,17 @@ html[data-theme="dark"] .buffer-down,
 html[data-theme="dark"] .pay-long { color: var(--down); }
 
 html[data-theme="dark"] .buffer-app {
-  --bg: #07090d;
-  --surface: #121722;
-  --text: #e8eef6;
-  --muted: #a9b6c8;
-  --border: #2a3344;
-  --header-bg: #0d1118;
+  --bg: #040507;
+  --surface: #131316;
+  --text: #e8edf7;
+  --muted: #8ea1c0;
+  --border: #2e3139;
+  --header-bg: #040507;
   background: var(--bg);
   color: var(--text);
 }
 html[data-theme="dark"] body:has(.buffer-app),
-html[data-theme="dark"] body:has(.buffer-app) #app-installation { background: #07090d; }
+html[data-theme="dark"] body:has(.buffer-app) #app-installation { background: #040507; }
 html[data-theme="dark"] .buffer-app .header,
 html[data-theme="dark"] .buffer-app .mode,
 html[data-theme="dark"] .buffer-app .surface,

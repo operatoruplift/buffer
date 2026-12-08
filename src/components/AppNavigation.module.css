@@ -8,9 +8,9 @@
   max-height: calc(100dvh - 136px);
   overflow-y: auto;
   padding: 20px 10px 12px;
-  border: 1px solid #e0e6db;
-  border-radius: 23px;
-  background: #f6f8f4;
+  border: 1px solid #e2e2d8;
+  border-radius: 0;
+  background: #f5f5ef;
   box-shadow: 0 12px 35px #263b2910, inset 0 1px 0 #fff;
 }
 .intro { padding: 0 12px 22px; }
@@ -66,8 +66,8 @@
     padding: 7px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
     border: 0;
     border-top: 1px solid #dfe6d9;
-    border-radius: 22px 22px 0 0;
-    background: #fafbf8;
+  border-radius: 0;
+  background: #f5f5ef;
     box-shadow: 0 -8px 32px #263b290b;
   }
   .intro, .context, .utilities { display: none; }
