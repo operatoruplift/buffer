@@ -5,21 +5,21 @@
 .quote > label { display: block; color: var(--muted); font-size: 10px; margin-bottom: 5px; }
 .note { color: var(--muted); font-size:12px; line-height: 1.65; margin: 13px 0 17px; }
 .rows { display: grid; gap: 12px; }
-.position { padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: #fbfcfe; min-width: 0; }
+.position { padding: 14px; border: 1px solid var(--border); border-radius: 0; background: var(--surface); min-width: 0; }
 .positionHeading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .market { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .market strong { display: block; font-size: 12px; letter-spacing: -.15px; }
 .market small { display: block; color: var(--muted); font-size: 10px; overflow-wrap: anywhere; }
-.remove { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 0; border-radius: 8px; background: transparent; color: #768397; }
+.remove { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 0; border-radius: 0; background: transparent; color: var(--muted); }
 .remove:hover { color: #af3343; background: #fff0f1; }
 .fields { display: grid; grid-template-columns: 1.06fr 1fr 1fr; align-items: end; gap: 9px; }
 .fields > div { min-width: 0; }
 .fields label, .side > span { display: block; color: var(--muted); font-size: 9px; margin-bottom: 6px; }
-.fields input { width: 100%; height: 42px; border: 1px solid #dfe5ee; border-radius: 7px; background: #fff; color: var(--text); padding: 7px 9px; font-size: 12px; }
+.fields input { width: 100%; height: 42px; border: 1px solid var(--border); border-radius: 0; background: var(--surface); color: var(--text); padding: 7px 9px; font-size: 12px; }
 .fields input[aria-invalid="true"] { border-color: #bd4851; }
-.side > div { display: flex; padding: 3px; border: 1px solid #dfe5ee; background: #f0f3f8; border-radius: 8px; }
-.side button { min-width: 0; flex: 1; min-height: 44px; padding: 0 5px; border: 0; border-radius: 5px; background: transparent; color: #55637a; font-size: 10px; }
-.side button[aria-pressed="true"] { background: #fff; color: #244dc8; box-shadow: 0 1px 4px #17336915; font-weight: 650; }
+.side > div { display: flex; padding: 0; border: 1px solid var(--border); background: var(--wash); border-radius: 0; }
+.side button { min-width: 0; flex: 1; min-height: 44px; padding: 0 5px; border: 0; border-radius: 0; background: transparent; color: var(--muted); font-size: 10px; }
+.side button[aria-pressed="true"] { background: var(--blue); color: #fff; box-shadow: none; font-weight: 650; }
 .apply { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
 .apply small { color: var(--muted); font-size: 10px; }
 .apply button { flex-shrink: 0; min-height: 40px; }
@@ -27,7 +27,7 @@
 .status { font-size: 11px; color: #3d5879; min-height: 16px; margin-top: 8px; }
 .empty { padding: 25px 0; font-size: 12px; color: var(--muted); }
 .empty p { margin-top: 6px; }
-.catalog { width: min(700px, calc(100vw - 30px)); max-height: min(780px, calc(100dvh - 40px)); border: 1px solid #dce4f2; border-radius: 18px; padding: 25px; color: var(--text); box-shadow: 0 24px 100px #0b20583d; }
+.catalog { width: min(700px, calc(100vw - 30px)); max-height: min(780px, calc(100dvh - 40px)); border: 1px solid var(--border); border-radius: 0; padding: 25px; color: var(--text); background: var(--bg); box-shadow: none; }
 .catalog[open] { display: flex; flex-direction: column; overflow: hidden; }
 .catalog::backdrop { background: #11203c66; backdrop-filter: blur(4px); }
 .catalogHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
@@ -36,9 +36,9 @@
 .catalogBody { min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 14px -4px 0; padding: 0 4px 4px; }
 .catalogDescription { color: var(--muted); font-size: 12px; margin: 0 0 20px; }
 .searchLabel { display: block; font-size: 11px; color: var(--muted); margin-bottom: 7px; }
-.catalogBody > input { width: 100%; height: 46px; border-radius: 9px; border: 1px solid #d9e1ef; padding: 10px 13px; font-size: 14px; background: #f8faff; }
+.catalogBody > input { width: 100%; height: 46px; border-radius: 0; border: 1px solid var(--border); padding: 10px 13px; font-size: 14px; background: var(--surface); color: var(--text); }
 .catalogList { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 17px -4px 0; padding: 4px; }
-.catalogMarket { min-width: 0; min-height: 65px; display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #e1e6ef; border-radius: 10px; padding: 10px; text-align: left; }
+.catalogMarket { min-width: 0; min-height: 65px; display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 0; padding: 10px; text-align: left; }
 .catalogMarket:not(:disabled):hover { border-color: #93aff6; background: #f5f8ff; }
 .catalogMarket:disabled { opacity: 1; background: #f5f7fb; color: #5b6980; }
 .catalogMarket strong { display: block; font-size: 12px; }
@@ -74,11 +74,13 @@
   .catalogFooter { margin-top: 8px; padding-top: 8px; }
 }
 
-:global(html[data-theme="dark"]) .position { background: #10161f; }
+:global(html[data-theme="dark"]) .position { background: #131316; }
 :global(html[data-theme="dark"]) .fields input,
 :global(html[data-theme="dark"]) .catalog,
-:global(html[data-theme="dark"]) .catalogBody > input { background: #0d121b; border-color: #2a3344; color: #e8eef6; }
-:global(html[data-theme="dark"]) .side > div { background: #10161f; border-color: #2a3344; }
-:global(html[data-theme="dark"]) .side button { color: #c5d0de; }
-:global(html[data-theme="dark"]) .side button[aria-pressed="true"] { background: #1a2744; color: #d5e0ff; }
+:global(html[data-theme="dark"]) .catalogBody > input,
+:global(html[data-theme="dark"]) .catalogMarket { background: #0b0d12; border-color: #2e3139; color: #e8edf7; }
+:global(html[data-theme="dark"]) .catalog { background: #040507; }
+:global(html[data-theme="dark"]) .side > div { background: #131316; border-color: #2e3139; }
+:global(html[data-theme="dark"]) .side button { color: #8ea1c0; }
+:global(html[data-theme="dark"]) .side button[aria-pressed="true"] { background: #315fe8; color: #fff; }
 :global(html[data-theme="dark"]) .remove:hover { background: #2a181c; color: #ff8f96; }
