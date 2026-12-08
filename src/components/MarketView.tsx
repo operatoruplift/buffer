@@ -1,8 +1,32 @@
 'use client';
 
 import { useEffect, useState, type ReactNode } from 'react';
+import { autoUpdate, flip, FloatingPortal, offset, shift, useFloating } from '@floating-ui/react';
 import { Icon } from '@/components/Icons';
 import { TokenIcon } from '@/components/TokenIcon';
+import { PortfolioChart } from '@/components/PortfolioChart';
+
+const RANGES = ['7D', '30D', '60D', '90D'] as const;
+
+/** Inline range pill that opens a floating list of 7/30/60/90 day windows. */
+function PortfolioRange({ range, onChange }: { range: string; onChange: (range: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const { refs, floatingStyles } = useFloating({
+    open,
+    onOpenChange: setOpen,
+    placement: 'bottom-start',
+    whileElementsMounted: autoUpdate,
+    middleware: [offset(6), flip(), shift()],
+  });
+  return <>
+    <button ref={refs.setReference} type="button" className="buffer-bento-range" aria-expanded={open} aria-haspopup="listbox" onClick={() => setOpen((value) => !value)}>{range}</button>
+    {open && <FloatingPortal>
+      <div ref={refs.setFloating} style={floatingStyles} className="buffer-bento-range-menu" role="listbox" aria-label="Portfolio range">
+        {RANGES.map((option) => <button key={option} type="button" role="option" aria-selected={option === range} className={option === range ? 'is-active' : ''} onClick={() => { onChange(option); setOpen(false); }}>{option}</button>)}
+      </div>
+    </FloatingPortal>}
+  </>;
+}
 
 type Row = { id: string; name: string; price: string; volume24h: string; marketCap: string };
 type MarketData = { source: 'supra' | 'sample'; fetchedAt?: string; capturedAt?: string; rows: Row[] };
@@ -20,6 +44,7 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
   const [data, setData] = useState<MarketData | null>(null);
   const [failed, setFailed] = useState(false);
   const [discoverOpen, setDiscoverOpen] = useState(false);
+  const [range, setRange] = useState('30D');
 
   useEffect(() => {
     let alive = true;
@@ -54,7 +79,7 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
         </div>}
         <div className="buffer-market-tail">
           <div className="buffer-market-fade" aria-hidden="true" />
-          <button type="button" className="buffer-market-discover" aria-expanded={discoverOpen} onClick={() => setDiscoverOpen((open) => !open)}>Discover new prediction markets <Icon name="arrow" size={14} /></button>
+          <button type="button" className="buffer-market-discover" aria-expanded={discoverOpen} onClick={() => setDiscoverOpen((open) => !open)}>Discover new prediction markets <span className="buffer-discover-stack" aria-hidden="true"><span /><span /><span /></span> <Icon name="arrow" size={14} /></button>
           {discoverOpen && <div className="buffer-market-cards" role="list">
             <article className="buffer-market-card" role="listitem">
               <span className="buffer-market-card-kicker">Prediction</span>
@@ -93,8 +118,11 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
             <small>last read</small>
           </div>
           <div className="buffer-bento-tile buffer-bento-wide">
-            <span>Read-only by design</span>
-            <small>Every number keeps its source attached; Buffer never asks for a signature.</small>
+            <p className="buffer-bento-value">
+              <span><PortfolioRange range={range} onChange={setRange} /> Portfolio Value</span>
+              <b>$100</b>
+            </p>
+            <PortfolioChart range={range} />
           </div>
         </div>
       </div>
