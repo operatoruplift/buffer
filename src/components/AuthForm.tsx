@@ -131,9 +131,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
       if (callback.error || (callback.present && error)) {
         changeMode('signin');
         clearRecovery();
-        const invalidLink = 'This account link is invalid or has expired. Request a new link or sign in with your password.';
-        setMessage(invalidLink);
-        toast.error(invalidLink);
+        toast.error('This account link is invalid or has expired. Request a new link or sign in with your password.');
       } else if (error) setMessage('Your previous session could not be restored. Please sign in again.');
     }, () => {
       if (!mounted.current) return;
@@ -236,9 +234,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
       if (isCurrent()) {
         const sessionChanged = (error instanceof AuthOperationError && error.code === 'session') || (submittedMode === 'reset' && !sameAuthSession(expectedSession, persistedAuthSession(process.env.NEXT_PUBLIC_SUPABASE_URL!)));
         if (sessionChanged) { changeMode('signin'); setSessionUser(null); }
-        const text = authErrorMessage(sessionChanged ? new AuthOperationError('session') : error, submittedMode);
-        setMessage(text);
-        toast.error(text);
+        toast.error(authErrorMessage(sessionChanged ? new AuthOperationError('session') : error, submittedMode));
       }
     } finally {
       if (isCurrent()) { operation.current = null; setBusy(false); }
