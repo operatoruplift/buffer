@@ -111,6 +111,8 @@ export default function Landing() {
     navCloseTimer.current = window.setTimeout(() => { setNavMenuOpen(false); navCloseTimer.current = null; }, 180);
   };
   const { refs: navRefs, floatingStyles: navFloatingStyles } = useFloating({ open: navMenuOpen, onOpenChange: setNavMenuOpen, placement: 'bottom-start', middleware: [offset(8), flip(), shift({ padding: 8 })] });
+  const setNavReference = navRefs.setReference;
+  const setNavFloating = navRefs.setFloating;
   const [scenarioBoardOpen, setScenarioBoardOpen] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
   useLandingMotion(siteRef, motionPaused, reducedMotion);
@@ -193,8 +195,10 @@ export default function Landing() {
         <nav className="buffer-nav-links" aria-label="Main navigation">
           <Link href="/" aria-label="Buffer home"><Brand /></Link>
           <div onMouseEnter={openNavMenu} onMouseLeave={closeNavMenuSoon}>
-            <button ref={navRefs.setReference} type="button" className="buffer-nav-features" aria-expanded={navMenuOpen} aria-haspopup="true" onClick={() => setNavMenuOpen((open) => !open)}>Features <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-            {navMenuOpen && <div ref={navRefs.setFloating} style={navFloatingStyles} className="buffer-nav-menu" role="menu">
+            {/* eslint-disable-next-line react-hooks/refs -- Floating UI callback ref, not ref.current */}
+            <button ref={setNavReference} type="button" className="buffer-nav-features" aria-expanded={navMenuOpen} aria-haspopup="true" onClick={() => setNavMenuOpen((open) => !open)}>Features <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+            {/* eslint-disable-next-line react-hooks/refs -- Floating UI callback ref, not ref.current */}
+            {navMenuOpen && <div ref={setNavFloating} style={navFloatingStyles} className="buffer-nav-menu" role="menu">
               <Link href="/app" role="menuitem"><Icon name="wallet" size={15} /> Open Buffer</Link>
               <Link href="/demo" role="menuitem"><Icon name="arrow" size={15} /> Watch the demo</Link>
               <Link href="/brand-kit" role="menuitem"><Icon name="external" size={15} /> Brand kit</Link>

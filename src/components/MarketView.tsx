@@ -18,10 +18,15 @@ function PortfolioRange({ range, onChange }: { range: string; onChange: (range: 
     whileElementsMounted: autoUpdate,
     middleware: [offset(6), flip(), shift()],
   });
+  const setRangeReference = refs.setReference;
+  const setRangeFloating = refs.setFloating;
   return <>
-    <button ref={refs.setReference} type="button" className="buffer-bento-range" aria-expanded={open} aria-haspopup="listbox" onClick={() => setOpen((value) => !value)}>{range}</button>
+    {/* Floating UI hands back callback refs. They are not ref.current. */}
+    {/* eslint-disable-next-line react-hooks/refs */}
+    <button ref={setRangeReference} type="button" className="buffer-bento-range" aria-expanded={open} aria-haspopup="listbox" onClick={() => setOpen((value) => !value)}>{range}</button>
     {open && <FloatingPortal>
-      <div ref={refs.setFloating} style={floatingStyles} className="buffer-bento-range-menu" role="listbox" aria-label="Portfolio range">
+      {/* eslint-disable-next-line react-hooks/refs */}
+      <div ref={setRangeFloating} style={floatingStyles} className="buffer-bento-range-menu" role="listbox" aria-label="Portfolio range">
         {RANGES.map((option) => <button key={option} type="button" role="option" aria-selected={option === range} className={option === range ? 'is-active' : ''} onClick={() => { onChange(option); setOpen(false); }}>{option}</button>)}
       </div>
     </FloatingPortal>}
