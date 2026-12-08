@@ -29,6 +29,7 @@ import AccountPanel from './AccountPanel';
 import WalletAddressButton from './WalletAddressButton';
 import AlertsPanel from './AlertsPanel';
 import AppNavigation from './AppNavigation';
+import { ThemeToggle } from './ThemeToggle';
 import './AppWorkspace.css';
 import Link from 'next/link';
 
@@ -651,6 +652,7 @@ export default function Dashboard({
             </span>
           </Link>
           <div className="header-actions">
+            <ThemeToggle className="buffer-theme-toggle app-theme-toggle" />
             <Link className="button subtle" href="/app/funding">Funding</Link>
             <AccountPanel report={snapshot && scenario && !disabled ? createReport(snapshot, scenario) : null} />
             <button

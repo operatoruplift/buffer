@@ -2,3 +2,13 @@
 
 .metric small{display:block;margin-top:6px;color:var(--muted);font-size:11px;line-height:1.6}.history{margin:14px 0;color:var(--muted);font-size:12px}.history summary{cursor:pointer;padding:7px 0}.history pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}.panel>.rule-actions{margin-top:14px;flex-wrap:wrap}.delivery p{margin:5px 0}
 .modeActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.modeActions button[aria-pressed=true]{background:var(--blue);color:#fff}.savedRules{max-width:440px;margin-top:16px}
+
+:global(html[data-theme="dark"]) .panel { background: #121722; border-color: #2a3344; }
+:global(html[data-theme="dark"]) .field input,
+:global(html[data-theme="dark"]) .field select,
+:global(html[data-theme="dark"]) .metric { background: #0d121b; border-color: #2a3344; color: #e8eef6; }
+:global(html[data-theme="dark"]) .state { background: #1a2744; }
+:global(html[data-theme="dark"]) .state.delivered { background: #102824; }
+:global(html[data-theme="dark"]) .state.pending { background: #2a2316; }
+:global(html[data-theme="dark"]) .delivery { background: #10241f; }
+:global(html[data-theme="dark"]) .rule { border-top-color: #2a3344; }

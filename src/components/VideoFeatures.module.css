@@ -136,3 +136,8 @@
 @media (prefers-reduced-motion: reduce) {
   .card, .card * { animation: none !important; transition: none !important; }
 }
+
+:global(html[data-theme="dark"]) .section { background: #07090d; color: #e8eef6; }
+:global(html[data-theme="dark"]) .heading > p,
+:global(html[data-theme="dark"]) .sectionNote,
+:global(html[data-theme="dark"]) .cardCopy > p { color: #a9b6c8; }

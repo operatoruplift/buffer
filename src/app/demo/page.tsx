@@ -3,6 +3,7 @@ import CaptionTrack from '@/components/CaptionTrack';
 import { LIVE_RISK_LINK } from '@/lib/live-link';
 import { Brand } from '@/components/Brand';
 import videoMetadata from '../../../videos/metadata.json';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import styles from './page.module.css';
 
 export const metadata = {
@@ -26,7 +27,7 @@ export default function DemoPage() {
   return <main className={styles.page}>
     <nav className={styles.nav} aria-label="Watch page navigation">
       <Link href="/" className={styles.brand} aria-label="Buffer home"><Brand /></Link>
-      <Link href="/app" className={styles.navAction}>Open the app <span aria-hidden="true">↗</span></Link>
+      <div className={styles.navEnd}><ThemeToggle className="buffer-theme-toggle site-theme-toggle" /><Link href="/app" className={styles.navAction}>Open the app <span aria-hidden="true">↗</span></Link></div>
     </nav>
     <header className={styles.header}>
       <div className={styles.headerCopy}>

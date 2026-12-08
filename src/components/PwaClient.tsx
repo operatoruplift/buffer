@@ -76,13 +76,14 @@ export default function PwaClient() {
     };
     window.addEventListener('beforeinstallprompt', captureInstall);
     window.addEventListener('appinstalled', installed);
-    if (process.env.NODE_ENV === 'development' && 'serviceWorker' in navigator) {
-      // A service worker caching the dev bundle serves stale CSS after edits; clear it in development.
+    // Playwright sets webdriver. Those runs need the worker. A human dev session still clears it so edited CSS cannot stay cached.
+    const keepWorker = process.env.NODE_ENV !== 'development' || navigator.webdriver === true;
+    if (!keepWorker && 'serviceWorker' in navigator) {
       void navigator.serviceWorker.getRegistrations()
         .then((registrations) => Promise.all(registrations.map((item) => item.unregister())))
         .then(() => ('caches' in window ? caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key)))) : undefined));
     }
-    if (process.env.NODE_ENV !== 'development' && 'serviceWorker' in navigator && window.isSecureContext) {
+    if (keepWorker && 'serviceWorker' in navigator && window.isSecureContext) {
       navigator.serviceWorker.addEventListener('controllerchange', controllerChanged);
       navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' })
         .then(async (result) => {

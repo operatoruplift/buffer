@@ -171,3 +171,7 @@
   .logoRow small { gap: 7px; }
 }
 @media (prefers-reduced-motion: reduce) { .page *, .page *::before, .page *::after { transition: none !important; scroll-behavior: auto !important; } }
+
+:global(html[data-theme="dark"]) .page { --ink: #e8eef6; --ivory: #07090d; --ice: #121722; --muted: #a9b6c8; --line: #2a3344; background: #07090d; color: #e8eef6; }
+:global(html[data-theme="dark"]) .filters button:hover { background: #1c2636; }
+:global(html[data-theme="dark"]) .filters button[aria-pressed='true'] { background: #315fe8; color: #fff; }

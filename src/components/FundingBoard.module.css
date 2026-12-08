@@ -154,6 +154,37 @@
   color: var(--muted);
 }
 .link {
-  color: var(--blue);
+  color: var(--link);
   font-weight: 600;
+}
+.skeleton {
+  display: grid;
+  gap: 8px;
+  min-height: 420px;
+  margin-top: 8px;
+}
+.skeletonRow {
+  height: 56px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: linear-gradient(90deg, var(--skeleton) 0%, var(--skeleton-shine) 50%, var(--skeleton) 100%);
+  background-size: 200% 100%;
+  animation: buffer-shimmer 1.2s ease-in-out infinite;
+}
+.sources li,
+.scroll,
+.table th,
+.market,
+.table th.market {
+  background: var(--surface);
+}
+.table th,
+.table th.market { background: var(--table-head); }
+.sources li[data-state="unavailable"] {
+  color: var(--amber);
+  border-color: color-mix(in srgb, var(--amber) 45%, var(--border));
+  background: var(--wash-amber);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeletonRow { animation: none; }
 }

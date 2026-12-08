@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Brand } from '@/components/Brand';
 import { Icon } from '@/components/Icons';
 import { LEGAL_OPERATOR, LEGAL_UPDATED, LEGAL_UPDATED_ISO, supportContact } from '@/lib/legal';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import styles from './LegalDocument.module.css';
 
 export type LegalSection = { id: string; title: string; body: ReactNode };
@@ -42,6 +43,7 @@ export default function LegalDocument({ page, eyebrow, title, lede, summary, sec
       <Link href="/" className={styles.home} aria-label="Buffer home"><Brand /></Link>
       <nav className={styles.pages} aria-label="Legal pages">
         {(Object.keys(PAGES) as LegalPage[]).map(key => <Link key={key} href={PAGES[key].href} aria-current={key === page ? 'page' : undefined}>{key === 'privacy' ? 'Privacy' : 'Terms'}</Link>)}
+        <ThemeToggle className="buffer-theme-toggle site-theme-toggle" />
         <Link href="/app" className={styles.open}>Open Buffer <Icon name="arrow" size={15} /></Link>
       </nav>
     </header>

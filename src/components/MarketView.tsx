@@ -18,10 +18,15 @@ function PortfolioRange({ range, onChange }: { range: string; onChange: (range: 
     whileElementsMounted: autoUpdate,
     middleware: [offset(6), flip(), shift()],
   });
+  const setRangeReference = refs.setReference;
+  const setRangeFloating = refs.setFloating;
   return <>
-    <button ref={refs.setReference} type="button" className="buffer-bento-range" aria-expanded={open} aria-haspopup="listbox" onClick={() => setOpen((value) => !value)}>{range}</button>
+    {/* Floating UI hands back callback refs. They are not ref.current. */}
+    {/* eslint-disable-next-line react-hooks/refs */}
+    <button ref={setRangeReference} type="button" className="buffer-bento-range" aria-expanded={open} aria-haspopup="listbox" onClick={() => setOpen((value) => !value)}>{range}</button>
     {open && <FloatingPortal>
-      <div ref={refs.setFloating} style={floatingStyles} className="buffer-bento-range-menu" role="listbox" aria-label="Portfolio range">
+      {/* eslint-disable-next-line react-hooks/refs */}
+      <div ref={setRangeFloating} style={floatingStyles} className="buffer-bento-range-menu" role="listbox" aria-label="Portfolio range">
         {RANGES.map((option) => <button key={option} type="button" role="option" aria-selected={option === range} className={option === range ? 'is-active' : ''} onClick={() => { onChange(option); setOpen(false); }}>{option}</button>)}
       </div>
     </FloatingPortal>}
@@ -74,9 +79,19 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
           <span className="buffer-market-meta">mcap <b>{row.marketCap}</b></span>
           <span className="buffer-market-arrow" aria-hidden="true"><Icon name="arrow" size={16} /></span>
         </div>)}
-        {!rows.length && <div className="buffer-market-row buffer-market-empty">
-          <span className="buffer-market-name">{failed ? 'Could not load prices.' : 'Loading prices…'}</span>
+        {!rows.length && failed && <div className="buffer-market-row buffer-market-empty">
+          <span className="buffer-market-name">Could not load prices.</span>
         </div>}
+        {!rows.length && !failed && <>
+          <p className="sr-only" role="status">Loading prices.</p>
+          {Array.from({ length: 8 }, (_, index) => <div key={index} className="buffer-market-row buffer-market-skeleton" aria-hidden="true">
+            <span className="buffer-skel buffer-skel-token" />
+            <span className="buffer-skel buffer-skel-name" />
+            <span className="buffer-skel buffer-skel-meta" />
+            <span className="buffer-skel buffer-skel-meta" />
+            <span />
+          </div>)}
+        </>}
         <div className="buffer-market-tail">
           <div className="buffer-market-fade" aria-hidden="true" />
           <button type="button" className="buffer-market-discover" aria-expanded={discoverOpen} onClick={() => setDiscoverOpen((open) => !open)}>Discover new prediction markets <span className="buffer-discover-stack" aria-hidden="true"><span /><span /><span /></span> <Icon name="arrow" size={14} /></button>
@@ -114,7 +129,7 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
           </div>
           <div className="buffer-bento-tile">
             <span>Freshness</span>
-            <b>{data?.fetchedAt ? new Date(data.fetchedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '—'}</b>
+            <b>{data?.fetchedAt ? new Date(data.fetchedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Waiting'}</b>
             <small>last read</small>
           </div>
           <div className="buffer-bento-tile buffer-bento-wide">
@@ -126,9 +141,9 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
           </div>
         </div>
       </div>
-      <aside className="buffer-markets-aside">
-        {aside ?? <div className="buffer-markets-image" style={{ background: '#00ff00', ...(src ? { backgroundImage: `url(${src})` } : {}) }} />}
-      </aside>
+      {(aside || src) && <aside className="buffer-markets-aside">
+        {aside ?? <div className="buffer-markets-image" style={{ backgroundImage: `url(${src})` }} />}
+      </aside>}
     </div>
   </section>;
 }

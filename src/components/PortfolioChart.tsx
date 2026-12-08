@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 // Deterministic 90-day sample series that ends at the $100 shown above the chart.
@@ -15,6 +16,16 @@ const DATA = RAW.map((value, index) => ({ day: index + 1, value: Math.round(valu
 export function PortfolioChart({ range = '30D' }: { range?: string }) {
   const days = Number.parseInt(range, 10) || 30;
   const data = DATA.slice(-days);
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const read = () => setDark(document.documentElement.dataset.theme === 'dark');
+    read();
+    window.addEventListener('buffer-theme', read);
+    return () => window.removeEventListener('buffer-theme', read);
+  }, []);
+  const ink = dark ? '#e8eef6' : '#172332';
+  const grid = dark ? '#2a3344' : '#d5dbe6';
+  const tip = dark ? '#121722' : '#ffffff';
   return (
     <div className="buffer-bento-graph">
       <ResponsiveContainer width="100%" height="100%">
@@ -28,8 +39,8 @@ export function PortfolioChart({ range = '30D' }: { range?: string }) {
           <XAxis dataKey="day" hide padding={{ left: 0, right: 0 }} />
           <YAxis hide width={0} domain={['dataMin - 10', 'dataMax + 5']} />
           <Tooltip
-            cursor={{ stroke: '#2e3139' }}
-            contentStyle={{ background: '#0b0d12', border: '1px solid #2e3139', borderRadius: 0, color: '#e8edf7', fontSize: 12 }}
+            cursor={{ stroke: grid }}
+            contentStyle={{ background: tip, border: `1px solid ${grid}`, borderRadius: 8, color: ink, fontSize: 12 }}
             labelFormatter={(day) => `Day ${day}`}
             formatter={(value) => [`$${value}`, 'Value']}
           />

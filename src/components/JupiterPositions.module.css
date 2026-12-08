@@ -15,3 +15,11 @@
 .card details dl { grid-template-columns: 1fr; margin: 2px 0; }
 .card details dd { font-size: 11px; line-height: 1.65; }
 @media (max-width: 480px) { .list { padding: 0 12px 14px; }.card { padding: 14px; }.card dl { grid-template-columns: 1fr; gap: 12px; } }
+
+:global(html[data-theme="dark"]) .card { background: #121722; border-color: #2a3344; }
+:global(html[data-theme="dark"]) .card header span,
+:global(html[data-theme="dark"]) .card dt,
+:global(html[data-theme="dark"]) .card dd small { color: #a9b6c8; }
+:global(html[data-theme="dark"]) .card header > small { background: #1a2744; color: #b9cbff; }
+:global(html[data-theme="dark"]) .card p { color: #e2b15a; }
+:global(html[data-theme="dark"]) .card details { border-top-color: #2a3344; }

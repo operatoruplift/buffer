@@ -9,8 +9,12 @@ import type { Wallet, WalletAccount } from '@wallet-standard/base';
 import { WalletBackpack, WalletPhantom, WalletSolflare } from '@web3icons/react';
 import { toast } from 'sonner';
 import { getSupabase } from '@/lib/supabase';
+import { DESIGN_MEDIA } from '@/lib/design-media';
+import { useMotionPreference } from '@/lib/use-motion-preference';
 import { Brand } from './Brand';
+import { DecorativeVideo } from './DecorativeVideo';
 import { LiquidGlass } from './LiquidGlass';
+import './auth-shell.css';
 import { authErrorMessage, AuthOperationError, clearRecovery, inspectAuthCallback, recoveryDeadline, rememberRecovery, runAuthOperation } from '@/lib/auth-flow';
 import { persistedAuthIdentity, persistedAuthSession, sameAuthSession, sessionIdentity, withIdentityBoundAuthSignIn, withIdentityBoundAuthUpdate, type AuthSessionIdentity } from '@/lib/auth-storage';
 
@@ -20,12 +24,13 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
   const router = useRouter();
   const [mode, setMode] = useState<Mode>(initialMode);
   const [email, setEmail] = useState('');
-  const [passwordStep, setPasswordStep] = useState(false);
-  const emailStep = mode === 'signin' && !passwordStep;
+  const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
+  const [video, setVideo] = useState<HTMLVideoElement | null>(null);
+  const { paused, toggleMotion, reducedMotion } = useMotionPreference();
   const [authReady, setAuthReady] = useState(false);
   const [sessionUser, setSessionUser] = useState<User | null>(null);
   const mounted = useRef(false);
@@ -47,7 +52,6 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
     if (next !== 'reset') { recoverySession.current = null; recoveryUntil.current = 0; clearRecovery(); }
     modeRef.current = next;
     setMode(next);
-    setPasswordStep(false);
     setBusy(false);
     setMessage('');
     setPassword('');
@@ -181,13 +185,6 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (emailStep) {
-      if (!event.currentTarget.reportValidity()) return;
-      setEmail(email.trim());
-      setMessage('');
-      setPasswordStep(true);
-      return;
-    }
     const db = getSupabase();
     if (!db) { toast.error('Email sign-in is unavailable right now.'); return; }
     if (!authReady || busy || operation.current || emailActionUnavailable) return;
@@ -243,37 +240,45 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
       if (isCurrent()) { operation.current = null; setBusy(false); }
     }
   }
-  const inputClass = 'h-[50px] w-full rounded-lg border border-[#778fae]/30 bg-white/70 px-3.5 text-base text-[#15253b] shadow-[inset_0_1px_2px_rgba(55,79,110,0.03)] placeholder:text-[#65748b] focus:bg-white/90 focus:outline-2 focus:outline-offset-[3px] focus:outline-[#315fe8]';
-  return <div className="relative isolate flex h-full flex-col overflow-hidden bg-white text-[#18251e]">
+  const inputClass = 'auth-input h-[50px] w-full rounded-lg border px-3.5 text-base shadow-[inset_0_1px_2px_rgba(55,79,110,0.03)] focus:outline-2 focus:outline-offset-[3px] focus:outline-[#315fe8]';
+  const title = mode === 'signup' ? 'Create your account' : mode === 'forgot' ? 'Find your way back' : mode === 'reset' ? 'Choose a new password' : 'Sign in to Buffer';
+  const showForm = configured && !emailActionUnavailable;
+  return <div className="relative isolate flex h-full flex-col overflow-hidden text-[var(--auth-ink)]">
     <div className="flex min-h-0 flex-1 items-stretch justify-center">
-      <div className="flex w-full bg-[#e5e7eb] p-2">
-        <div className="relative flex flex-1 items-center justify-center overflow-hidden rounded-[18px] bg-[#315fe8] px-4 py-6">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(circle,rgba(147,180,255,0.35)_4px,transparent_4.5px),radial-gradient(circle,transparent_3px,rgba(147,180,255,0.55)_3.5px,rgba(147,180,255,0.55)_4px,transparent_4.5px)] [background-position:0_0,20px_20px] [background-size:40px_40px]" />
-          <section aria-labelledby="auth-title" className="relative isolate z-[1] mx-auto w-full max-w-[512px] rounded-2xl bg-white p-[clamp(16px,4vw,28px)]">
-            <LiquidGlass video={null} paused reducedMotion />
+      <div className="flex w-full bg-[var(--auth-ring)] p-2">
+        <div className="relative flex flex-1 items-center justify-center overflow-hidden rounded-[18px] bg-[var(--auth-frame)] px-4 py-6">
+          <DecorativeVideo {...DESIGN_MEDIA.auth} className="auth-scene" paused={paused} onVideoElement={setVideo} name="auth" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] bg-[radial-gradient(circle,rgba(147,180,255,0.35)_4px,transparent_4.5px),radial-gradient(circle,transparent_3px,rgba(147,180,255,0.55)_3.5px,rgba(147,180,255,0.55)_4px,transparent_4.5px)] [background-position:0_0,20px_20px] [background-size:40px_40px]" />
+          <section aria-labelledby="auth-title" className="auth-card relative isolate z-[2] mx-auto w-full max-w-[512px] rounded-2xl p-[clamp(16px,4vw,28px)]">
+            <LiquidGlass video={video} paused={paused} reducedMotion={reducedMotion} />
             <div className="relative z-[1] text-center">
               <div className="mb-5 flex flex-col items-center">
                 <span className="mb-3.5 inline-flex"><Brand /></span>
-                <p id="auth-title" className="text-[18px] font-semibold tracking-[.02em] text-[#18251e]">Welcome to the future of finance</p>
-                <p className="mt-1.5 self-stretch rounded-md bg-[#315fe8]/20 px-3 py-2 text-[15px] leading-[1.5] text-[#2445a8]">Clear, read-only views of your Solana perpetual positions.</p>
+                <h1 id="auth-title" className="text-[clamp(26px,4vw,32px)] font-semibold leading-tight text-[var(--auth-ink)]">{title}</h1>
+                <p className="mt-2 max-w-[36ch] text-[15px] leading-[1.5] text-[var(--auth-muted)]">Keep your scenarios close. Save a perspective today, and return to it tomorrow.</p>
                 {(mode === 'forgot' || mode === 'reset') && <p className="text-[15px] leading-[1.75] text-[#45566c]">{mode === 'forgot' ? 'We’ll send a recovery link to your account’s email address.' : 'Set a new password for your private cloud library.'}</p>}
                 {sessionUser && mode !== 'reset' && <p role="status" className="text-[15px] leading-[1.75] text-[#45566c]">Signed in as {sessionUser.email || 'your cloud account'}. <Link href="/app">Open your library</Link></p>}
               </div>
-              <form onSubmit={submit} className="flex flex-col gap-4">
+              {showForm ? <form onSubmit={submit} className="flex flex-col gap-4">
                 {mode !== 'reset' && <div className="text-left">
-                  <label htmlFor="auth-email" className="mb-2 block text-[15px] font-semibold text-[#2e4054]">Email address</label>
+                  <label htmlFor="auth-email" className="mb-2 block text-[15px] font-semibold text-[var(--auth-label)]">Email address</label>
                   <input id="auth-email" type="email" name="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" required maxLength={254} placeholder="you@example.com" disabled={busy} className={inputClass} />
                 </div>}
-                {mode !== 'forgot' && !emailStep && <div className="text-left">
-                  <label htmlFor="auth-password" className="mb-2 block text-[15px] font-semibold text-[#2e4054]">Password</label>
+                {mode !== 'forgot' && <div className="text-left">
+                  <label htmlFor="auth-password" className="mb-2 block text-[15px] font-semibold text-[var(--auth-label)]">Password</label>
                   <div className="relative">
                     <input id="auth-password" type={passwordVisible ? 'text' : 'password'} name="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} minLength={mode === 'signin' ? 1 : 12} maxLength={128} required placeholder={mode === 'signin' ? 'Your password' : 'At least 12 characters'} disabled={busy} className={`${inputClass} pr-[66px]`} />
-                    <button type="button" className="absolute right-[3px] top-[3px] min-h-11 min-w-[58px] rounded-[5px] px-2.5 text-sm font-semibold text-[#3b5280] hover:bg-[#315fe8]/5" onClick={() => setPasswordVisible(value => !value)} aria-label={passwordVisible ? 'Hide password' : 'Show password'} aria-pressed={passwordVisible}>{passwordVisible ? 'Hide' : 'Show'}</button>
+                    <button type="button" className="absolute right-[3px] top-[3px] min-h-11 min-w-[58px] rounded-[5px] px-2.5 text-sm font-semibold text-[var(--auth-link)] hover:bg-[#315fe8]/5" onClick={() => setPasswordVisible(value => !value)} aria-label={passwordVisible ? 'Hide password' : 'Show password'} aria-pressed={passwordVisible}>{passwordVisible ? 'Hide' : 'Show'}</button>
                   </div>
                 </div>}
-                <button type="submit" className="inline-flex min-h-[50px] w-full items-center justify-center rounded-full border border-black bg-black px-[18px] py-2.5 text-base font-medium text-white hover:bg-[#222] disabled:opacity-50" disabled={busy || (!emailStep && (!authReady || emailActionUnavailable))}>{busy ? 'One moment…' : emailStep ? 'Continue' : mode === 'signup' ? 'Create account' : mode === 'forgot' ? 'Send recovery link' : mode === 'reset' ? 'Update password' : 'Sign in'}</button>
-                <p role="status" aria-live="polite" className="-mt-2 text-sm leading-[1.7] text-[#374b68] empty:hidden">{message}</p>
-              </form>
+                {mode === 'signin' && <div className="flex justify-end"><button type="button" className="min-h-8 border-0! bg-transparent! p-0! text-sm font-medium text-[var(--auth-link)]! underline" disabled={busy} onClick={() => changeMode('forgot')}>Forgot password?</button></div>}
+                <button type="submit" className="auth-submit inline-flex min-h-[50px] w-full items-center justify-center rounded-full border px-[18px] py-2.5 text-base font-medium disabled:opacity-50" disabled={busy || !authReady}>{busy ? 'One moment…' : mode === 'signup' ? 'Create account' : mode === 'forgot' ? 'Send recovery link' : mode === 'reset' ? 'Update password' : 'Sign in'}</button>
+                <p role="status" aria-live="polite" className="-mt-2 text-sm leading-[1.7] text-[var(--auth-muted)] empty:hidden">{message}</p>
+              </form> : <div role="status" className="text-left text-[15px] leading-[1.8] text-[var(--auth-muted)]">
+                <p>Cloud accounts are being configured. You can explore live accounts, save scenarios on this device, and download reports now. No sign-up is needed.</p>
+                <p className="mt-4">Already have a confirmed cloud account? <button type="button" className="min-h-8 border-0! bg-transparent! p-0! font-semibold text-[var(--auth-link)]! underline" onClick={() => changeMode('signin')}>Sign in</button></p>
+                {message && <p className="mt-3">{message}</p>}
+              </div>}
               <div className="mt-3.5">
                 <p className="text-[13px] text-[#5b6878]">or continue with</p>
                 <div className="mt-3 flex flex-wrap justify-center gap-3">
@@ -302,14 +307,17 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
                   ))}
                 </div>
               </div>
-              {mode !== 'reset' && <div className="mt-6 flex flex-col items-center text-base">
+              {showForm && mode !== 'reset' && <div className="mt-6 flex flex-col items-center text-base">
                 <p className="text-center font-semibold leading-[1.7] text-[#465970]">{mode === 'signup' || mode === 'forgot' ? 'Already have an account?' : 'New to Buffer?'} <button type="button" className="min-h-6 border-0! bg-transparent! p-0! font-[inherit] font-semibold text-[#254fc6]! underline decoration-[#254fc6]/35 underline-offset-[3px] hover:decoration-current" disabled={busy} onClick={() => changeMode(mode === 'signin' ? 'signup' : 'signin')}>{mode === 'signin' ? 'Create account' : 'Sign in'}</button></p>
-                {mode === 'signin' && <p className="leading-[1.7] text-[#465970]">Trouble signing in? <button type="button" className="min-h-6 border-0! bg-transparent! p-0! font-[inherit] font-medium text-[#254fc6]! underline decoration-[#254fc6]/35 underline-offset-[3px] hover:decoration-current" disabled={busy} onClick={() => changeMode('forgot')}>Reset password</button></p>}
               </div>}
+              <Link href="/app" className="auth-guest mt-5 flex min-h-12 items-center justify-between gap-3 rounded-lg px-3.5 text-sm font-semibold no-underline">Continue without an account <span aria-hidden="true">→</span></Link>
             </div>
           </section>
         </div>
       </div>
     </div>
+    <button type="button" className="auth-motion" onClick={toggleMotion} aria-pressed={paused} aria-label={paused ? 'Resume page animations' : 'Pause page animations'}>
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">{paused ? <path d="m5 3 8 5-8 5Z" /> : <><rect x="4" y="3" width="3" height="10" rx="1" /><rect x="9" y="3" width="3" height="10" rx="1" /></>}</svg>
+    </button>
   </div>;
 }
