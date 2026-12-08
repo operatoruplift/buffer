@@ -1,9 +1,9 @@
 :root {
-  --bg: #f7f8fa;
+  --bg: #f5f5ef;
   --surface: #fff;
-  --text: #172332;
+  --text: #18251e;
   --muted: #5b6878;
-  --border: #dde3ea;
+  --border: #e2e2d8;
   --blue: #315fe8;
   --link: #315fe8;
   --amber: #9a650a;
@@ -11,18 +11,18 @@
   --red: #b74448;
   --up: #12796c;
   --down: #b74448;
-  --header-bg: #fff;
+  --header-bg: #f5f5ef;
   --button-bg: #fff;
-  --button-hover: #f3f5fa;
-  --button-border: #bcc8dc;
-  --input-bg: #fcfcfd;
-  --table-head: #fafbfc;
-  --line-soft: #edf0f4;
+  --button-hover: #f0f0ea;
+  --button-border: #e2e2d8;
+  --input-bg: #fff;
+  --table-head: #f5f5ef;
+  --line-soft: #e8e8e0;
   --focus: #7b9af4;
-  --skeleton: #e6ebf2;
-  --skeleton-shine: #f7f9fc;
-  --shadow: 0 16px 36px rgb(30 48 78 / 8%);
-  --wash: #f8fbff;
+  --skeleton: #e6e6dc;
+  --skeleton-shine: #f5f5ef;
+  --shadow: none;
+  --wash: #f5f5ef;
   --wash-blue: #eef3ff;
   --wash-amber: #fcf6e9;
   --wash-red: #fff7f7;
@@ -175,7 +175,7 @@ svg {
   gap: 8px;
   min-height: 42px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--button-bg);
   color: var(--text);
   padding: 9px 15px;
@@ -307,7 +307,7 @@ svg {
 .surface {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 13px;
+  border-radius: 0;
 }
 .positions.surface {
   position: relative;
@@ -342,7 +342,7 @@ svg {
   align-items: center;
   gap: 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 0;
   flex: 1;
   padding: 0 12px;
   background: #fcfcfd;
@@ -414,7 +414,7 @@ svg {
   border: 1px solid #e8d7b7;
   background: #fcf6e9;
   color: var(--amber);
-  border-radius: 4px;
+  border-radius: 0;
 }
 .account-strip {
   display: flex;
@@ -435,8 +435,8 @@ svg {
 .account-icon {
   height: 39px;
   width: 39px;
-  border-radius: 10px;
-  background: #edf1f8;
+  border-radius: 0;
+  background: #e6ebe3;
   color: #526581;
   display: flex;
   align-items: center;
@@ -587,7 +587,7 @@ svg {
 .risk-status {
   flex-shrink: 0;
   padding: 5px 9px;
-  border-radius: 999px;
+  border-radius: 0;
   background: #e7f5f1;
   color: var(--teal);
   font-size: 10px;
@@ -662,8 +662,8 @@ svg {
 }
 .count-badge {
   font-size: 11px;
-  background: #f1f3f7;
-  border-radius: 6px;
+  background: var(--wash);
+  border-radius: 0;
   min-width: 26px;
   text-align: center;
   padding: 3px 5px;
@@ -744,9 +744,9 @@ td > small {
 .market-directory[open] summary > svg { transform: rotate(-90deg); }
 .market-directory-content { padding: 0 0 16px; }
 .market-search-label { display: block; margin-bottom: 8px; font-size: 11px; color: var(--muted); }
-.market-directory input { width: 100%; min-height: 44px; border: 1px solid #dbe3f1; border-radius: 9px; padding: 10px 12px; background: #f8faff; color: var(--text); font: inherit; font-size: 16px; }
+.market-directory input { width: 100%; min-height: 44px; border: 1px solid var(--border); border-radius: 0; padding: 10px 12px; background: var(--input-bg); color: var(--text); font: inherit; font-size: 16px; }
 .market-symbols { display: flex; flex-wrap: wrap; gap: 7px; max-height: 205px; overflow-y: auto; margin: 13px 0; padding: 1px; }
-.market-symbols > span { padding: 7px 9px; border: 1px solid #e3e9f4; border-radius: 6px; background: #f8faff; font-size: 11px; font-weight: 600; }
+.market-symbols > span { padding: 7px 9px; border: 1px solid var(--border); border-radius: 0; background: var(--wash); font-size: 11px; font-weight: 600; }
 .market-directory-content p { color: var(--muted); font-size:12px; line-height: 1.6; margin: 0; }
 .live-example {
   display: flex;
@@ -763,9 +763,9 @@ td > small {
   gap: 10px;
   min-height: 44px;
   padding: 10px 13px;
-  border: 1px solid #dbe3f1;
-  border-radius: 9px;
-  background: #f8faff;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--input-bg);
   color: var(--blue);
   font-size: 12px;
   font-weight: 600;
@@ -1004,9 +1004,9 @@ input[type="range"]::-moz-range-thumb {
 .presets button {
   padding: 6px 0;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  background: white;
-  color: #172332;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
   font-size: 10px;
   min-height: 31px;
 }
@@ -1148,7 +1148,7 @@ input[type="range"]::-moz-range-thumb {
   border: 1px solid #ead9ba;
   background: #fffbf2;
   color: var(--amber);
-  border-radius: 9px;
+  border-radius: 0;
   margin: 16px 0;
 }
 .alert > div {
@@ -1261,7 +1261,7 @@ footer {
   gap: 8px;
   background: var(--text);
   color: white;
-  border-radius: 9px;
+  border-radius: 0;
   padding: 11px 16px;
   font-size: 12px;
   box-shadow: 0 4px 20px #17233220;
@@ -1330,7 +1330,7 @@ footer {
   background: #f2f5fc;
   border: 1px solid #e1e8f6;
   padding: 16px;
-  border-radius: 8px;
+  border-radius: 0;
   font-size: 13px;
   font-weight: 550;
   margin-bottom: 14px;
@@ -1924,7 +1924,7 @@ footer {
 .liquidation-estimate-heading h3 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: -.2px; }
 .liquidation-estimate-heading span { color: var(--muted); font-family: var(--mono, ui-monospace, monospace); font-size: 10px; }
 .liquidation-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
-.liquidation-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: start; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid #e0e6ef; }
+.liquidation-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: start; padding: 10px 12px; border-radius: 0; background: var(--surface); border: 1px solid var(--border); }
 .liquidation-list li > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .liquidation-list li > div:last-child { text-align: right; }
 .liquidation-list li strong { color: var(--text); font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }

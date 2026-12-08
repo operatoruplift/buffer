@@ -11,10 +11,10 @@
   width: 100%;
   min-height: 40px;
   padding: 9px 12px;
-  border: 1px solid #dbe3f1;
-  border-radius: 10px;
-  background: #f8faff;
-  color: #315fe8;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
   box-shadow: 0 1px 2px #10285704;
   text-align: left;
   font-size: 12px;
@@ -37,8 +37,8 @@
 
 .buffer-select-trigger:hover:not(:disabled),
 .buffer-select-trigger.is-open {
-  background: #eef3ff;
-  border-color: #b1c4f7;
+  background: var(--wash-blue);
+  border-color: var(--blue);
 }
 
 .buffer-select-trigger.is-open > svg {
@@ -68,9 +68,9 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
   padding: 5px;
-  border: 1px solid #dce4f2;
-  border-radius: 13px;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
   box-shadow: 0 14px 42px #16346620, 0 3px 10px #1634660a;
 }
 
@@ -81,8 +81,8 @@
   gap: 16px;
   min-height: 44px;
   padding: 10px;
-  border-radius: 8px;
-  color: #243349;
+  border-radius: 0;
+  color: var(--text);
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -194,7 +194,7 @@
   min-height: 32px;
   padding: 5px 12px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--surface);
   color: var(--text);
   font-size: 11px;
@@ -216,12 +216,12 @@
 
 html[data-theme="dark"] .buffer-select-trigger,
 html[data-theme="dark"] .buffer-select-list {
-  background: #121722;
-  border-color: #2a3344;
-  color: #d5e0ff;
+  background: #131316;
+  border-color: #2e3139;
+  color: #e8edf7;
 }
-html[data-theme="dark"] .buffer-select-option { color: #e8eef6; }
-html[data-theme="dark"] .buffer-select-option small { color: #a9b6c8; }
+html[data-theme="dark"] .buffer-select-option { color: #e8edf7; }
+html[data-theme="dark"] .buffer-select-option small { color: #8ea1c0; }
 html[data-theme="dark"] .buffer-select-option:hover,
 html[data-theme="dark"] .buffer-select-option[aria-selected="true"],
-html[data-theme="dark"] .buffer-select-option.is-active { background: #1c2636; }
+html[data-theme="dark"] .buffer-select-option.is-active { background: #1b1b20; }

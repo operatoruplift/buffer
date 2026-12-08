@@ -137,7 +137,7 @@
   .card, .card * { animation: none !important; transition: none !important; }
 }
 
-:global(html[data-theme="dark"]) .section { background: #07090d; color: #e8eef6; }
+:global(html[data-theme="dark"]) .section { background: #040507; color: #e8edf7; }
 :global(html[data-theme="dark"]) .heading > p,
 :global(html[data-theme="dark"]) .sectionNote { color: #a9b6c8; }
 /* Feature cards keep their light artwork, so the type on them stays dark. */

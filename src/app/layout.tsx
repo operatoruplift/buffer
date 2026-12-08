@@ -12,7 +12,7 @@ const description = 'A clear snapshot of your Solana perpetual positions and the
 export const metadata: Metadata = {
   // Absolute URLs for social cards and canonical links.
   metadataBase: new URL(SITE_URL),
-  title: 'Buffer — understand your perp exposure',
+  title: 'Buffer. Understand your perp exposure',
   description,
   icons: {
     icon: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, statusBarStyle: 'default', title: 'Buffer' },
   applicationName: 'Buffer',
   openGraph: {
-    title: 'Buffer — understand your perp exposure',
+    title: 'Buffer. Understand your perp exposure',
     description,
     url: SITE_URL,
     siteName: 'Buffer',
@@ -34,15 +34,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Buffer — understand your perp exposure',
+    title: 'Buffer. Understand your perp exposure',
     description,
     images: ['/brand/preview.png'],
   },
 };
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f7f8f5' },
-    { media: '(prefers-color-scheme: dark)', color: '#07090d' },
+    { media: '(prefers-color-scheme: light)', color: '#f5f5ef' },
+    { media: '(prefers-color-scheme: dark)', color: '#040507' },
   ],
   viewportFit: 'cover',
 };

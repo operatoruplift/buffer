@@ -60,12 +60,12 @@ html:not([data-theme="dark"]) .theme-icon-sun { display: none; }
 .app-theme-toggle {
   width: 44px;
   height: 44px;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
 }
-.app-theme-toggle { border-radius: 11px; }
+.app-theme-toggle { border-radius: 0; }
 
 html[data-theme="dark"] .header { background: var(--header-bg); }
 html[data-theme="dark"] .button { background: var(--button-bg); color: var(--text); border-color: var(--button-border); }

@@ -38,7 +38,7 @@
 }
 .sources li {
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 5px 10px;
   font-size: 11px;
   background: #fff;
@@ -72,8 +72,8 @@
   max-width: 100%;
   min-width: 0;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fff;
+  border-radius: 0;
+  background: var(--surface);
 }
 .table {
   width: 100%;
@@ -165,7 +165,7 @@
 }
 .skeletonRow {
   height: 56px;
-  border-radius: 12px;
+  border-radius: 0;
   border: 1px solid var(--border);
   background: linear-gradient(90deg, var(--skeleton) 0%, var(--skeleton-shine) 50%, var(--skeleton) 100%);
   background-size: 200% 100%;
