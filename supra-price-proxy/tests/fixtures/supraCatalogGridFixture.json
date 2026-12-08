@@ -1,0 +1,58 @@
+{
+  "data": {
+    "catalog": {
+      "edges": [
+        {
+          "instrumentId": "484",
+          "providerId": "20",
+          "instrumentTypeId": "1",
+          "displayName": "BTC/USDC",
+          "volume24h": "10.915311464091662",
+          "volume1h": "0.13242754373376547",
+          "volume7d": "-21.8475578975778",
+          "volume24hHigh": "true",
+          "volume1hHigh": "true",
+          "volume7DHigh": "false",
+          "displayNameForTradingPair": "BTC/USDC",
+          "pairIndex": 45,
+          "description": "Live Bitcoin to USD Coin (BTC/USDC) price feed powered by Supra's secure oracle network. View real-time prices, price charts, and market cap data.",
+          "title": "BTC/USDC: Bitcoin (BTC) to USD Coin (USDC) Live Price Feed",
+          "price": {
+            "id": "1796574785173",
+            "price": "46890.65",
+            "volume24h": null,
+            "priceChange24h": null,
+            "__typename": "CatalogPrice"
+          },
+          "marketCap": "941288374339",
+          "__typename": "CatalogEdge"
+        },
+        {
+          "instrumentId": "488",
+          "providerId": "20",
+          "instrumentTypeId": "1",
+          "displayName": "BNB/USDT",
+          "volume24h": "11.976464016566297",
+          "volume1h": "0.7056028681802851",
+          "volume7d": "-16.344023920070914",
+          "volume24hHigh": "true",
+          "volume1hHigh": "true",
+          "volume7DHigh": "false",
+          "displayNameForTradingPair": "BNB/USDT",
+          "pairIndex": 49,
+          "description": "Track the real-time price of BNB/Tether (BNB/USDT) with our live price feed. Get the latest data for the bnb_usdt trading pair.",
+          "title": "BNB to Tether Price Feed | BNB/USDT",
+          "price": {
+            "id": "1796574786192",
+            "price": "461.93",
+            "volume24h": null,
+            "priceChange24h": null,
+            "__typename": "CatalogPrice"
+          },
+          "marketCap": "60624644255",
+          "__typename": "CatalogEdge"
+        }
+      ]
+    }
+  }
+}

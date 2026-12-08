@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { usePathname } from 'next/navigation';
 import { Icon, Mark } from './Icons';
 import styles from './PwaClient.module.css';
 
@@ -37,6 +38,7 @@ function isInstalled() {
 export default function PwaClient() {
   const online = useSyncExternalStore(subscribeNetwork, () => navigator.onLine, () => true);
   const standalone = useSyncExternalStore(subscribeInstallation, isInstalled, () => false);
+  const pathname = usePathname();
   const [installedThisSession, setInstalledThisSession] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
   const [installing, setInstalling] = useState(false);
@@ -74,7 +76,13 @@ export default function PwaClient() {
     };
     window.addEventListener('beforeinstallprompt', captureInstall);
     window.addEventListener('appinstalled', installed);
-    if ('serviceWorker' in navigator && window.isSecureContext) {
+    if (process.env.NODE_ENV === 'development' && 'serviceWorker' in navigator) {
+      // A service worker caching the dev bundle serves stale CSS after edits; clear it in development.
+      void navigator.serviceWorker.getRegistrations()
+        .then((registrations) => Promise.all(registrations.map((item) => item.unregister())))
+        .then(() => ('caches' in window ? caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key)))) : undefined));
+    }
+    if (process.env.NODE_ENV !== 'development' && 'serviceWorker' in navigator && window.isSecureContext) {
       navigator.serviceWorker.addEventListener('controllerchange', controllerChanged);
       navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' })
         .then(async (result) => {
@@ -99,6 +107,9 @@ export default function PwaClient() {
       if ('serviceWorker' in navigator) navigator.serviceWorker.removeEventListener('controllerchange', controllerChanged);
     };
   }, []);
+
+  // The auth page is a clean sign-in surface: no install/offline panel there.
+  if (pathname === '/auth') return null;
 
   async function install() {
     if (!installPrompt || installing) return;

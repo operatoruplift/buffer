@@ -2,6 +2,18 @@
 
 Research and implementation date: September 12, 2026.
 
+## Auth form: the sign-in card
+
+These requirements apply only to `/auth`, and the card now implements them:
+
+- **Type:** Inter, inherited from the root layout. No `font-sans` override, and no letter-spacing on labels or secondary copy.
+- **Layout:** a full-viewport 3×3 grid in `src/app/auth/page.tsx`. The auth form occupies the centre cell and the legal copy the bottom-centre cell. Cells are white with 2px `#e5e7eb` borders on the inner edges of the corner cells; the middle column is capped at 600px.
+- **Frame:** a square grey `#e5e7eb` ring (8px) around a Buffer-blue `#315fe8` panel carrying a tiled checkerboard of filled and outlined dots. Four small grey dots mark the centre cell’s vertices.
+- **Card:** white, no border or shadow, 16–28px padding, 15–16px text.
+- **Sign-in:** two steps. Email and a rounded black “Continue” button first; the password field and “Sign in” appear second. Wallet Standard wallets are detected and drawn as blue circular buttons under “or continue with”. When none are installed, Phantom, Solflare and Backpack appear as install links, each with a hover tooltip naming it.
+- **Secondary actions:** “New to Buffer? Create account” and “Trouble signing in? Reset password” sit at the bottom of the card.
+- **Restraint:** no entrance animations, no background video, and no page scroll; the route is exactly one viewport tall.
+
 ## Current landing motion — September 23, 2026
 
 The selected Meridial Light hero and supplied B4/B6 media remain the current design; the catalog recommendations below record the earlier September 12 research. Premium access to [Scroll Landing Page](https://motionsites.ai/?prompt=scroll-landing) was verified through the MotionSites connector on September 23. Its viewport-triggered editorial pacing and exponential easing informed the new scroll treatment. Buffer implements that treatment with native CSS, IntersectionObserver and a bounded animation-frame callback in its existing Next.js application. The template's football identity, dark full-screen layout, fixed loading screen and video scrubbing are not part of Buffer.
