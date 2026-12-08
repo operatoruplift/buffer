@@ -256,8 +256,8 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
                 <span className="mb-3.5 inline-flex"><Brand /></span>
                 <h1 id="auth-title" className="text-[clamp(26px,4vw,32px)] font-semibold leading-tight text-[var(--auth-ink)]">{title}</h1>
                 <p className="mt-2 max-w-[36ch] text-[15px] leading-[1.5] text-[var(--auth-muted)]">Keep your scenarios close. Save a perspective today, and return to it tomorrow.</p>
-                {(mode === 'forgot' || mode === 'reset') && <p className="text-[15px] leading-[1.75] text-[#45566c]">{mode === 'forgot' ? 'We’ll send a recovery link to your account’s email address.' : 'Set a new password for your private cloud library.'}</p>}
-                {sessionUser && mode !== 'reset' && <p role="status" className="text-[15px] leading-[1.75] text-[#45566c]">Signed in as {sessionUser.email || 'your cloud account'}. <Link href="/app">Open your library</Link></p>}
+                {(mode === 'forgot' || mode === 'reset') && <p className="text-[15px] leading-[1.75] text-[var(--auth-muted)]">{mode === 'forgot' ? 'We’ll send a recovery link to your account’s email address.' : 'Set a new password for your private cloud library.'}</p>}
+                {sessionUser && mode !== 'reset' && <p role="status" className="text-[15px] leading-[1.75] text-[var(--auth-muted)]">Signed in as {sessionUser.email || 'your cloud account'}. <Link href="/app">Open your library</Link></p>}
               </div>
               {showForm ? <form onSubmit={submit} className="flex flex-col gap-4">
                 {mode !== 'reset' && <div className="text-left">
@@ -280,7 +280,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
                 {message && <p className="mt-3">{message}</p>}
               </div>}
               <div className="mt-3.5">
-                <p className="text-[13px] text-[#5b6878]">or continue with</p>
+                <p className="text-[13px] text-[var(--auth-muted)]">or continue with</p>
                 <div className="mt-3 flex flex-wrap justify-center gap-3">
                   {wallets.length ? wallets.map((wallet) => (
                     <span key={wallet.name} className="group relative inline-flex">
@@ -308,7 +308,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
                 </div>
               </div>
               {showForm && mode !== 'reset' && <div className="mt-6 flex flex-col items-center text-base">
-                <p className="text-center font-semibold leading-[1.7] text-[#465970]">{mode === 'signup' || mode === 'forgot' ? 'Already have an account?' : 'New to Buffer?'} <button type="button" className="min-h-6 border-0! bg-transparent! p-0! font-[inherit] font-semibold text-[#254fc6]! underline decoration-[#254fc6]/35 underline-offset-[3px] hover:decoration-current" disabled={busy} onClick={() => changeMode(mode === 'signin' ? 'signup' : 'signin')}>{mode === 'signin' ? 'Create account' : 'Sign in'}</button></p>
+                <p className="text-center font-semibold leading-[1.7] text-[var(--auth-muted)]">{mode === 'signup' || mode === 'forgot' ? 'Already have an account?' : 'New to Buffer?'} <button type="button" className="min-h-6 border-0! bg-transparent! p-0! font-[inherit] font-semibold text-[var(--auth-link)]! underline decoration-[var(--auth-link)]/35 underline-offset-[3px] hover:decoration-current" disabled={busy} onClick={() => changeMode(mode === 'signin' ? 'signup' : 'signin')}>{mode === 'signin' ? 'Create account' : 'Sign in'}</button></p>
               </div>}
               <Link href="/app" className="auth-guest mt-5 flex min-h-12 items-center justify-between gap-3 rounded-lg px-3.5 text-sm font-semibold no-underline">Continue without an account <span aria-hidden="true">→</span></Link>
             </div>
