@@ -20,4 +20,10 @@
 .sheet[data-motion-paused=true], .sheet[data-motion-paused=true] nav a { animation: none; }
 @media (max-width: 800px) { .opener { display: block; height: auto; align-self: stretch; margin: 0; padding: 0 13px; background: #fff; border: 1px solid #e5e7eb; border-left: 0; border-radius: 0; } }
 @media (prefers-reduced-motion: reduce) { .sheet[open], .sheet[open] nav a { animation: none; } }
+:global(html[data-theme="dark"]) .opener { background: #13161c; border-color: #2a3344; }
+:global(html[data-theme="dark"]) .opener span { background: #e8eef6; }
+:global(html[data-theme="dark"]) .sheet { background: #10151d; color: #e8eef6; border-left-color: #2a3344; }
+:global(html[data-theme="dark"]) .top button { border-color: #2a3344; color: #e8eef6; }
+:global(html[data-theme="dark"]) .sheet nav a { color: #e8eef6; border-bottom-color: #2a3344; }
+:global(html[data-theme="dark"]) .sheet > p { color: #a9b6c8; }
 @media (max-height: 450px) { .top { margin-bottom: 15px; } .sheet nav { gap: 0; } .sheet > p { margin-top: 16px; } }

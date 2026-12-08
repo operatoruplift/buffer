@@ -5,9 +5,28 @@
   --muted: #5b6878;
   --border: #dde3ea;
   --blue: #315fe8;
+  --link: #315fe8;
   --amber: #9a650a;
   --teal: #12796c;
   --red: #b74448;
+  --up: #12796c;
+  --down: #b74448;
+  --header-bg: #fff;
+  --button-bg: #fff;
+  --button-hover: #f3f5fa;
+  --button-border: #bcc8dc;
+  --input-bg: #fcfcfd;
+  --table-head: #fafbfc;
+  --line-soft: #edf0f4;
+  --focus: #7b9af4;
+  --skeleton: #e6ebf2;
+  --skeleton-shine: #f7f9fc;
+  --shadow: 0 16px 36px rgb(30 48 78 / 8%);
+  --wash: #f8fbff;
+  --wash-blue: #eef3ff;
+  --wash-amber: #fcf6e9;
+  --wash-red: #fff7f7;
+  --wash-teal: #e7f5f1;
 }
 * {
   box-sizing: border-box;
@@ -37,7 +56,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid #7b9af4;
+  outline: 3px solid var(--focus);
 }
 button {
   cursor: pointer;
@@ -50,7 +69,7 @@ button {
   color: inherit;
 }
 a {
-  color: var(--blue);
+  color: var(--link);
   text-decoration: none;
 }
 a:hover {
@@ -84,7 +103,7 @@ svg {
   flex-shrink: 0;
 }
 .header {
-  background: #fff;
+  background: var(--header-bg);
   border-bottom: 1px solid var(--border);
 }
 .header-inner {
@@ -157,15 +176,16 @@ svg {
   min-height: 42px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: white;
+  background: var(--button-bg);
+  color: var(--text);
   padding: 9px 15px;
   font-size: 12px;
   font-weight: 550;
   white-space: nowrap;
 }
 .button:hover:not(:disabled) {
-  background: #f3f5fa;
-  border-color: #bcc8dc;
+  background: var(--button-hover);
+  border-color: var(--button-border);
 }
 .button.primary {
   background: var(--blue);
@@ -292,14 +312,14 @@ svg {
 .positions.surface {
   position: relative;
   isolation: isolate;
-  background-color: #fff;
-  box-shadow: 0 16px 36px rgba(30, 48, 78, 0.08);
+  background-color: var(--surface);
+  box-shadow: var(--shadow);
 }
 .positions.surface .panel-heading,
 .positions.surface .position-table,
 .positions.surface .position-cards,
 .positions.surface .table-note {
-  background-color: #fff;
+  background-color: var(--surface);
 }
 .address-panel {
   padding: 20px 22px 16px;

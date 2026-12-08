@@ -14,6 +14,7 @@ import {
   type Payer,
   type SolanaSpread,
 } from '@/lib/funding-board';
+import { ThemeToggle } from './ThemeToggle';
 import styles from './FundingBoard.module.css';
 
 const PAYER_LABEL: Record<Payer, string> = {
@@ -106,6 +107,7 @@ export default function FundingBoardView() {
           <span className="descriptor">Solana <span>·</span> Funding</span>
         </Link>
         <div className="header-actions">
+          <ThemeToggle className="buffer-theme-toggle app-theme-toggle" />
           <Link className="button subtle" href="/app/funding" aria-current="page">Funding</Link>
           <Link className="button subtle" href="/app">Explorer</Link>
           <AccountPanel report={null} />
@@ -133,7 +135,10 @@ export default function FundingBoardView() {
       </div>
       <p className={styles.hint}>The restatement is the hourly percent times 8. It is not a rate a venue settled. A positive percent means longs pay shorts.</p>
       {error && <p className={styles.alert} role="alert">{error}</p>}
-      {loading && <p role="status">Reading Velocity, Pacifica, Phoenix, and the Hyperliquid reference.</p>}
+      {loading && <div className={styles.skeleton} role="status" aria-label="Reading Velocity, Pacifica, Phoenix, and the Hyperliquid reference.">
+        <span className="sr-only">Reading Velocity, Pacifica, Phoenix, and the Hyperliquid reference.</span>
+        {Array.from({ length: 6 }, (_, index) => <span key={index} className={styles.skeletonRow} />)}
+      </div>}
       {board && <>
         <ul className={styles.sources} aria-label="Source status">
           {board.sources.map((source) => <li key={source.id} data-state={source.state} data-testid={`source-${source.id}`}><strong>{source.label}</strong> · {source.state === 'ready' ? 'Ready' : 'Unavailable'}</li>)}

@@ -74,9 +74,19 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
           <span className="buffer-market-meta">mcap <b>{row.marketCap}</b></span>
           <span className="buffer-market-arrow" aria-hidden="true"><Icon name="arrow" size={16} /></span>
         </div>)}
-        {!rows.length && <div className="buffer-market-row buffer-market-empty">
-          <span className="buffer-market-name">{failed ? 'Could not load prices.' : 'Loading prices…'}</span>
+        {!rows.length && failed && <div className="buffer-market-row buffer-market-empty">
+          <span className="buffer-market-name">Could not load prices.</span>
         </div>}
+        {!rows.length && !failed && <>
+          <p className="sr-only" role="status">Loading prices.</p>
+          {Array.from({ length: 8 }, (_, index) => <div key={index} className="buffer-market-row buffer-market-skeleton" aria-hidden="true">
+            <span className="buffer-skel buffer-skel-token" />
+            <span className="buffer-skel buffer-skel-name" />
+            <span className="buffer-skel buffer-skel-meta" />
+            <span className="buffer-skel buffer-skel-meta" />
+            <span />
+          </div>)}
+        </>}
         <div className="buffer-market-tail">
           <div className="buffer-market-fade" aria-hidden="true" />
           <button type="button" className="buffer-market-discover" aria-expanded={discoverOpen} onClick={() => setDiscoverOpen((open) => !open)}>Discover new prediction markets <span className="buffer-discover-stack" aria-hidden="true"><span /><span /><span /></span> <Icon name="arrow" size={14} /></button>

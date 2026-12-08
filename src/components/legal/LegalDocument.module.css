@@ -98,3 +98,19 @@
   .footer { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .pages .open, .contentsCompact summary > span { transition: none; } }
+
+:global(html[data-theme="dark"]) .page { --legal-ink: #e8eef6; --legal-quiet: #b7c3d4; --legal-line: #2a3344; --bg: #07090d; color: #e8eef6; }
+:global(html[data-theme="dark"]) .summary { background: #122028; border-color: #2a4038; box-shadow: none; }
+:global(html[data-theme="dark"]) .summary li { color: #e8eef6; }
+:global(html[data-theme="dark"]) .summary li > span { background: #16302c; }
+:global(html[data-theme="dark"]) .prose p,
+:global(html[data-theme="dark"]) .prose li,
+:global(html[data-theme="dark"]) .clause p { color: #d5deea; }
+:global(html[data-theme="dark"]) .prose code { background: #1c2633; color: #e8eef6; }
+:global(html[data-theme="dark"]) .clause { background: #172033; }
+:global(html[data-theme="dark"]) .pages .open { background: #e8eef6; color: #10141c; }
+:global(html[data-theme="dark"]) .pages .open:hover { background: #315fe8; color: #fff; }
+:global(html[data-theme="dark"]) .eyebrow,
+:global(html[data-theme="dark"]) .contentsTitle,
+:global(html[data-theme="dark"]) .footer,
+:global(html[data-theme="dark"]) .meta { color: #a9b6c8; }

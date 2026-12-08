@@ -73,3 +73,12 @@
   .catalogList { margin-top: 10px; }
   .catalogFooter { margin-top: 8px; padding-top: 8px; }
 }
+
+:global(html[data-theme="dark"]) .position { background: #10161f; }
+:global(html[data-theme="dark"]) .fields input,
+:global(html[data-theme="dark"]) .catalog,
+:global(html[data-theme="dark"]) .catalogBody > input { background: #0d121b; border-color: #2a3344; color: #e8eef6; }
+:global(html[data-theme="dark"]) .side > div { background: #10161f; border-color: #2a3344; }
+:global(html[data-theme="dark"]) .side button { color: #c5d0de; }
+:global(html[data-theme="dark"]) .side button[aria-pressed="true"] { background: #1a2744; color: #d5e0ff; }
+:global(html[data-theme="dark"]) .remove:hover { background: #2a181c; color: #ff8f96; }

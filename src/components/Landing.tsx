@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { flip, offset, shift, useFloating } from "@floating-ui/react";
 import { Icon, Mark } from "@/components/Icons";
 import { Brand } from "@/components/Brand";
@@ -19,6 +19,7 @@ import { formatDecimal } from "@/lib/format";
 import { getSampleSnapshot } from "@/lib/samples";
 import { calculateScenario } from "@/lib/scenario";
 import { LIVE_RISK_LINK } from '@/lib/live-link';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import "@/app/landing.css";
 
 const demoSnapshot = getSampleSnapshot('long-short');
@@ -102,21 +103,7 @@ export default function Landing() {
   const { paused: motionPaused, reducedMotion, toggleMotion } = useMotionPreference();
   const [shock, setShock] = useState(-10);
   const [navMenuOpen, setNavMenuOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
   const siteRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('buffer-theme');
-      if (saved === 'dark') { setDarkMode(true); siteRef.current?.setAttribute('data-theme', 'dark'); }
-      else if (saved === 'light') siteRef.current?.setAttribute('data-theme', 'light');
-    } catch { /* storage unavailable */ }
-  }, []);
-  const toggleTheme = () => setDarkMode((current) => {
-    const next = !current;
-    siteRef.current?.setAttribute('data-theme', next ? 'dark' : 'light');
-    try { localStorage.setItem('buffer-theme', next ? 'dark' : 'light'); } catch { /* storage unavailable */ }
-    return next;
-  });
   const navCloseTimer = useRef<number | null>(null);
   const openNavMenu = () => { if (navCloseTimer.current) { window.clearTimeout(navCloseTimer.current); navCloseTimer.current = null; } setNavMenuOpen(true); };
   const closeNavMenuSoon = () => {
@@ -217,11 +204,7 @@ export default function Landing() {
           <Link href="/demo">Demo</Link><a href="#install">Get the app</a>
         </nav>
         <div className="buffer-nav-actions">
-          <button type="button" className="buffer-theme-toggle" onClick={toggleTheme} aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'} aria-pressed={darkMode}>
-            {darkMode
-              ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-              : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg>}
-          </button>
+          <ThemeToggle />
           <Link className="buffer-signin" href="/auth">Sign in</Link><Link className="buffer-nav-open" href="/app">Sign Up <Icon name="arrow" size={15} /></Link>
         </div>
         <MobileNavigation />

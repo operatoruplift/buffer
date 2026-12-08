@@ -4,6 +4,7 @@ import { Brand } from '@/components/Brand';
 import { Icon, Mark } from '@/components/Icons';
 import { BRAND_ASSETS, BRAND_KIT_ARCHIVE, BRAND_KIT_REVISION } from '@/lib/brand-assets';
 import { AssetGallery } from './AssetGallery';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import styles from './page.module.css';
 
 export const metadata = {
@@ -31,6 +32,7 @@ export default function BrandKitPage() {
       <nav className={styles.nav} aria-label="Brand kit navigation">
         <Link href="/" aria-label="Buffer home"><Brand /></Link>
         <div className={styles.navLinks}>
+          <ThemeToggle className="buffer-theme-toggle site-theme-toggle" />
           <Link href="/" className={styles.backLink}>Back to Buffer</Link>
           <Link className={styles.navApp} href="/app">Open the app <Icon name="arrow" size={16} /></Link>
         </div>
