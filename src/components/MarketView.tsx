@@ -68,13 +68,15 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
         <div className="buffer-market-header" aria-hidden="true">
           <span />
           <span>Market</span>
+          <span>Price</span>
           <span>24h volume</span>
           <span>Market cap</span>
           <span />
         </div>
         {rows.map((row) => <div key={row.id} className="buffer-market-row">
           <span className="buffer-market-token" aria-hidden="true"><span className="buffer-market-token-inner"><TokenIcon asset={symbolOf(row.name)} size={34} /></span></span>
-          <span className="buffer-market-name"><span>{row.name}</span><small className="buffer-market-subprice">{row.price}</small></span>
+          <span className="buffer-market-name"><span>{row.name}</span></span>
+          <span className="buffer-market-price">{row.price}</span>
           <span className="buffer-market-meta">24h vol <b>{row.volume24h}</b></span>
           <span className="buffer-market-meta">mcap <b>{row.marketCap}</b></span>
           <span className="buffer-market-arrow" aria-hidden="true"><Icon name="arrow" size={16} /></span>
@@ -87,6 +89,7 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
           {Array.from({ length: 8 }, (_, index) => <div key={index} className="buffer-market-row buffer-market-skeleton" aria-hidden="true">
             <span className="buffer-skel buffer-skel-token" />
             <span className="buffer-skel buffer-skel-name" />
+            <span className="buffer-skel buffer-skel-price" />
             <span className="buffer-skel buffer-skel-meta" />
             <span className="buffer-skel buffer-skel-meta" />
             <span />

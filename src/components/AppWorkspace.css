@@ -132,7 +132,7 @@ body:has(.buffer-app) #app-installation { max-width: none; padding-top: 0; backg
   .buffer-app .descriptor, .buffer-app .brand-divider { display: none; }
 }
 @media (max-width: 640px) {
-  .buffer-app :is(#app-overview, #app-scenario, #app-positions, #monitoring, #app-account, #scenario-heading, #positions-heading) { scroll-margin-top: 112px; }
+  .buffer-app :is(#app-overview, #app-scenario, #app-positions, #monitoring, #app-account, #scenario-heading, #positions-heading) { scroll-margin-top: 140px; }
   .buffer-app .header-inner { height: auto; min-height: 76px; padding: 14px 18px; align-items: center; flex-wrap: wrap; gap: 10px; }
   .buffer-app .header-actions { gap: 10px; margin-left: auto; }
   .buffer-app .header-actions > [role="status"] { max-width: 62px; font-size: 10px; line-height: 1.3; }
