@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { autoUpdate, flip, FloatingPortal, offset, shift, useFloating } from '@floating-ui/react';
+import Link from 'next/link';
 import { Icon } from '@/components/Icons';
 import { TokenIcon } from '@/components/TokenIcon';
 import { PortfolioChart } from '@/components/PortfolioChart';
@@ -84,14 +85,14 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
           {showCap && <span>Market cap</span>}
           <span />
         </div>
-        {rows.map((row, index) => <div key={row.id} className="buffer-market-row">
+        {rows.map((row, index) => <Link key={row.id} href={`/app/market/${row.id.toLowerCase()}`} className="buffer-market-row">
           <span className="buffer-market-token" aria-hidden="true"><span className="buffer-market-token-inner"><TokenIcon asset={symbolOf(row.name)} size={34} /></span></span>
           <span className="buffer-market-name"><span>{row.name}</span></span>
           <span className="buffer-market-price">{row.price}</span>
           {showVolume && <span className="buffer-market-meta">{volume[index] ? <>24h vol <b>{volume[index]}</b></> : <b title="Not included in this source">n/a</b>}</span>}
           {showCap && <span className="buffer-market-meta">{caps[index] ? <>mcap <b>{caps[index]}</b></> : <b title="Not included in this source">n/a</b>}</span>}
           <span className="buffer-market-arrow" aria-hidden="true"><Icon name="arrow" size={16} /></span>
-        </div>)}
+        </Link>)}
         {!rows.length && failed && <div className="buffer-market-row buffer-market-empty">
           <span className="buffer-market-name">Could not load prices.</span>
         </div>}
@@ -117,19 +118,19 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
             <div className="buffer-market-cards" role="list">
               <article className="buffer-market-card" role="listitem">
                 <span className="buffer-market-card-kicker">Prediction</span>
-                <h4>ETH closes above $4k this month?</h4>
+                <h4><Link href="/app/market/eth-4k">ETH closes above $4k this month?</Link></h4>
                 <div className="buffer-market-card-bar" aria-hidden="true"><span style={{ width: '64%' }} /></div>
                 <small>64% implied. Settles on the Supra read.</small>
               </article>
               <article className="buffer-market-card" role="listitem">
                 <span className="buffer-market-card-kicker">Prediction</span>
-                <h4>BTC dominance under 55% by Friday?</h4>
+                <h4><Link href="/app/market/btc-dominance">BTC dominance under 55% by Friday?</Link></h4>
                 <div className="buffer-market-card-bar" aria-hidden="true"><span style={{ width: '41%' }} /></div>
                 <small>41% implied. One source per leg.</small>
               </article>
               <article className="buffer-market-card" role="listitem">
                 <span className="buffer-market-card-kicker">Prediction</span>
-                <h4>SOL higher at the weekly close?</h4>
+                <h4><Link href="/app/market/sol-weekly">SOL higher at the weekly close?</Link></h4>
                 <div className="buffer-market-card-bar" aria-hidden="true"><span style={{ width: '57%' }} /></div>
                 <small>57% implied. Every number is traceable.</small>
               </article>

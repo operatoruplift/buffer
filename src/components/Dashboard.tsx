@@ -30,6 +30,7 @@ import WalletAddressButton from './WalletAddressButton';
 import AlertsPanel from './AlertsPanel';
 import AppNavigation from './AppNavigation';
 import { AppHeaderMenu } from './AppHeaderMenu';
+import SimulatedPositions from './SimulatedPositions';
 import { ThemeToggle } from './ThemeToggle';
 import './AppWorkspace.css';
 import Link from 'next/link';
@@ -1119,6 +1120,7 @@ export default function Dashboard({
                 </section>
               </div>
               <div className="positions-column" id="app-positions">
+                <SimulatedPositions />
                 <section
                   className="surface positions"
                   aria-labelledby="positions-heading"
@@ -1557,7 +1559,7 @@ function Market({ position: p }: { position: Position }) {
     <div className="market">
       <TokenIcon asset={p.asset} size={34} />
       <div>
-        <strong>{p.market}</strong>
+        <strong><Link href={`/app/market/${p.asset.toLowerCase()}`}>{p.market}</Link></strong>
         <small>
           <span className={isShort ? "side short" : "side long"}>
             {isShort
