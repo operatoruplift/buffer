@@ -679,12 +679,11 @@ html[data-theme="dark"] .buffer-site .buffer-build-deploy { --bd-bg: #040507; --
 .buffer-build-context p:first-child { margin-top: 4px; }
 .buffer-build-gap { margin-top: 56px; }
 /* Pinned stage track: the steps row stays put while the slides cycle on scroll. */
-.buffer-steps-track { position: relative; }
-.buffer-steps-pin { position: sticky; top: 48px; height: calc(100vh - 48px); display: flex; flex-direction: column; background: var(--bd-bg); overflow: hidden; padding-top: 56px; }
-.buffer-steps-pin .buffer-steps-row { margin-top: 40px; }
-.buffer-steps-view { position: relative; flex: 1; min-height: 0; display: flex; }
-.buffer-steps-column { position: relative; flex: 1; height: 100%; overflow: hidden; }
-.buffer-steps-flow { will-change: transform; }
+.buffer-steps-track { position: relative; height: auto; }
+.buffer-steps-pin { position: static; height: auto; display: flex; flex-direction: column; background: var(--bd-bg); overflow: visible; padding-top: 0; }
+.buffer-steps-pin .buffer-steps-row { margin-top: 28px; }
+.buffer-steps-view { position: static; flex: none; min-height: 0; display: block; }
+.buffer-steps-column { position: static; height: auto; overflow: visible; }
 @media (max-width: 767px) { .buffer-build-head { flex-direction: column; gap: 12px; } .buffer-build-context { text-align: left; flex: 0 1 auto; max-width: none; } }
 @media (max-width: 767px) {
   /* Below the breakpoint the track unpins and every stage shows stacked. */
@@ -698,13 +697,13 @@ html[data-theme="dark"] .buffer-site .buffer-build-deploy { --bd-bg: #040507; --
 .buffer-step-cell { min-height: 56px; padding: 14px 18px; border: 0; border-left: 1px solid var(--bd-line); border-radius: 0; background: var(--bd-cell); color: var(--bd-muted); font: inherit; font-size: 14px; font-weight: 500; text-align: center; cursor: pointer; }
 .buffer-step-cell:first-child { border-left: 0; }
 .buffer-step-cell.is-active { background: var(--bd-active); color: var(--bd-active-ink); }
-.buffer-stage-row { display: grid; grid-template-columns: 50% 50%; min-height: 560px; margin: 0; border: 1px solid var(--bd-line); border-top: 0; }
+.buffer-stage-row { display: grid; grid-template-columns: 50% 50%; min-height: 0; margin: 0; border: 1px solid var(--bd-line); border-top: 0; }
 .buffer-stage-media { background: #00ff00; background-size: cover; background-position: center; align-self: stretch; min-height: 100%; display: flex; align-items: flex-end; justify-content: flex-start; padding: 24px; position: relative; }
-.buffer-stage-copy { display: flex; flex-direction: column; padding: 110px 40px 32px 110px; text-align: left; color: var(--bd-ink); }
+.buffer-stage-copy { display: flex; flex-direction: column; padding: 36px 40px 32px; text-align: left; color: var(--bd-ink); }
 .buffer-stage-copy h3 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; line-height: 1.1; color: var(--bd-ink); }
 .buffer-stage-copy-sub { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.1; color: var(--bd-muted); }
 .buffer-stage-copy p { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--bd-muted); }
-.buffer-stage-thumbs { margin-top: 220px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 260px; }
+.buffer-stage-thumbs { margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 260px; }
 .buffer-stage-thumb { height: 44px; background: var(--bd-thumb); background-size: cover; background-position: center; }
 .buffer-diagonal-row { height: 40px; border: 1px solid var(--bd-line); border-top: 0; background-image: repeating-linear-gradient(135deg, transparent 0 7px, var(--bd-line) 7px 8px); }
 @media (max-width: 767px) { .buffer-build-deploy { padding: 6px 22px 26px; } }
@@ -729,7 +728,8 @@ html[data-theme="dark"] .buffer-site .buffer-build-deploy { --bd-bg: #040507; --
   .buffer-nav-actions .buffer-signin, .buffer-nav-actions .buffer-nav-open { display: none; }
   .buffer-nav .buffer-theme-toggle { width: 44px; height: 100%; border-left: 1px solid #e5e7eb; }
   .buffer-nav > button { margin-left: 0; }
-  .buffer-steps-row { display: none; }
+  .buffer-steps-row { display: grid; }
+  .buffer-step-cell { min-height: 44px; padding: 10px 4px; font-size: 12px; }
   .buffer-stage-row { display: flex; flex-direction: column; min-height: 0; }
   .buffer-stage-media { order: -1; min-height: 320px; }
   .buffer-stage-copy { padding: 32px 24px; }
@@ -741,7 +741,7 @@ html[data-theme="dark"] .buffer-site .buffer-build-deploy { --bd-bg: #040507; --
 .buffer-explainer-head { display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bd-explain-head); }
 .buffer-explainer-dot { width: 6px; height: 6px; background: #315fe8; flex-shrink: 0; }
 .buffer-explainer-count { margin-left: auto; color: var(--bd-explain-count); letter-spacing: 0.04em; }
-.buffer-explainer-text { margin: 0; font-size: 13px; line-height: 1.5; color: var(--bd-ink); animation: buffer-explainer-in 420ms ease; }
+.buffer-explainer-text { margin: 0; font-size: 13px; line-height: 1.5; color: var(--bd-ink); animation: buffer-explainer-in 180ms ease; }
 @keyframes buffer-explainer-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .buffer-theme-toggle:hover { background: #f1f1f1; }
 /* The aside panels are static and dark: no animation, no white surfaces. */
