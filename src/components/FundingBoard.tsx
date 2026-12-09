@@ -15,6 +15,7 @@ import {
   type SolanaSpread,
 } from '@/lib/funding-board';
 import { ThemeToggle } from './ThemeToggle';
+import { AppHeaderMenu } from './AppHeaderMenu';
 import styles from './FundingBoard.module.css';
 
 const PAYER_LABEL: Record<Payer, string> = {
@@ -108,9 +109,11 @@ export default function FundingBoardView() {
         </Link>
         <div className="header-actions">
           <ThemeToggle className="buffer-theme-toggle app-theme-toggle" />
-          <Link className="button subtle" href="/app/funding" aria-current="page">Funding</Link>
-          <Link className="button subtle" href="/app">Explorer</Link>
-          <AccountPanel report={null} />
+          <AppHeaderMenu>
+            <Link className="button subtle" href="/app/funding" aria-current="page">Funding</Link>
+            <AccountPanel report={null} />
+          </AppHeaderMenu>
+          <Link className="button subtle app-header-primary" href="/app">Explorer</Link>
         </div>
       </div>
     </header>

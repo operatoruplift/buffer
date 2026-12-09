@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { AUTH_MOCK_CONFIGURED, AUTH_STORAGE_KEY, SUPABASE_ORIGIN, authMockSession, authMockUser, installAuthMock } from './auth-mock';
+import { revealAppMenu } from './app-menu';
 
 test.skip(!AUTH_MOCK_CONFIGURED, 'The local build needs public Supabase configuration; every Auth request is mocked.');
 
@@ -27,10 +28,12 @@ test('confirmed sign-in persists through app reload using the real SDK and mocke
   await enterCredentials(page);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(page).toHaveURL(/\/app$/);
+  await revealAppMenu(page);
   await expect(page.getByRole('button', { name: 'My reports', exact: true })).toBeVisible();
   await expect(page.getByRole('banner').getByRole('link', { name: 'Sign in', exact: true })).toHaveCount(0);
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key) || 'null')?.user.id, AUTH_STORAGE_KEY)).toBe(authMockUser().id);
   await page.reload();
+  await revealAppMenu(page);
   await expect(page.getByRole('button', { name: 'My reports', exact: true })).toBeVisible();
   await expect(page.getByRole('banner').getByRole('link', { name: 'Sign in', exact: true })).toHaveCount(0);
 });
@@ -69,6 +72,7 @@ test('leaving a pending sign-in cancels transport and cannot create a late sessi
   release();
   await page.waitForTimeout(250);
   expect(await page.evaluate(key => localStorage.getItem(key), AUTH_STORAGE_KEY)).toBeNull();
+  await revealAppMenu(page);
   await expect(page.getByRole('banner').getByRole('link', { name: 'Sign in', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'My reports', exact: true }).click();
   await expect(page.getByText('ON THIS DEVICE', { exact: true })).toBeVisible();
@@ -263,6 +267,7 @@ for (const mode of ['signin', 'signup'] as const) {
     await page.evaluate(() => (window as Window & { releaseAuthJson?: () => void }).releaseAuthJson?.());
     await page.waitForTimeout(250);
     expect(await page.evaluate(key => localStorage.getItem(key), AUTH_STORAGE_KEY)).toBeNull();
+    await revealAppMenu(page);
     await expect(page.getByRole('banner').getByRole('link', { name: 'Sign in', exact: true })).toBeVisible();
   });
 }

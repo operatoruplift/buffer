@@ -1252,11 +1252,12 @@ footer {
 }
 .toast {
   position: fixed;
-  bottom: 20px;
+  top: 72px;
+  bottom: auto;
   left: 50%;
   transform: translateX(-50%);
-  max-width: 90vw;
-  z-index: 20;
+  max-width: min(420px, calc(100vw - 32px));
+  z-index: 60;
 }
 .toast > span {
   display: flex;
@@ -1265,9 +1266,22 @@ footer {
   background: var(--text);
   color: white;
   border-radius: 0;
-  padding: 11px 16px;
+  padding: 10px 8px 10px 14px;
   font-size: 12px;
+  white-space: nowrap;
   box-shadow: 0 4px 20px #17233220;
+}
+.buffer-app .header:has(.app-header-menu.is-open) { z-index: 80; }
+.toast-dismiss {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
 }
 .method-drawer {
   position: fixed;
@@ -1943,6 +1957,101 @@ footer {
 .live-workspace .metric-value { font-size: 24px; margin-top: 5px; }
 .live-workspace .positions-column { grid-template-columns: 1.15fr 1fr; align-items: start; }
 .dashboard-has-live > .address-panel { margin-top: 26px; }
+.app-header-menu,
+.app-header-menu-panel,
+.app-header-menu-links { display: contents; }
+.app-header-menu-opener,
+.app-header-menu-backdrop,
+.app-header-menu-top { display: none; }
+@media (max-width: 520px) {
+  .buffer-app .header-inner { height: 56px; min-height: 56px; flex-wrap: nowrap; padding: 0 14px; gap: 8px; }
+  .buffer-app .toast { top: 68px; }
+  .app-header-menu { display: block; position: relative; }
+  .app-header-menu-opener {
+    display: grid;
+    align-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 14px;
+    cursor: pointer;
+    border: 1px solid #e2e2d8;
+    background: #fff;
+    color: #18251e;
+  }
+  .app-header-menu-opener span[aria-hidden="true"] { display: block; width: 16px; height: 1px; background: currentColor; }
+  .app-header-menu-panel { display: none; }
+  .app-header-menu.is-open .app-header-menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    border: 0;
+    padding: 0;
+    background: #04050766;
+  }
+  .app-header-menu.is-open > .app-header-menu-panel {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    z-index: 80;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(88vw, 360px);
+    height: 100dvh;
+    margin: 0;
+    padding: 22px;
+    overflow-y: auto;
+    background: #f5f5ef;
+    color: #18251e;
+    border-left: 1px solid #e2e2d8;
+  }
+  .app-header-menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    font-weight: 650;
+  }
+  .app-header-menu-top button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #e2e2d8;
+    background: #fff;
+    color: #18251e;
+  }
+  .app-header-menu-links { display: grid; align-content: start; }
+  .app-header-menu.is-open .app-header-menu-links > :is(a, button) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 0;
+    border: 0;
+    border-bottom: 1px solid #e2e2d8;
+    background: transparent;
+    color: #18251e;
+    font-size: 18px;
+    text-align: left;
+  }
+  .app-header-menu.is-open .app-header-menu-links > :is(a, button)::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+}
+html[data-theme="dark"] .app-header-menu-opener,
+html[data-theme="dark"] .app-header-menu.is-open > .app-header-menu-panel { background: #040507; color: #e8edf7; border-color: #2e3139; }
+html[data-theme="dark"] .app-header-menu-top button { background: #131316; color: #e8edf7; border-color: #2e3139; }
+html[data-theme="dark"] .app-header-menu.is-open .app-header-menu-links > :is(a, button) { color: #e8edf7; border-bottom-color: #2e3139; background: transparent; }
 @media (max-width: 940px) {
   .workspace-grid { grid-template-areas: "scenario" "baseline" "positions" "monitoring"; }
   .live-workspace { grid-template-columns: 1fr; grid-template-areas: "risk" "scenario" "positions" "baseline" "monitoring"; }

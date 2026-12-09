@@ -3,6 +3,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { PROTOCOLS } from '../src/lib/protocols';
 import { getSampleSnapshot } from '../src/lib/samples';
 import { buildLiveLink, DEVNET_ACCOUNT_EXAMPLE, LIVE_RISK_EXAMPLE } from '../src/lib/live-link';
+import { revealAppMenu } from './app-menu';
 import type { Discovery, Snapshot } from '../src/lib/types';
 
 // Synthetic responses test UI behavior only. They are not successful live verification.
@@ -111,6 +112,7 @@ test('the Velocity network switch reads devnet, labels it, and keeps monitoring 
   await expect(method.getByRole('link', { name: 'Explorer ↗', exact: true })).toHaveAttribute('href', explorer);
   await method.getByRole('button', { name: 'Close Method', exact: true }).click();
 
+  await revealAppMenu(page);
   await page.getByRole('button', { name: 'My reports', exact: true }).click();
   const reports = page.getByRole('dialog', { name: 'Saved perspectives.', exact: true });
   await expect(reports.getByText('ON THIS DEVICE', { exact: true })).toBeVisible();
@@ -123,6 +125,7 @@ test('the Velocity network switch reads devnet, labels it, and keeps monitoring 
   const report = JSON.parse(readFileSync((await download.path())!, 'utf8'));
   expect(report).toMatchObject({ sourceMode: 'live', network: 'devnet', authority: DEVNET_ACCOUNT_EXAMPLE, selectedSubaccount: { id: 1 } });
   await page.reload();
+  await revealAppMenu(page);
   await page.getByRole('button', { name: 'My reports', exact: true }).click();
   await expect(reports.locator('li small')).toContainText('Live snapshot · Solana devnet · Historical');
 });

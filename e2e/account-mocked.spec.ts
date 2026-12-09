@@ -5,6 +5,7 @@ import { AUTH_MOCK_CONFIGURED, AUTH_STORAGE_KEY, SUPABASE_ORIGIN, authMockSessio
 import { createReport } from '../src/lib/report';
 import { getSampleSnapshot } from '../src/lib/samples';
 import { calculateScenario } from '../src/lib/scenario';
+import { revealAppMenu } from './app-menu';
 
 const personA = authMockUser();
 const personB = authMockUser('00000000-0000-4000-8000-000000000002', 'person-b@example.test');
@@ -17,6 +18,7 @@ test.skip(!AUTH_MOCK_CONFIGURED, 'Requires configured public Supabase URL; all a
 
 async function openLibrary(page: Page) {
   await page.goto('/app');
+  await revealAppMenu(page);
   await page.locator('button[data-report-storage="cloud"]').click();
   return page.getByRole('dialog');
 }
@@ -94,6 +96,7 @@ test('a hung cloud read ends at the deadline and can be retried', async ({ page 
   await page.route(endpoint, route => hold ? undefined : route.fulfill({ json: [] }));
   await page.goto('/app');
   await expect(page.locator('a.cloud-sign-in')).toHaveCount(0);
+  await revealAppMenu(page);
   await expect(page.locator('button[data-report-storage="cloud"]')).toBeVisible();
   await page.clock.install();
   const requested = page.waitForRequest(request => request.url().includes('/rest/v1/saved_reports'));
@@ -125,6 +128,7 @@ test('late report reads and logout completion cannot replace a newer signed-in i
   await expect(dialog.locator('li')).toHaveCount(0);
   holdRead = false;
   await dialog.getByRole('button', { name: 'Close saved reports' }).click();
+  await revealAppMenu(page);
   await page.getByRole('button', { name: 'My reports', exact: true }).click();
   await expect(dialog.getByText('No reports saved yet.')).toBeVisible();
   let releaseLogout: (() => Promise<void>) | undefined;

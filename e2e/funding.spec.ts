@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { revealAppMenu } from './app-menu';
 
 const signature = '5vw9kWYdea7tgW7rT4hxRQk3pNzjoby1jjYzNzK29v8ecdLoo5UUKtAbvX1LbC3e7rFioXuxXaHmG3Uck9r4v7er';
 
@@ -43,6 +44,7 @@ const board = {
 test('funding board renders public prints and does not invent a missing source', async ({ page }) => {
   await page.route('**/api/funding', (route) => route.fulfill({ json: board, headers: { 'Cache-Control': 'no-store' } }));
   await page.goto('/app');
+  await revealAppMenu(page);
   await page.getByRole('link', { name: 'Funding', exact: true }).click();
   await expect(page).toHaveURL(/\/app\/funding$/);
   await expect(page.getByRole('heading', { name: 'Funding and liquidations.', exact: true })).toBeVisible();

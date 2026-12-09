@@ -29,6 +29,7 @@ import AccountPanel from './AccountPanel';
 import WalletAddressButton from './WalletAddressButton';
 import AlertsPanel from './AlertsPanel';
 import AppNavigation from './AppNavigation';
+import { AppHeaderMenu } from './AppHeaderMenu';
 import { ThemeToggle } from './ThemeToggle';
 import './AppWorkspace.css';
 import Link from 'next/link';
@@ -166,7 +167,7 @@ export default function Dashboard({
   }, [accountOpened]);
   useEffect(() => {
     if (!notice) return;
-    const timer = setTimeout(() => setNotice(""), 4500);
+    const timer = setTimeout(() => setNotice(""), 2200);
     return () => clearTimeout(timer);
   }, [notice]);
 
@@ -653,8 +654,10 @@ export default function Dashboard({
           </Link>
           <div className="header-actions">
             <ThemeToggle className="buffer-theme-toggle app-theme-toggle" />
-            <Link className="button subtle" href="/app/funding">Funding</Link>
-            <AccountPanel report={snapshot && scenario && !disabled ? createReport(snapshot, scenario) : null} />
+            <AppHeaderMenu>
+              <Link className="button subtle" href="/app/funding">Funding</Link>
+              <AccountPanel report={snapshot && scenario && !disabled ? createReport(snapshot, scenario) : null} />
+            </AppHeaderMenu>
             <button
               className="button subtle method-button"
               onClick={openMethod}
@@ -1301,6 +1304,7 @@ export default function Dashboard({
           <span>
             <Icon name="check" size={16} />
             {notice}
+            <button type="button" className="toast-dismiss" onClick={() => setNotice("")} aria-label="Dismiss notice">×</button>
           </span>
         )}
       </div>
