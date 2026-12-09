@@ -11,6 +11,22 @@ const PHASES: ExplainerPhase[] = [
   { label: 'Settle', text: 'Every number keeps its source attached.' },
 ];
 
+/** One set of phases per stage, so each stage explains itself. */
+export const STAGE_EXPLAINERS: ExplainerPhase[][] = [
+  [
+    { label: 'Connect', text: 'Read-only: a public address, never a signature.' },
+    { label: 'Preset', text: 'Start from a preset or read a public account.' },
+  ],
+  [
+    { label: 'Coverage', text: 'Two of three positions enter the model.' },
+    { label: 'Excluded', text: 'Unsupported exposure stays visible with its reason.' },
+  ],
+  [
+    { label: 'Sign', text: 'Signed size times baseline times move.' },
+    { label: 'Limits', text: 'Funding, fees, collateral and liquidation stay outside.' },
+  ],
+];
+
 /** One flat card that cycles 1-4 short phases with a small transition. */
 export function StageExplainer({ phases = PHASES, interval = 2800 }: { phases?: ExplainerPhase[]; interval?: number }) {
   const [index, setIndex] = useState(0);

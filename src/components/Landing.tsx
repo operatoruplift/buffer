@@ -8,10 +8,12 @@ import { Brand } from "@/components/Brand";
 import { TokenIcon } from "@/components/TokenIcon";
 import { DecorativeVideo } from '@/components/DecorativeVideo';
 import { MobileNavigation } from '@/components/MobileNavigation';
-import { VideoFeatures } from '@/components/VideoFeatures';
 import { MarketView } from '@/components/MarketView';
+import { MediaComponent } from '@/components/MediaComponent';
 import { BuildDeploySteps } from '@/components/BuildDeploySteps';
-import { StageExplainer } from '@/components/StageExplainer';
+import { FcTable } from '@/components/FcTable';
+import { StageExplainer, STAGE_EXPLAINERS } from '@/components/StageExplainer';
+import '@/app/landing-utilities.css';
 import { DESIGN_MEDIA } from '@/lib/design-media';
 import { useMotionPreference } from '@/lib/use-motion-preference';
 import { useLandingMotion } from '@/lib/use-landing-motion';
@@ -107,13 +109,15 @@ export default function Landing() {
   useEffect(() => {
     try {
       const saved = localStorage.getItem('buffer-theme');
-      if (saved === 'dark') { setDarkMode(true); siteRef.current?.setAttribute('data-theme', 'dark'); }
-      else if (saved === 'light') siteRef.current?.setAttribute('data-theme', 'light');
+      // The stored choice wins; with nothing stored, the system preference is what shows.
+      const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setDarkMode(dark);
+      if (saved) document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     } catch { /* storage unavailable */ }
   }, []);
   const toggleTheme = () => setDarkMode((current) => {
     const next = !current;
-    siteRef.current?.setAttribute('data-theme', next ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', next ? 'dark' : 'light');
     try { localStorage.setItem('buffer-theme', next ? 'dark' : 'light'); } catch { /* storage unavailable */ }
     return next;
   });
@@ -228,43 +232,42 @@ export default function Landing() {
       </header>
 
       <main id="main">
+        <MediaComponent />
         <MarketView aside={<div className="buffer-aside-stack"><ScenarioPreview shock={shock} onShockChange={setShock} /><ScenarioContextCard shock={shock} /></div>} />
 
         <section className="buffer-build-deploy" aria-labelledby="build-deploy-heading">
           <div className="buffer-build-gap"><BuildDeploySteps
             top={<div className="buffer-build-head">
-              <h2 id="build-deploy-heading">Prices in one place. Positions in the open.<br />Every number traceable at any scale.</h2>
+              <h2 id="build-deploy-heading">Clarity, from every angle.</h2>
               <div className="buffer-build-context">
-                <p>One price proxy serves every market.<br />Preview the coverage, then ship the exact read you tested.</p>
+                <p>Your positions, the scope of the calculation, and the math behind each result. All in view.</p>
               </div>
             </div>}
-            srcs={['/backgrounds/blue8-a.png', '/backgrounds/blue1-b.png', '/backgrounds/blue4-c.png', '/backgrounds/blue8.png', '/backgrounds/blue1.png']} right={<StageExplainer />} /></div>
-        </section>
-
-        <VideoFeatures paused={motionPaused} />
-
-        <section className="buffer-coverage-story" aria-labelledby="coverage-heading">
-          <div className="buffer-coverage-art">
-            <div className="buffer-coverage-depth" data-scroll-depth="coverage"><div data-scroll-reveal="rise"><div className="buffer-coverage-card"><div className="buffer-coverage-card-title"><Icon name="check" size={19} /><span>Coverage, made visible.</span></div><div className="buffer-coverage-big">2 <span>of 3 positions modeled</span></div><div className="buffer-coverage-track" aria-hidden="true"><span /><span /><span /></div><div className="buffer-coverage-row"><span>SOL-PERP</span><span>Included</span></div><div className="buffer-coverage-row"><span>BTC-PERP</span><span>Included</span></div><div className="buffer-coverage-row buffer-coverage-excluded"><span>OTHER-PERP</span><span>Unsupported market</span></div><p>Illustrative partial-coverage view</p></div></div></div>
-          </div>
-          <div className="buffer-coverage-copy"><span className="buffer-kicker" data-scroll-reveal="rise">The whole story includes the limits</span><h2 id="coverage-heading" data-scroll-reveal="rise">Clarity is knowing<br />what’s left out.</h2><p data-scroll-reveal="rise">A precise number is only useful when you know what it means. Buffer keeps the modeled price effect separate from your account’s equity, health, and liquidation risk.</p><a className="buffer-text-link" href="#method">Read the method <Icon name="arrow" size={17} /></a></div>
+            srcs={['/backgrounds/blue8-a.png', '/backgrounds/blue1-b.png', '/backgrounds/blue4-c.png', '/backgrounds/blue8.png', '/backgrounds/blue1.png']} right={(index) => <StageExplainer phases={STAGE_EXPLAINERS[index]} />} /></div>
         </section>
 
         <section id="method" className="buffer-section buffer-method">
-          <div className="buffer-method-top"><div data-scroll-reveal="rise"><span className="buffer-kicker">02 / From positions to perspective</span><h2>A simple question.<br />An explainable answer.</h2></div><p data-scroll-reveal="rise">Start with a preset or a public address.<br />The account stays yours. The math stays visible.</p></div>
-          <div className="buffer-steps"><article data-scroll-reveal="rise"><span>01</span><h3>Choose an account</h3><p>Explore fixed presets or read a public account on Pacifica or Velocity. Inspect Jupiter Perps inventory with its modeling limits in view.</p></article><article data-scroll-reveal="rise"><span>02</span><h3>Set the price move</h3><p>Apply one percentage move to eligible perpetual prices. Position quantities stay fixed.</p></article><article data-scroll-reveal="rise"><span>03</span><h3>Follow the contribution</h3><p>Read the per-position effect, quote-currency totals, and exclusions. Export the details.</p></article></div>
+          <div className="buffer-method-top"><div data-scroll-reveal="rise"><h2>A simple question.<br />An explainable answer.</h2></div><p data-scroll-reveal="rise">Start with a preset or a public address.<br />The account stays yours. The math stays visible.</p></div>
+          <FcTable
+            label="Method steps"
+            columns={[
+              { label: '01', sub: 'Choose an account' },
+              { label: '02', sub: 'Set the price move' },
+              { label: '03', sub: 'Follow the contribution' },
+            ]}
+            rows={[
+              { label: 'Input', cells: ['Preset or public address', 'One shared percentage', 'Per-position effect'] },
+              { label: 'Reads', cells: ['Pacifica, Velocity, Jupiter Perps', 'Eligible perpetual prices', 'Quote-currency totals'] },
+              { label: 'Detail', cells: ['Explore fixed presets or read a public account on Pacifica or Velocity. Inspect Jupiter Perps inventory with its modeling limits in view.', 'Apply one percentage move to eligible perpetual prices. Position quantities stay fixed.', 'Read the per-position effect, quote-currency totals, and exclusions. Export the details.'] },
+            ]}
+          />
           <div className="buffer-formula" data-scroll-reveal="rise"><div><span>THE CORE CALCULATION</span><p>Signed size <b>×</b> Baseline price <b>×</b> Price move</p></div><span>=</span><strong>Price P&amp;L change</strong></div>
           <p className="buffer-method-note">A first-order price scenario, with fixed sizes. Funding, fees, collateral changes, future fills, borrowing interest, and liquidation effects are outside the model.</p>
         </section>
 
-        <section id="install" className="buffer-install">
-          <div className="buffer-install-copy"><span className="buffer-kicker" data-scroll-reveal="rise">03 / A little more room to think</span><h2 data-scroll-reveal="rise">Your perspective.<br />Wherever you are.</h2><p data-scroll-reveal="rise">A focused workspace for your phone, tablet, or desktop. Open it in your browser, or install Buffer for a place of its own.</p><ArrowLink href="/app">Open the app</ArrowLink><div className="buffer-install-platforms" data-scroll-reveal="fade"><span>Mobile</span><span>Tablet</span><span>Desktop</span></div><details className="buffer-install-help"><summary>How to install Buffer <span>+</span></summary><p>On a supported desktop browser, choose its install-app option. On iPhone or iPad, open Buffer in Safari, tap Share, then Add to Home Screen. On Android, open the browser menu and choose Install app or Add to Home screen. Availability depends on your browser.</p></details></div>
-          <div className="buffer-install-art"><div className="buffer-install-depth" data-scroll-depth="install" aria-hidden="true"><div className="buffer-install-ring ring-one" /><div className="buffer-install-ring ring-two" /><div className="buffer-install-ring ring-three" /></div><div className="buffer-app-lockup" aria-hidden="true"><div className="buffer-app-icon"><Mark size={112} /></div><span className="buffer-app-caption">BUFFER, WITH YOU.</span></div>{motionControl('buffer-install-motion')}</div>
-        </section>
-
         <section id="privacy" className="buffer-privacy"><div className="buffer-privacy-mark" data-scroll-reveal="rise"><Mark size={43} /></div><h2 data-scroll-reveal="rise">Curiosity shouldn’t<br />need your keys.</h2><div><p data-scroll-reveal="rise">Buffer never asks for a seed phrase, private key, signature, or trading approval. Use my wallet shares only your public address. Public account reads use the selected provider’s API or Solana RPC. Save scenarios on your device without signing in. Optional cloud accounts keep a separate private library that you can delete at any time.</p><div className="buffer-privacy-links"><Link className="buffer-text-link" href="/app">Save your perspective <Icon name="arrow" size={17} /></Link><Link className="buffer-text-link" href="/privacy">Read the privacy policy <Icon name="arrow" size={17} /></Link></div></div></section>
 
-        <section id="faq" className="buffer-section buffer-faq"><div><span className="buffer-kicker" data-scroll-reveal="rise">A few good questions</span><h2 data-scroll-reveal="rise">Before you<br />dive in.</h2><Link className="buffer-text-link" href="/app">Try a preset <Icon name="arrow" size={17} /></Link></div><div className="buffer-faq-list">{questions.map(([question, answer]) => <details key={question} data-scroll-reveal="fade"><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
+        <section id="faq" className="buffer-section buffer-faq"><div><h2 data-scroll-reveal="rise">Worth knowing<br />first.</h2><Link className="buffer-text-link" href="/app">Try a preset <Icon name="arrow" size={17} /></Link></div><div className="buffer-faq-list">{questions.map(([question, answer]) => <details key={question} data-scroll-reveal="fade"><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
 
         <section className="buffer-last-call"><span className="buffer-kicker" data-scroll-reveal="rise">Make space for understanding.</span><h2 data-scroll-reveal="shine">See the move<br />from a new angle.</h2><ArrowLink href="/app">Explore Buffer</ArrowLink></section>
       </main>

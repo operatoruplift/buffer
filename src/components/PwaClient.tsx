@@ -129,36 +129,7 @@ export default function PwaClient() {
     }
   }
 
-  return (
-    <aside className={styles.panel} aria-label="Buffer app installation" id="app-installation">
-      <div className={styles.row}>
-        <span className={styles.brand}><Mark size={22} /><strong>Buffer, within reach.</strong></span>
-        <div className={styles.actions}>
-          <span className={styles.status} role="status">
-            {!online ? 'Offline · live data unavailable' : ready ? 'Offline mode ready' : 'Mobile & desktop app'}
-          </span>
-          {standalone || installedThisSession ? <span className={styles.installed}><Icon name="check" size={15} />Installed</span>
-            : installPrompt ? <button type="button" className={styles.button} onClick={install} disabled={installing}><Icon name="download" size={16} />{installing ? 'Opening installer…' : 'Install Buffer'}</button>
-              : <a className={styles.guideLink} href="#buffer-install-guide" onClick={() => { if (guide.current) guide.current.open = true; }}>How to install <span aria-hidden="true">↗</span></a>}
-          {waiting && <button type="button" className={styles.button} onClick={() => {
-            applyingUpdate.current = true;
-            waiting.postMessage({ type: 'SKIP_WAITING' });
-          }}>Update app</button>}
-        </div>
-      </div>
-      {(!online || message || waiting) && <p className={styles.notice} role="status">
-        {!online && <>Live reads and saved reports need a connection. <a href="/offline.html">Open offline mode.</a> </>}
-        {message} {waiting && 'A new version is ready. Updating will reload Buffer and reset unsaved scenarios.'}
-      </p>}
-      <details ref={guide} className={styles.guide} id="buffer-install-guide">
-        <summary>Install on your phone or computer</summary>
-        <div className={styles.instructions}>
-          <p><strong>iPhone & iPad</strong>Open Buffer in Safari, tap Share, then Add to Home Screen. Enable Open as Web App if shown.</p>
-          <p><strong>Android</strong>In Chrome or Edge, use Install Buffer when it appears, or the browser menu’s Install app / Add to Home screen option.</p>
-          <p><strong>Desktop</strong>In Chrome or Edge, use the address bar’s install icon or browser menu. In supported Safari versions, choose File → Add to Dock.</p>
-        </div>
-        <p className={styles.footnote}>Installation options depend on your browser. If none is offered, Buffer still works in a browser tab. Offline mode includes fixed reference data; live accounts and cloud saves require internet.</p>
-      </details>
-    </aside>
-  );
+  // The installation panel was removed from the page; registration and update
+  // handling above still run.
+  return null;
 }

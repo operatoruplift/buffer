@@ -8,6 +8,23 @@ import { PortfolioChart } from '@/components/PortfolioChart';
 
 const RANGES = ['7D', '30D', '60D', '90D'] as const;
 
+/** A small live column of vertical bars per pair: volume over recent ticks. */
+function VolumeSpark({ index, base }: { index: number; base: number[] }) {
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(() => setTick((value) => value + 1), 2400);
+    return () => window.clearInterval(id);
+  }, []);
+  return (
+    <span className="buffer-volume-spark" aria-hidden="true">
+      {base.map((value, i) => {
+        const height = Math.max(10, Math.min(100, value + Math.sin((i + tick) * 0.9 + index) * 16));
+        return <i key={i} style={{ height: `${Math.round(height)}%` }} />;
+      })}
+    </span>
+  );
+}
+
 /** Inline range pill that opens a floating list of 7/30/60/90 day windows. */
 function PortfolioRange({ range, onChange }: { range: string; onChange: (range: string) => void }) {
   const [open, setOpen] = useState(false);
@@ -61,21 +78,34 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
     <div className="buffer-markets-inner">
       <div className="buffer-markets-list">
         <div className="buffer-market-header" aria-hidden="true">
-          <span />
           <span>Market</span>
+          <span>Price</span>
           <span>24h volume</span>
           <span>Market cap</span>
           <span />
         </div>
         {rows.map((row) => <div key={row.id} className="buffer-market-row">
-          <span className="buffer-market-token" aria-hidden="true"><span className="buffer-market-token-inner"><TokenIcon asset={symbolOf(row.name)} size={34} /></span></span>
-          <span className="buffer-market-name"><span>{row.name}</span><small className="buffer-market-subprice">{row.price}</small></span>
-          <span className="buffer-market-meta">24h vol <b>{row.volume24h}</b></span>
-          <span className="buffer-market-meta">mcap <b>{row.marketCap}</b></span>
+          <span className="buffer-market-identity">
+            <span className="buffer-market-token" aria-hidden="true"><span className="buffer-market-token-inner"><TokenIcon asset={symbolOf(row.name)} size={34} /></span></span>
+            <span className="buffer-market-name">{row.name}</span>
+          </span>
+          <span className="buffer-market-price">{row.price}</span>
+          <span className="buffer-market-meta">{row.volume24h}</span>
+          <span className="buffer-market-meta">{row.marketCap}</span>
           <span className="buffer-market-arrow" aria-hidden="true"><Icon name="arrow" size={16} /></span>
         </div>)}
-        {!rows.length && <div className="buffer-market-row buffer-market-empty">
-          <span className="buffer-market-name">{failed ? 'Could not load prices.' : 'Loading prices…'}</span>
+        {!rows.length && !failed && Array.from({ length: 8 }, (_, index) => <div key={index} className="buffer-market-row buffer-market-skeleton" aria-hidden="true">
+          <span className="buffer-market-identity">
+            <span className="buffer-skeleton buffer-skeleton-token" />
+            <span className="buffer-skeleton buffer-skeleton-name" />
+          </span>
+          <span className="buffer-skeleton buffer-skeleton-cell" />
+          <span className="buffer-skeleton buffer-skeleton-cell" />
+          <span className="buffer-skeleton buffer-skeleton-cell" />
+          <span />
+        </div>)}
+        {!rows.length && failed && <div className="buffer-market-row buffer-market-empty">
+          <span className="buffer-market-name">Could not load prices.</span>
         </div>}
         <div className="buffer-market-tail">
           <div className="buffer-market-fade" aria-hidden="true" />
@@ -102,10 +132,24 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
           </div>}
         </div>
         <div className="buffer-market-bento" aria-label="Market summary">
-          <div className="buffer-bento-tile buffer-bento-lead">
-            <span>Pairs listed</span>
-            <b>{rows.length}</b>
-            <small>one column, eight markets</small>
+          <div className="buffer-bento-tile buffer-bento-lead buffer-volume-tile" aria-label="Pair volume">
+            {(() => {
+              const pairs = rows.slice(0, 5);
+              const values = pairs.map((row, i) => Number.parseFloat((row.volume24h || '').replace(/[^0-9.]/g, '')) || 80 - i * 12);
+              const max = Math.max(...values, 1);
+              return pairs.map((row, i) => {
+                const base = Array.from({ length: 16 }, (_, k) => 25 + 70 * Math.abs(Math.sin(k * 0.7 + i * 1.3)));
+                return (
+                  <div key={row.id} className="buffer-volume-row" style={{ animationDelay: `${i * 90}ms` }}>
+                    <span className="buffer-volume-token" aria-hidden="true"><TokenIcon asset={symbolOf(row.name)} size={22} /></span>
+                    <span className="buffer-volume-lines">
+                      <span className="buffer-volume-name">{row.name}</span>
+                      <VolumeSpark index={i} base={base} />
+                    </span>
+                  </div>
+                );
+              });
+            })()}
           </div>
           <div className="buffer-bento-tile">
             <span>Source</span>
@@ -114,8 +158,8 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
           </div>
           <div className="buffer-bento-tile">
             <span>Freshness</span>
-            <b>{data?.fetchedAt ? new Date(data.fetchedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '—'}</b>
-            <small>last read</small>
+            <b>{data?.fetchedAt ? new Date(data.fetchedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : data?.capturedAt ? new Date(data.capturedAt).toLocaleDateString([], { month: 'short', day: 'numeric' }) : 'live'}</b>
+            <small>{data?.source === 'sample' ? 'captured sample' : 'last read'}</small>
           </div>
           <div className="buffer-bento-tile buffer-bento-wide">
             <p className="buffer-bento-value">

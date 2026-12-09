@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from 'next/font/local';
 import PwaClient from '@/components/PwaClient';
 import MobileWallet from '@/components/MobileWallet';
+import { SmoothScroll } from '@/components/SmoothScroll';
 import "./globals.css";
 import { SITE_URL } from './site';
 const inter = localFont({ src: './fonts/Inter-latin.woff2', variable: '--font-inter', weight: '300 900', display: 'swap', fallback: ['Arial', 'sans-serif'] });
@@ -29,8 +30,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body>{children}<PwaClient /><MobileWallet /></body>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        {/* Set the theme before the first paint so dark mode never flashes white. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('buffer-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}" }} />
+      </head>
+      <body>{children}<PwaClient /><MobileWallet /><SmoothScroll /></body>
     </html>
   );
 }
