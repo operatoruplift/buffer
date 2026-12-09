@@ -2,7 +2,14 @@ import sample from '@/lib/sample-prices.json';
 
 export const dynamic = 'force-dynamic';
 
-type Row = { id: string; name: string; price: string; volume24h: string; marketCap: string };
+type Row = { id: string; name: string; price: string; volume24h: string | null; marketCap: string | null };
+
+function listedStat(value: string | null | undefined) {
+  if (value == null) return null;
+  const trimmed = value.trim();
+  if (!trimmed || trimmed === '—' || trimmed === '-' || trimmed === '–' || trimmed.toLowerCase() === 'null') return null;
+  return trimmed;
+}
 
 /**
  * Market prices for the landing view.
@@ -24,7 +31,7 @@ export async function GET() {
           return Response.json({
             source: 'supra',
             fetchedAt: new Date().toISOString(),
-            rows: body.prices.map((item): Row => ({ id: item.instrumentId, name: item.displayName, price: item.price, volume24h: item.volume24h, marketCap: item.marketCap })),
+            rows: body.prices.map((item): Row => ({ id: item.instrumentId, name: item.displayName, price: item.price, volume24h: listedStat(item.volume24h), marketCap: listedStat(item.marketCap) })),
           });
         }
       }
@@ -35,6 +42,6 @@ export async function GET() {
     }
   }
   const rows = Object.entries(sample.prices as Record<string, string>)
-    .map(([id, price]): Row => ({ id, name: id, price, volume24h: '—', marketCap: '—' }));
+    .map(([id, price]): Row => ({ id, name: id, price, volume24h: null, marketCap: null }));
   return Response.json({ source: 'sample', capturedAt: sample.capturedAt, rows });
 }
