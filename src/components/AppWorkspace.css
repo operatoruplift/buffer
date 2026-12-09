@@ -60,11 +60,11 @@
 .buffer-app .section-kicker { font-size: 10px; }
 .buffer-app .metric { border-color: var(--border); border-radius: 0; padding: 19px 22px; background: #fff; }
 .buffer-app .metric-label { font-size: 12px; }
-.buffer-app .metric-value { font-size: 29px; letter-spacing: -.9px; }
+.buffer-app .metric-value { font-size: 29px; letter-spacing: -.9px; line-height: 1.05; }
 .buffer-app .metric p { font-size:12px; line-height: 1.65; }
 .buffer-app .workspace-grid { gap: 22px; }
 .buffer-app .panel-heading { padding: 22px; border-color: var(--border); }
-.buffer-app .panel-heading h2 { font-size: 17px; letter-spacing: -.45px; }
+.buffer-app .panel-heading h2 { font-size: 17px; letter-spacing: -.45px; line-height: 1.25; font-weight: 600; }
 .buffer-app .panel-heading p { font-size: 12px; line-height: 1.6; }
 .buffer-app .positions.surface { background: #fff; overflow: hidden; }
 .buffer-app .scenario { overflow: hidden; }
@@ -72,7 +72,7 @@
 .buffer-app .scenario-title h2 { font-size: 15px; }
 .buffer-app .scenario-result { padding: 26px 24px 22px; background: #eef2ff; border-color: #e2e2d8; }
 .buffer-app .result-label { font-size: 12px; }
-.buffer-app .result-number { font-size: clamp(34px, 3.6vw, 48px); font-weight: 550; letter-spacing: -1.6px; }
+.buffer-app .result-number { font-size: clamp(34px, 3.6vw, 48px); font-weight: 550; letter-spacing: -1.6px; line-height: 1.05; }
 .buffer-app .scenario-result p { font-size: 11px; line-height: 1.7; }
 .buffer-app .shock-control { padding: 24px; }
 .buffer-app .presets button { min-height: 38px; border-radius: 0; }
