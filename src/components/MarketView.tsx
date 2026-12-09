@@ -33,7 +33,14 @@ function PortfolioRange({ range, onChange }: { range: string; onChange: (range: 
   </>;
 }
 
-type Row = { id: string; name: string; price: string; volume24h: string; marketCap: string };
+type Row = { id: string; name: string; price: string; volume24h: string | null; marketCap: string | null };
+
+function listedStat(value: string | null | undefined) {
+  if (value == null) return null;
+  const trimmed = value.trim();
+  if (!trimmed || trimmed === '—' || trimmed === '-' || trimmed === '–' || trimmed.toLowerCase() === 'null') return null;
+  return trimmed;
+}
 type MarketData = { source: 'supra' | 'sample'; fetchedAt?: string; capturedAt?: string; rows: Row[] };
 
 function symbolOf(name: string): string {
@@ -61,24 +68,28 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
   }, []);
 
   const rows = data?.rows.slice(0, 8) ?? [];
+  const volume = rows.map(row => listedStat(row.volume24h));
+  const caps = rows.map(row => listedStat(row.marketCap));
+  const showVolume = volume.some(Boolean);
+  const showCap = caps.some(Boolean);
 
   return <section className="buffer-markets" aria-label="Market prices">
     <div className="buffer-markets-inner">
-      <div className="buffer-markets-list">
+      <div className="buffer-markets-list" data-volume={showVolume ? 'yes' : 'no'} data-cap={showCap ? 'yes' : 'no'}>
         <div className="buffer-market-header" aria-hidden="true">
           <span />
           <span>Market</span>
           <span>Price</span>
-          <span>24h volume</span>
-          <span>Market cap</span>
+          {showVolume && <span>24h volume</span>}
+          {showCap && <span>Market cap</span>}
           <span />
         </div>
-        {rows.map((row) => <div key={row.id} className="buffer-market-row">
+        {rows.map((row, index) => <div key={row.id} className="buffer-market-row">
           <span className="buffer-market-token" aria-hidden="true"><span className="buffer-market-token-inner"><TokenIcon asset={symbolOf(row.name)} size={34} /></span></span>
           <span className="buffer-market-name"><span>{row.name}</span></span>
           <span className="buffer-market-price">{row.price}</span>
-          <span className="buffer-market-meta">24h vol <b>{row.volume24h}</b></span>
-          <span className="buffer-market-meta">mcap <b>{row.marketCap}</b></span>
+          {showVolume && <span className="buffer-market-meta">{volume[index] ? <>24h vol <b>{volume[index]}</b></> : <b title="Not included in this source">n/a</b>}</span>}
+          {showCap && <span className="buffer-market-meta">{caps[index] ? <>mcap <b>{caps[index]}</b></> : <b title="Not included in this source">n/a</b>}</span>}
           <span className="buffer-market-arrow" aria-hidden="true"><Icon name="arrow" size={16} /></span>
         </div>)}
         {!rows.length && failed && <div className="buffer-market-row buffer-market-empty">
@@ -97,26 +108,32 @@ export function MarketView({ src, aside }: { src?: string; aside?: ReactNode }) 
         </>}
         <div className="buffer-market-tail">
           <div className="buffer-market-fade" aria-hidden="true" />
-          <button type="button" className="buffer-market-discover" aria-expanded={discoverOpen} onClick={() => setDiscoverOpen((open) => !open)}>Discover new prediction markets <span className="buffer-discover-stack" aria-hidden="true"><span /><span /><span /></span> <Icon name="arrow" size={14} /></button>
-          {discoverOpen && <div className="buffer-market-cards" role="list">
-            <article className="buffer-market-card" role="listitem">
-              <span className="buffer-market-card-kicker">Prediction</span>
-              <h4>ETH closes above $4k this month?</h4>
-              <div className="buffer-market-card-bar" aria-hidden="true"><span style={{ width: '64%' }} /></div>
-              <small>64% implied · settles on the Supra read</small>
-            </article>
-            <article className="buffer-market-card" role="listitem">
-              <span className="buffer-market-card-kicker">Prediction</span>
-              <h4>BTC dominance under 55% by Friday?</h4>
-              <div className="buffer-market-card-bar" aria-hidden="true"><span style={{ width: '41%' }} /></div>
-              <small>41% implied · one source per leg</small>
-            </article>
-            <article className="buffer-market-card" role="listitem">
-              <span className="buffer-market-card-kicker">Prediction</span>
-              <h4>SOL higher at the weekly close?</h4>
-              <div className="buffer-market-card-bar" aria-hidden="true"><span style={{ width: '57%' }} /></div>
-              <small>57% implied · every number traceable</small>
-            </article>
+          <button type="button" className="buffer-market-discover" aria-expanded={discoverOpen} aria-controls="prediction-markets" onClick={() => setDiscoverOpen((open) => !open)}>Discover new prediction markets <span className="buffer-discover-stack" aria-hidden="true"><span /><span /><span /></span> <Icon name="arrow" size={14} /></button>
+          {discoverOpen && <div id="prediction-markets" className="buffer-market-panel" role="region" aria-label="Prediction markets">
+            <div className="buffer-market-panel-head">
+              <span>Prediction markets</span>
+              <button type="button" aria-label="Close prediction markets" onClick={() => setDiscoverOpen(false)}>×</button>
+            </div>
+            <div className="buffer-market-cards" role="list">
+              <article className="buffer-market-card" role="listitem">
+                <span className="buffer-market-card-kicker">Prediction</span>
+                <h4>ETH closes above $4k this month?</h4>
+                <div className="buffer-market-card-bar" aria-hidden="true"><span style={{ width: '64%' }} /></div>
+                <small>64% implied. Settles on the Supra read.</small>
+              </article>
+              <article className="buffer-market-card" role="listitem">
+                <span className="buffer-market-card-kicker">Prediction</span>
+                <h4>BTC dominance under 55% by Friday?</h4>
+                <div className="buffer-market-card-bar" aria-hidden="true"><span style={{ width: '41%' }} /></div>
+                <small>41% implied. One source per leg.</small>
+              </article>
+              <article className="buffer-market-card" role="listitem">
+                <span className="buffer-market-card-kicker">Prediction</span>
+                <h4>SOL higher at the weekly close?</h4>
+                <div className="buffer-market-card-bar" aria-hidden="true"><span style={{ width: '57%' }} /></div>
+                <small>57% implied. Every number is traceable.</small>
+              </article>
+            </div>
           </div>}
         </div>
         <div className="buffer-market-bento" aria-label="Market summary">

@@ -627,28 +627,34 @@ html[data-theme="dark"] .buffer-site .buffer-markets { --mk-bg: #040507; --mk-in
 .buffer-market-meta b { font-weight: 550; color: var(--mk-strong); }
 .buffer-market-arrow { display: flex; justify-content: flex-end; color: var(--mk-muted); }
 .buffer-market-empty { grid-template-columns: 1fr; color: var(--mk-muted); }
-/* Tail: the rows fade into the page colour, with the discover button floating on it. */
-.buffer-market-tail { position: relative; height: 150px; margin-top: -150px; pointer-events: none; z-index: 2; }
-.buffer-market-fade { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent, var(--mk-fade)); }
-.buffer-market-discover { pointer-events: auto; position: absolute; left: 50%; transform: translateX(-50%); bottom: 20px; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--mk-tile); border: 1px solid var(--mk-line); border-radius: 0; color: var(--mk-ink); font: inherit; font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background 160ms; }
+.buffer-market-tail { margin-top: 16px; }
+.buffer-market-fade { display: none; }
+.buffer-market-discover { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; background: var(--mk-tile); border: 1px solid var(--mk-line); border-radius: 0; color: var(--mk-ink); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 160ms; }
 .buffer-market-discover:hover { background: var(--mk-hover); }
-/* Three overlapping circles inside the button, after the text and before the arrow. */
 .buffer-discover-stack { display: inline-flex; align-items: center; }
 .buffer-discover-stack > span { width: 18px; height: 18px; border-radius: 9999px; border: 1px solid var(--mk-line); background: var(--mk-tile); margin-left: -6px; }
 .buffer-discover-stack > span:first-child { margin-left: 0; background: #315fe8; }
 .buffer-discover-stack > span:nth-child(2) { background: #27408f; }
-/* Three overlapping cards that fan out of the discover button. */
-.buffer-market-cards { pointer-events: auto; position: absolute; left: 50%; bottom: 64px; width: 0; height: 0; }
-.buffer-market-card { position: absolute; left: 0; bottom: 0; margin-left: -120px; width: 240px; padding: 16px; background: var(--mk-card); border: 1px solid var(--mk-line); border-radius: 0; color: var(--mk-ink); animation: buffer-card-in 260ms ease both; }
-.buffer-market-card:nth-child(1) { z-index: 1; transform: translate(-56px, -72px) rotate(-4deg); }
-.buffer-market-card:nth-child(2) { z-index: 2; transform: translate(-28px, -36px) rotate(2deg); }
-.buffer-market-card:nth-child(3) { z-index: 3; }
-.buffer-market-card-kicker { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mk-muted); }
-.buffer-market-card h4 { margin: 8px 0 12px; font-size: 15px; font-weight: 500; line-height: 1.3; }
-.buffer-market-card-bar { height: 4px; background: var(--mk-line); overflow: hidden; }
+.buffer-market-panel { margin-top: 12px; padding: 16px; border: 1px solid var(--mk-line); background: #f5f5ef; color: #18251e; }
+.buffer-market-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-weight: 600; }
+.buffer-market-panel-head button { min-width: 44px; min-height: 44px; border: 1px solid var(--mk-line); background: #fff; color: #18251e; }
+.buffer-market-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.buffer-market-card { padding: 16px; background: #fff; border: 1px solid #e2e2d8; border-radius: 0; color: #18251e; }
+.buffer-market-card-kicker { font-size: 10px; text-transform: uppercase; color: #5b6878; }
+.buffer-market-card h4 { margin: 8px 0 12px; font-size: 15px; font-weight: 600; line-height: 1.35; color: #18251e; }
+.buffer-market-card-bar { height: 4px; background: #e2e2d8; overflow: hidden; }
 .buffer-market-card-bar > span { display: block; height: 100%; background: #315fe8; }
-.buffer-market-card small { display: block; margin-top: 10px; font-size: 11px; color: var(--mk-muted); }
-@keyframes buffer-card-in { from { opacity: 0; } to { opacity: 1; } }
+.buffer-market-card small { display: block; margin-top: 10px; font-size: 12px; line-height: 1.45; color: #3f4c5c; }
+html[data-theme="dark"] .buffer-market-panel { background: #040507; color: #e8edf7; border-color: #2e3139; }
+html[data-theme="dark"] .buffer-market-panel-head button,
+html[data-theme="dark"] .buffer-market-card { background: #131316; color: #e8edf7; border-color: #2e3139; }
+html[data-theme="dark"] .buffer-market-card h4 { color: #e8edf7; }
+html[data-theme="dark"] .buffer-market-card-kicker,
+html[data-theme="dark"] .buffer-market-card small { color: #c5d0e4; }
+.buffer-markets-list[data-volume="no"][data-cap="no"] :is(.buffer-market-header, .buffer-market-row) { grid-template-columns: 44px minmax(0, 1fr) auto 18px; }
+.buffer-markets-list[data-volume="no"]:not([data-cap="no"]) :is(.buffer-market-header, .buffer-market-row),
+.buffer-markets-list[data-cap="no"]:not([data-volume="no"]) :is(.buffer-market-header, .buffer-market-row) { grid-template-columns: 44px minmax(0, 1.2fr) auto minmax(0, 1fr) 18px; }
+@media (max-width: 800px) { .buffer-market-cards { grid-template-columns: 1fr; } }
 /* Bento summary under the market rows: flat tiles on a hairline grid. */
 .buffer-market-bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 18px; background: var(--mk-line); border: 1px solid var(--mk-line); }
 .buffer-bento-tile { display: flex; flex-direction: column; gap: 6px; padding: 18px; background: var(--mk-tile); color: var(--mk-ink); min-height: 104px; }
