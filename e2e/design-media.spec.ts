@@ -28,25 +28,20 @@ test('selected template clips advance only in view, and stage switches without f
   await expect.poll(() => hero.evaluate(video => (video as HTMLVideoElement).currentTime)).toBeGreaterThan(.1);
   const start = await hero.evaluate(video => (video as HTMLVideoElement).currentTime);
   await expect.poll(() => hero.evaluate(video => (video as HTMLVideoElement).currentTime)).toBeGreaterThan(start + .15);
-  // At first paint the portrait cards are below the viewport and have no source.
+  // At first paint the feature panels are below the viewport and do not load clips.
   expect(mediaRequests.some(url => /\/(positions|coverage|math)\.mp4$/.test(url))).toBe(false);
   expect(mediaRequests.some(url => /\/meridial-light\.mp4$/.test(url))).toBe(true);
-  for (const name of ['positions', 'coverage', 'math']) {
-    const video = page.locator(`video[data-media="feature-${name}"]`);
-    await video.scrollIntoViewIfNeeded();
-    await expect.poll(() => video.evaluate(element => (element as HTMLVideoElement).currentTime)).toBeGreaterThan(.1);
-  }
+  await page.locator('#features').scrollIntoViewIfNeeded();
   await expect.poll(() => hero.evaluate(video => (video as HTMLVideoElement).paused)).toBe(true);
+  // The feature row is a flat panel. Its old clips and the stage film stay unloaded.
+  for (const name of ['positions', 'coverage', 'math']) {
+    await expect(page.locator(`video[data-media="feature-${name}"]`)).toHaveCount(1);
+  }
+  expect(mediaRequests.some(url => /\/(positions|coverage|math|stage-wide|stage-narrow)\.mp4$/.test(url))).toBe(false);
   const isWide = page.viewportSize()!.width >= 768;
-  const selected = isWide ? 'wide' : 'narrow';
-  const unselected = isWide ? 'narrow' : 'wide';
-  expect(mediaRequests.some(url => url.endsWith(`stage-${selected}.mp4`))).toBe(true);
-  expect(mediaRequests.some(url => url.endsWith(`stage-${unselected}.mp4`))).toBe(false);
   await page.setViewportSize({ width: isWide ? 375 : 1440, height: 900 });
   await page.locator('#features').scrollIntoViewIfNeeded();
-  await expect(page.locator(`video[data-media="features-stage-${unselected}"]`)).toHaveCount(1);
-  await expect(page.locator(`video[data-media="features-stage-${selected}"]`)).toHaveCount(0);
-  await expect.poll(() => page.locator(`video[data-media="features-stage-${unselected}"]`).evaluate(video => (video as HTMLVideoElement).currentTime)).toBeGreaterThan(.1);
+  expect(mediaRequests.some(url => /\/(positions|coverage|math|stage-wide|stage-narrow)\.mp4$/.test(url))).toBe(false);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
