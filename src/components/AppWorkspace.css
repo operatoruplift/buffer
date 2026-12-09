@@ -101,7 +101,7 @@
 .buffer-app .footer-legal { display: flex; gap: 18px; }
 .buffer-app .footer-legal a { display: inline-flex; align-items: center; min-height: 32px; color: var(--muted); }
 .buffer-app .footer-legal a:hover { color: var(--blue); }
-.buffer-app .toast { z-index: 45; }
+.buffer-app .toast { z-index: 45; top: 68px; bottom: auto; }
 body:has(.buffer-app) { background: #f5f5ef; }
 body:has(.buffer-app) #app-installation { max-width: none; padding-top: 0; background: #f5f5ef; }
 
@@ -121,7 +121,7 @@ body:has(.buffer-app) #app-installation { max-width: none; padding-top: 0; backg
 @media (max-width: 1179px) {
   .buffer-app .dashboard { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   .buffer-app .presets button, .buffer-app .guide-steps button, .buffer-app .network-picker button { min-height: 44px; }
-  .buffer-app .toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .buffer-app .toast { top: 84px; bottom: auto; }
   body:has(.buffer-app) #app-installation { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 940px) {
@@ -178,6 +178,10 @@ body:has(.buffer-app) #app-installation { max-width: none; padding-top: 0; backg
   .buffer-app .address-panel { padding: 20px 16px; }
   .buffer-app .address-bottom p { font-size:12px; }
   .buffer-app footer { line-height: 1.7; }
+}
+@media (max-width: 520px) {
+  .buffer-app .header-inner { height: 56px; min-height: 56px; flex-wrap: nowrap; padding: 0 14px; gap: 8px; }
+  .buffer-app .toast { top: 68px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .buffer-app .button { transition: none; }
