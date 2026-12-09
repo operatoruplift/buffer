@@ -364,6 +364,7 @@ test('an already-revoked logout clears the local session while an unrelated HTTP
   let alreadyRevoked = false;
   await page.route(`${SUPABASE_ORIGIN}/auth/v1/logout**`, route => route.fulfill({ status: 400, headers: { 'X-Supabase-Api-Version': '2024-01-01', 'Access-Control-Expose-Headers': 'X-Supabase-Api-Version' }, json: { code: alreadyRevoked ? 'session_not_found' : 'bad_jwt', message: 'Mock logout error' } }));
   await page.goto('/app');
+  await revealAppMenu(page);
   await page.locator('button[data-report-storage="cloud"]').click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText('No reports saved yet.')).toBeVisible();

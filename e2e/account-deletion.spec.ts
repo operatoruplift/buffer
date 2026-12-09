@@ -1,5 +1,6 @@
 import { expect, test, type Page, type Request } from '@playwright/test';
 import { AUTH_MOCK_CONFIGURED, AUTH_STORAGE_KEY, SUPABASE_ORIGIN, authMockSession, authMockUser, installAuthMock } from './auth-mock';
+import { revealAppMenu } from './app-menu';
 
 const person = authMockUser('00000000-0000-4000-8000-00000000000a', 'leaving@example.test');
 const reports = `${SUPABASE_ORIGIN}/rest/v1/saved_reports**`;
@@ -17,6 +18,7 @@ async function openAccount(page: Page) {
   }, rehearsalKey);
   await page.route(reports, route => route.fulfill({ json: [] }));
   await page.goto('/app');
+  await revealAppMenu(page);
   await page.locator('button[data-report-storage="cloud"]').click();
   const dialog = page.getByRole('dialog', { name: 'Saved perspectives.' });
   await expect(dialog.getByText('No reports saved yet.')).toBeVisible();
