@@ -1,5 +1,6 @@
 import 'server-only';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { accountServiceUrl, accountsConfigured } from '@/lib/account-service';
 import type { AlertMetric, AlertMonitor, AlertUnit } from '@/lib/alerts';
 import type { DiscordEvent } from './discord';
 
@@ -31,7 +32,7 @@ export interface DbOverview {
   heartbeat: { started_at: string; completed_at: string | null; outcome: string; mode: 'dry_run' | 'send' } | null;
 }
 export interface WorkerRepository { command<T>(action: string, data?: Record<string, unknown>): Promise<T> }
-export function monitoringConfigured() { return !!(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY && process.env.BUFFER_ALERT_WORKER_SECRET && process.env.SOLANA_RPC_URL); }
+export function monitoringConfigured() { return !!(accountsConfigured() && process.env.BUFFER_ALERT_WORKER_SECRET && process.env.SOLANA_RPC_URL); }
 export function sendsEnabled() { return process.env.BUFFER_ALERT_SEND_ENABLED === 'true'; }
 export const monitoringFetch: typeof fetch = async (input, init) => {
   const controller = new AbortController();
@@ -55,7 +56,7 @@ export const monitoringFetch: typeof fetch = async (input, init) => {
   } finally { clearTimeout(timeout); }
 };
 function databaseClient(token?: string): SupabaseClient {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = accountServiceUrl();
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) throw new MonitoringFailure('MONITORING_NOT_CONFIGURED', 'Cloud monitoring is awaiting server configuration.');
   const parsed = new URL(url);

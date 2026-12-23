@@ -1,9 +1,10 @@
 import Decimal from 'decimal.js';
 import { MONITORING_UUID, type MonitoringOverview } from './monitoring';
+import { accountServiceUrl } from './account-service';
 import { getSupabase } from './supabase';
 import { persistedAuthSession, sameAuthSession, sessionIdentity, type AuthSessionIdentity } from './auth-storage';
 
-const AUTH_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
+const AUTH_URL = accountServiceUrl();
 const object = (value: unknown): value is Record<string, unknown> => Boolean(value && typeof value === 'object' && !Array.isArray(value));
 const text = (value: unknown, max = 500): value is string => typeof value === 'string' && value.length <= max;
 const date = (value: unknown) => value === null || text(value, 40) && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})$/.test(value) && Number.isFinite(Date.parse(value));

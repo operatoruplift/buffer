@@ -1,6 +1,6 @@
 # Buffer integration status
 
-Updated September 30, 2026. Evidence is point-in-time and distinguishes implementation from hosted execution. The matrix below preserves the September 20 release evidence; the subsequent verification is recorded immediately below it. The earlier deployment identifiers remain in [the September 20 release record](RELEASE-2026-09-20.md).
+Updated September 30, 2026, with one later change: **the Supabase project stopped on November 11, 2026**, so the Supabase, durable worker and Discord rows below describe earlier releases, not the site today. Evidence is point-in-time and distinguishes implementation from hosted execution. The matrix below preserves the September 20 release evidence; the subsequent verification is recorded immediately below it. The earlier deployment identifiers remain in [the September 20 release record](RELEASE-2026-09-20.md).
 
 | Integration | Implemented source | Fixture/contract tests | Local runtime | Read-only live provider | Outbound acceptance | Recipient receipt | Scheduler heartbeat | Deployed verification | Timestamp (UTC) | Remaining prerequisite |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -108,9 +108,9 @@ Velocity perps use the SDK's applicable oracle validity helper plus Buffer's **1
 2. Inspect the frozen baseline, positions and inventory.
 3. For modeled samples, Velocity and Pacifica, move the slider, choose a preset or use the arrow keys in 1% steps. **Reset** returns to zero. A successful live **Refresh** reloads the snapshot and resets the move; a sample refresh keeps edited positions and resets only the move. Jupiter inventory and legacy Drift stay inventory and history, so neither produces a modeled price effect.
 4. Open **Method** for assumptions, exclusions, addresses, source, and RPC slots or API price timestamps. **Download report** saves precise JSON locally, including edited sample positions and prices.
-5. Open **My reports** to save the current report on this device with no sign-up (up to 20). With a confirmed cloud account, the same screen also saves, downloads and deletes private cloud copies (up to 50 reports and 8 MiB per account). Saved copies are historical records and never refresh with the market.
+5. Open **My reports** to save the current report on this device with no sign-up (up to 20). Private cloud copies need an account, and accounts are switched off right now (see [Status](#status)). Saved copies are historical records and never refresh with the market.
 
-Public exploration does not upload a report. Device storage happens only when a visitor selects **Save current scenario**, and cloud storage only when a signed-in user selects it. Supabase row-level security limits cloud records to their owner, and a signed-in user can delete their account and its data.
+Public exploration does not upload a report. Device storage happens only when a visitor selects **Save current scenario**. On a deployment with accounts, cloud storage happens only when a signed-in user selects it, Supabase row-level security limits cloud records to their owner, and a signed-in user can delete their account and its data.
 
 The landing page and the app also offer **Explore live risk**: a validated public Velocity account link with fresh reads, automatic selection when exactly one subaccount is discovered and a deliberate choice when there are several. Current maintenance context sits beside the independent price scenario.
 
@@ -173,13 +173,13 @@ Market counts describe provider listings, not unique assets across exchanges. Ev
     <td width="22%"><a href="docs/BUFFER-INTEGRATION-STATUS.md">Integration status</a></td>
   </tr>
   <tr valign="top">
-    <td align="center"><img src="https://img.shields.io/badge/DRY_RUN-9A650A?style=for-the-badge" alt="Dry run"></td>
-    <td>Hosted monitoring of maintenance headroom and of the liquidation distance of one position per rule. A read-only production check on 1 October 2026 found 30 successful cron runs and 30 completed protected worker runs in the preceding 30 minutes, all in <code>dry_run</code> mode. Discord and signed-webhook delivery are implemented, but outbound delivery is not yet verified and no recipient receipt is claimed.</td>
+    <td align="center"><img src="https://img.shields.io/badge/OFF-6B7280?style=for-the-badge" alt="Off"></td>
+    <td>Hosted monitoring of maintenance headroom and of the liquidation distance of one position per rule. It ran on the same Supabase project as accounts and stopped with it on 11 November 2026. Before that, a read-only production check on 1 October 2026 found 30 successful cron runs and 30 completed protected worker runs in the preceding 30 minutes, all in <code>dry_run</code> mode. Discord and signed-webhook delivery are implemented, but outbound delivery is not yet verified and no recipient receipt is claimed.</td>
     <td><a href="docs/ALERTS.md">Alerts runbook</a></td>
   </tr>
   <tr valign="top">
-    <td align="center"><img src="https://img.shields.io/badge/GATED-B74448?style=for-the-badge" alt="Gated"></td>
-    <td>Public self-service signup and password recovery. Cloud sign-in is open to confirmed accounts; signup and recovery come with a deployment that configures production SMTP, exact Auth redirect URLs and a server-side password policy, then sets <code>NEXT_PUBLIC_AUTH_EMAIL_READY=true</code>. Production keeps it <code>false</code>.</td>
+    <td align="center"><img src="https://img.shields.io/badge/OFF-6B7280?style=for-the-badge" alt="Off"></td>
+    <td>Cloud accounts: sign-in, cloud reports, signup and password recovery. The Supabase project behind them stopped on 11 November 2026, so the site says accounts are switched off. They return when <code>NEXT_PUBLIC_SUPABASE_URL</code> names a working project with the checked-in migrations applied. Signup and recovery also need production SMTP, exact Auth redirect URLs and a server-side password policy, then <code>NEXT_PUBLIC_AUTH_EMAIL_READY=true</code>.</td>
     <td><a href="docs/DEPLOYMENT.md">Deployment</a></td>
   </tr>
   <tr valign="top">
@@ -248,7 +248,7 @@ Set `PLAYWRIGHT_BASE_URL` to exercise an already running deployment. Point `BUFF
 | `SOLANA_RPC_URL` | Server-only Solana mainnet RPC for Velocity, Jupiter inventory and legacy Drift. It must support `getGenesisHash`, filtered `getProgramAccounts`, `getAccountInfo`, `getMultipleAccounts` and `getSlot`. Never expose it through a `NEXT_PUBLIC_` variable. |
 | `SOLANA_DEVNET_RPC_URL` | Optional server-only devnet RPC for Velocity devnet reads; without it, Solana's public `https://api.devnet.solana.com`. |
 | `BUFFER_TEST_AUTHORITY` | Optional public authority with active Velocity positions, for manual verification; the app does not load it. |
-| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Optional dedicated Supabase project and its public key, never a service-role key. Embedded at build time, so rebuild after changing them. |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Optional dedicated Supabase project and its public key, never a service-role key. Embedded at build time, so rebuild after changing them. The first production project, retired in `src/lib/account-service.ts`, counts as unset. |
 | `NEXT_PUBLIC_AUTH_EMAIL_READY` | `true` only on a deployment whose email confirmation and recovery are configured and checked end to end. The `false` default keeps sign-in plus the no-account paths. |
 | `NEXT_PUBLIC_SUPPORT_EMAIL` | Optional support address on `/privacy` and `/terms`; unset points to this repository's issues. |
 | `RATE_LIMIT_SECRET` | Optional server-only secret for the distributed read limit (needs the protected `consume_rate_limit` RPC). Unset or unreachable means per-process limits only. |
@@ -264,7 +264,7 @@ No wallet private key, application AI key or service-role key is needed by the a
 <summary><b>Deploy</b></summary>
 <br>
 
-Vercel uses the explicit Next.js framework setting in `vercel.json` and Node route execution. The account and snapshot routes allow 30 seconds, as do most monitoring routes; the monitoring check and worker routes allow 60. The dedicated Supabase project, saved-report migrations and owner-scoped alert tables are deployed; the protected worker and Discord adapter activate through their own scheduler credential and recipient verification. The server RPC must be a Solana mainnet endpoint, and a dedicated endpoint is needed for sustained production capacity. Follow [deployment](docs/DEPLOYMENT.md) for cloud configuration and email setup, [database verification](docs/DATABASE-VERIFICATION.md) for ownership checks, and [PWA documentation](docs/PWA.md) for the per-browser install paths. Recorded activation evidence is in the [integration status](docs/BUFFER-INTEGRATION-STATUS.md).
+Vercel uses the explicit Next.js framework setting in `vercel.json` and Node route execution. The account and snapshot routes allow 30 seconds, as do most monitoring routes; the monitoring check and worker routes allow 60. The dedicated Supabase project stopped on 11 November 2026, so production runs without accounts or hosted monitoring; a new project needs the migrations in `supabase/migrations/`, and the protected worker and Discord adapter activate through their own scheduler credential and recipient verification. The server RPC must be a Solana mainnet endpoint, and a dedicated endpoint is needed for sustained production capacity. Follow [deployment](docs/DEPLOYMENT.md) for cloud configuration and email setup, [database verification](docs/DATABASE-VERIFICATION.md) for ownership checks, and [PWA documentation](docs/PWA.md) for the per-browser install paths. Recorded activation evidence is in the [integration status](docs/BUFFER-INTEGRATION-STATUS.md).
 
 </details>
 

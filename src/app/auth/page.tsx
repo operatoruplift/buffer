@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Toaster } from 'sonner';
 import AuthForm from '@/components/AuthForm';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { accountsConfigured } from '@/lib/account-service';
 import './utilities.css';
 export const metadata = { title: 'Sign in — Buffer', robots: { index: false, follow: true } };
 export default async function AuthPage({ searchParams }: { searchParams: Promise<{ mode?: string }> }) {
@@ -23,7 +24,7 @@ export default async function AuthPage({ searchParams }: { searchParams: Promise
       <div aria-hidden="true" />
       <div aria-hidden="true" className="border-t-2 border-r-2 border-[var(--auth-ring)]" />
       <footer className="border-t-0! px-6 pb-4 text-center text-[var(--auth-ink)]">
-        <p className="text-[10px] leading-[1.8]">The public explorer and device reports are ready to use. An account is separate from your wallet and never grants permission to trade. By creating an account you agree to the <Link className="text-inherit! underline! underline-offset-2" href="/terms">Terms of use</Link>; the <Link className="text-inherit! underline! underline-offset-2" href="/privacy">Privacy policy</Link> explains what is stored and how to delete it.</p>
+        <p className="text-[10px] leading-[1.8]">The public explorer and device reports are ready to use. {accountsConfigured() ? 'An account is separate from your wallet and never grants permission to trade. By creating an account you agree to the' : 'They are covered by the'} <Link className="text-inherit! underline! underline-offset-2" href="/terms">Terms of use</Link>; the <Link className="text-inherit! underline! underline-offset-2" href="/privacy">Privacy policy</Link> explains what is stored and how to delete it.</p>
       </footer>
       <div aria-hidden="true" className="border-t-2 border-l-2 border-[var(--auth-ring)]" />
     </main>

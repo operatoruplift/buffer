@@ -1,6 +1,6 @@
 # Deployment and cloud configuration
 
-**Last updated:** October 1, 2026. The reviewed alert hardening, function-permission and liquidation-sentinel migrations have been applied. [The September 20 release record](RELEASE-2026-09-20.md) documents the initial hosted-monitoring activation; later verification is described below.
+**Last updated:** December 23, 2026. The Supabase project behind accounts and hosted monitoring stopped on November 11, 2026, so production runs without both and the site says so; see [Provisioning status](#provisioning-status). [The September 20 release record](RELEASE-2026-09-20.md) documents the initial hosted-monitoring activation; later verification is described below.
 
 Buffer runs on Node 24 with Next.js App Router. `/` is the public website, `/app` is the public explorer with live Velocity as the default, modeled Pacifica reads, and inventory-only Jupiter Perps, and `/auth` contains optional email/password sign-in. The protocol selector also exposes the explicitly paused legacy Drift reader. Scenario functionality, live public reads, device-local reports, and downloads work without a cloud account.
 
@@ -31,7 +31,7 @@ Buffer's connection to mainnet is read-only. The wallet button requests a public
 
 ## Supabase
 
-Create or use the dedicated Buffer project **`vhbngdatlowfnwaymvuq`** in **operatoruplift's Org**. Apply all files in `supabase/migrations/` in timestamp order through the Supabase migration workflow. They create `saved_reports`, the user/date index, authenticated select/insert/delete grants, owner-only row-level security, and strict report/title constraints, plus the additive owner-scoped alert pipeline tables (`alert_rules`, `alert_events`, and `alert_outbox`). Anonymous users have no table privileges. Reports are immutable historical JSON records with a maximum size of 256 KiB and are never inputs to the live reader.
+Create a dedicated Buffer project. The first one, `vhbngdatlowfnwaymvuq`, stopped on November 11, 2026 and its address no longer resolves; `src/lib/account-service.ts` treats it as unset. Apply all files in `supabase/migrations/` in timestamp order through the Supabase migration workflow. They create `saved_reports`, the user/date index, authenticated select/insert/delete grants, owner-only row-level security, and strict report/title constraints, plus the additive owner-scoped alert pipeline tables (`alert_rules`, `alert_events`, and `alert_outbox`). Anonymous users have no table privileges. Reports are immutable historical JSON records with a maximum size of 256 KiB and are never inputs to the live reader.
 
 In Auth settings:
 
@@ -46,7 +46,9 @@ The browser SDK manages sessions and refreshes tokens. Database RLS is the autho
 
 ### Provisioning status
 
-The dedicated project **Buffer** (`vhbngdatlowfnwaymvuq`, US East) was created in **operatoruplift's Org** after the organization was upgraded to Pro. Saved-report, alert hardening, owner-scoped hosted-monitoring, and liquidation-sentinel migrations are applied. The hosted worker and minute scheduler are active; the local rehearsal remains a separate experience. A read-only production check on October 1 at 06:23 UTC found 30 successful cron runs and 30 completed protected worker runs in the preceding 30 minutes, all in `dry_run` mode. Outbound notification delivery is not yet verified. See [database verification](DATABASE-VERIFICATION.md), [the alert runbook](ALERTS.md), and [webhook migration evidence](WEBHOOK-ALERTS.md).
+**Off since November 11, 2026.** The dedicated project **Buffer** (`vhbngdatlowfnwaymvuq`, US East) stopped that day, and its accounts, saved reports, alert rules, hosted worker and minute scheduler stopped with it. Nobody can sign in until `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` name a working project with every migration applied and the site is redeployed. The switch is automatic: any address other than the retired one turns the sign-in, cloud reports and monitoring screens back on.
+
+The rest of this section records the state before that date. The project was created in **operatoruplift's Org** after the organization was upgraded to Pro. Saved-report, alert hardening, owner-scoped hosted-monitoring, and liquidation-sentinel migrations were applied. The hosted worker and minute scheduler were active; the local rehearsal remains a separate experience. A read-only production check on October 1 at 06:23 UTC found 30 successful cron runs and 30 completed protected worker runs in the preceding 30 minutes, all in `dry_run` mode. Outbound notification delivery is not yet verified. See [database verification](DATABASE-VERIFICATION.md), [the alert runbook](ALERTS.md), and [webhook migration evidence](WEBHOOK-ALERTS.md).
 
 The original implementation recorded confirmed-account password sign-in and private report CRUD with disposable confirmed accounts. That is historical evidence from the original version. The current redesign's browser auth and report coverage uses the installed Supabase SDK with intercepted/mock transport; it does not prove a current production auth or email journey. Production SMTP delivery, redirect allowlists, Auth password policy, and compromised-password screening still require management-side configuration and verification. Do not treat the built-in restricted Supabase mail sender as public production signup delivery.
 

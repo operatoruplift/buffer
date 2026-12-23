@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Brand } from './Brand';
 import { Icon } from './Icons';
+import { accountsConfigured } from '@/lib/account-service';
 import { useMotionPreference } from '@/lib/use-motion-preference';
 import styles from './MobileNavigation.module.css';
 
@@ -62,7 +63,7 @@ export function MobileNavigation() {
         <a href="#method">How it works <Icon name="arrow" /></a>
         <Link href="/demo">Demo <Icon name="arrow" /></Link>
         <a href="#install">Get the app <Icon name="arrow" /></a>
-        <Link href="/auth">Sign in <Icon name="arrow" /></Link>
+        {accountsConfigured() && <Link href="/auth">Sign in <Icon name="arrow" /></Link>}
         <Link href="/app" className={styles.primary}>Open Buffer <Icon name="arrow" /></Link>
       </nav>
       <p>More perspective. No trading permissions.</p>

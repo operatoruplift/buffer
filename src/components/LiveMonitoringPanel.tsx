@@ -6,6 +6,7 @@ import { ALERT_METRICS, alertInputProblem, alertMetricValue, type AlertMetric } 
 import { estimateLiquidationPrices } from '@/lib/risk/liquidation';
 import { formatUtc } from '@/lib/format';
 import type { MonitoringOverview, MonitoringRuleInput, MonitoringDeliveryState } from '@/lib/monitoring';
+import { accountsConfigured } from '@/lib/account-service';
 import { requestMonitoring } from '@/lib/monitoring-client';
 import Select from './Select';
 import styles from './AlertsPanel.module.css';
@@ -13,6 +14,7 @@ import styles from './AlertsPanel.module.css';
 type Props = { snapshot: Snapshot | null; stale?: boolean; scopeChanged?: boolean; ownerId: string | null; sessionId: string };
 // One timestamp format across the app: explicit UTC, never an unlabelled local zone.
 const time = formatUtc;
+const ACCOUNTS_ON = accountsConfigured();
 const labels: Record<MonitoringDeliveryState, string> = {
   queued: 'Queued', sending: 'Sending', accepted_by_provider: 'Accepted by Discord', delivered: 'Receipt verified',
   failed: 'Failed', suppressed: 'Suppressed', unknown_outcome: 'Outcome unknown',
@@ -90,7 +92,7 @@ export default function LiveMonitoringPanel({ snapshot, stale = false, scopeChan
   const workerHealthy = verified && overview?.heartbeat.status === 'healthy' && heartbeatAge >= -5000 && heartbeatAge < 180_000;
   const scope = rule ? `Saved Velocity rule · ${rule.authority.slice(0, 5)}…${rule.authority.slice(-5)} · subaccount ${rule.subaccountId}` : snapshot?.source === 'live' && snapshot.protocol?.id === 'velocity' && snapshot.authority
     ? `Velocity · ${snapshot.authority.slice(0, 5)}…${snapshot.authority.slice(-5)} · subaccount ${snapshot.subaccount.id}` : 'Velocity account monitoring';
-  const status = !ownerId ? 'Sign in to save' : !verified ? (busy ? 'Checking configuration' : 'Unavailable')
+  const status = !ownerId ? ACCOUNTS_ON ? 'Sign in to save' : 'Switched off' : !verified ? (busy ? 'Checking configuration' : 'Unavailable')
     : !overview?.capability.configured ? 'Awaiting activation' : !rule ? 'Not configured' : !rule.enabled ? 'Paused'
       : rule.monitoringState === 'unavailable' ? 'Input unavailable' : workerHealthy ? 'Checks active' : 'Awaiting worker';
 
@@ -110,8 +112,8 @@ export default function LiveMonitoringPanel({ snapshot, stale = false, scopeChan
   return <section className={`surface ${styles.panel}`} aria-labelledby="alerts-heading">
     <div className={styles.heading}><div><div className={styles.eyebrow}>LIVE MONITORING</div><h2 id="alerts-heading">Know when margin risk changes.</h2><p>{scope}</p></div><span className={styles.state}>{status}</span></div>
     <p className={styles.note}>Monitor observed maintenance headroom in USD, or the unsigned distance from the current oracle price to one position’s estimated liquidation price in percent (model cross-margin-hold-others-v1). These checks use fresh account data, independently of the price-shock calculator.</p>
-    {inputProblem && <p className={styles.note} role="status">{rule ? 'Current page observation unavailable' : 'Monitoring unavailable'}: {inputProblem} {rule && 'You can still manage this saved rule independently.'}</p>}
-    {!ownerId ? <p className={styles.note}><a href="/auth">Sign in</a> to save a monitoring rule and use a verified Discord or signed webhook destination. Account lookup and the calculator stay available without signing in.</p> : <>
+    {inputProblem && ACCOUNTS_ON && <p className={styles.note} role="status">{rule ? 'Current page observation unavailable' : 'Monitoring unavailable'}: {inputProblem} {rule && 'You can still manage this saved rule independently.'}</p>}
+    {!ACCOUNTS_ON ? <p className={styles.note} role="status">Monitoring is switched off right now. Rules are saved to an account, and accounts are switched off too. Account lookup and the calculator still work.</p> : !ownerId ? <p className={styles.note}><a href="/auth">Sign in</a> to save a monitoring rule and use a verified Discord or signed webhook destination. Account lookup and the calculator stay available without signing in.</p> : <>
       {overview && <p className={styles.note}>{overview.capability.message} {!overview.capability.sendEnabled && 'Outbound sends are disabled. Checks cannot deliver a notification until sending is activated.'}</p>}
       {Boolean(overview?.rules.length) && <div className={`${styles.field} ${styles.savedRules}`}><label htmlFor="saved-live-rule">Saved live rule</label><Select id="saved-live-rule" label="Saved live rule" value={rule?.id ?? ''} placeholder="Choose a saved rule to manage" options={(overview?.rules ?? []).map(item => ({ value: item.id, label: `${item.authority.slice(0, 5)}…${item.authority.slice(-5)} · #${item.subaccountId} · ${item.enabled ? 'Enabled' : 'Paused'}`, description: `${ALERT_METRICS[item.metric].label}${item.market ? ` ${item.market}` : ''} ${item.direction} ${item.threshold} ${item.unit}` }))} onChange={setManagedId} /></div>}
       <div className={styles.form}>

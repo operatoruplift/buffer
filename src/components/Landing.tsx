@@ -12,6 +12,7 @@ import { MarketView } from '@/components/MarketView';
 import { BuildDeploySteps } from '@/components/BuildDeploySteps';
 import { StageExplainer } from '@/components/StageExplainer';
 import { DESIGN_MEDIA } from '@/lib/design-media';
+import { accountsConfigured } from '@/lib/account-service';
 import { useMotionPreference } from '@/lib/use-motion-preference';
 import { useLandingMotion } from '@/lib/use-landing-motion';
 import { formatDecimal } from "@/lib/format";
@@ -89,13 +90,14 @@ function ScenarioContextCard({ shock }: { shock: number }) {
   </aside>;
 }
 
+const ACCOUNTS_ON = accountsConfigured();
 const questions = [
   ["What does Buffer calculate?", "Buffer models the incremental price P&L of eligible linear perpetual positions. It multiplies each signed position size by its frozen baseline oracle price and your chosen percentage move, then totals contributions with the same quote currency."],
-  ["Do I need a wallet or an account?", "You can explore preset accounts immediately without signing in or connecting a wallet. For a live lookup, paste a public Solana address or tap Use my wallet, which shares only your public address and never asks for a signature. Save scenarios on your device without an account. Optional cloud sign-in never grants Buffer trading permissions, and you can delete the account in the app."],
+  ["Do I need a wallet or an account?", "You can explore preset accounts immediately without signing in or connecting a wallet. For a live lookup, paste a public Solana address or tap Use my wallet, which shares only your public address and never asks for a signature. Save scenarios on your device without an account. " + (ACCOUNTS_ON ? "Optional cloud sign-in never grants Buffer trading permissions, and you can delete the account in the app." : "Cloud accounts are switched off right now.")],
   ["Is this a liquidation or account-equity forecast?", "The price scenario is not. It covers the modeled perpetual price effect and does not recalculate account equity or margin health. A separate, versioned estimate on live Velocity reads solves the oracle price at which one position alone would reach the maintenance boundary, holding everything else; it is a narrow model, not the protocol’s liquidation engine."],
   ["Which positions are supported?", "Explore 76 configured perpetual markets on Pacifica, spanning crypto, equities, commodities, and FX, plus SOL, BTC, ETH, and HYPE on Velocity. Browse the market list in the app. Each live position must pass market and price checks. Jupiter Perps shows verified inventory without a price-effect estimate; legacy Drift reads are paused. Unsupported exposure is excluded with an explanation."],
   ["Are the example numbers live market prices?", "No. Examples are deterministic fixtures, clearly labeled in the app. Live lookups use Pacifica’s public API or a Solana RPC provider and show source and freshness information. Live calculations expire after at most two minutes and require a refresh."],
-  ["Can I use Buffer on my phone or desktop?", "Yes. The responsive web app adapts to phones, tablets, and desktop browsers. Where supported, use your browser’s install or Add to Home Screen option for an app window. Live account data and account sync require an internet connection."],
+  ["Can I use Buffer on my phone or desktop?", "Yes. The responsive web app adapts to phones, tablets, and desktop browsers. Where supported, use your browser’s install or Add to Home Screen option for an app window. " + (ACCOUNTS_ON ? "Live account data and account sync require an internet connection." : "Live account data requires an internet connection.")],
 ];
 
 export default function Landing() {
@@ -206,7 +208,7 @@ export default function Landing() {
         </nav>
         <div className="buffer-nav-actions">
           <ThemeToggle />
-          <Link className="buffer-signin" href="/auth">Sign in</Link>
+          {ACCOUNTS_ON && <Link className="buffer-signin" href="/auth">Sign in</Link>}
           <Link className="buffer-nav-open" href="/app">Open Buffer <Icon name="arrow" size={15} /></Link>
         </div>
         <MobileNavigation />
@@ -277,14 +279,14 @@ export default function Landing() {
           <div className="buffer-install-art"><div className="buffer-install-depth" data-scroll-depth="install" aria-hidden="true"><div className="buffer-install-ring ring-one" /><div className="buffer-install-ring ring-two" /><div className="buffer-install-ring ring-three" /></div><div className="buffer-app-lockup" aria-hidden="true"><div className="buffer-app-icon"><Mark size={112} /></div><span className="buffer-app-caption">BUFFER, WITH YOU.</span></div>{motionControl('buffer-install-motion')}</div>
         </section>
 
-        <section id="privacy" className="buffer-privacy"><div className="buffer-privacy-mark" data-scroll-reveal="rise"><Mark size={43} /></div><h2 data-scroll-reveal="rise">Curiosity shouldn’t<br />need your keys.</h2><div><p data-scroll-reveal="rise">Buffer never asks for a seed phrase, private key, signature, or trading approval. Use my wallet shares only your public address. Public account reads use the selected provider’s API or Solana RPC. Save scenarios on your device without signing in. Optional cloud accounts keep a separate private library that you can delete at any time.</p><div className="buffer-privacy-links"><Link className="buffer-text-link" href="/app">Save your perspective <Icon name="arrow" size={17} /></Link><Link className="buffer-text-link" href="/privacy">Read the privacy policy <Icon name="arrow" size={17} /></Link></div></div></section>
+        <section id="privacy" className="buffer-privacy"><div className="buffer-privacy-mark" data-scroll-reveal="rise"><Mark size={43} /></div><h2 data-scroll-reveal="rise">Curiosity shouldn’t<br />need your keys.</h2><div><p data-scroll-reveal="rise">Buffer never asks for a seed phrase, private key, signature, or trading approval. Use my wallet shares only your public address. Public account reads use the selected provider’s API or Solana RPC. Save scenarios on your device without signing in. {ACCOUNTS_ON ? 'Optional cloud accounts keep a separate private library that you can delete at any time.' : 'Cloud accounts are switched off right now.'}</p><div className="buffer-privacy-links"><Link className="buffer-text-link" href="/app">Save your perspective <Icon name="arrow" size={17} /></Link><Link className="buffer-text-link" href="/privacy">Read the privacy policy <Icon name="arrow" size={17} /></Link></div></div></section>
 
         <section id="faq" className="buffer-section buffer-faq"><div><span className="buffer-kicker" data-scroll-reveal="rise">A few good questions</span><h2 data-scroll-reveal="rise">Before you<br />dive in.</h2><Link className="buffer-text-link" href="/app">Try a preset <Icon name="arrow" size={17} /></Link></div><div className="buffer-faq-list">{questions.map(([question, answer]) => <details key={question} data-scroll-reveal="fade"><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
 
         <section className="buffer-last-call"><span className="buffer-kicker" data-scroll-reveal="rise">Make space for understanding.</span><h2 data-scroll-reveal="shine">See the move<br />from a new angle.</h2><ArrowLink href="/app">Explore Buffer</ArrowLink></section>
       </main>
 
-      <footer className="buffer-footer"><div className="buffer-footer-top"><p data-scroll-reveal="rise">A little more perspective<br />on your perpetual positions.</p><nav aria-label="Footer product navigation"><a href="#features">Features</a><a href="#method">Method</a><a href="#install">Get the app</a></nav><nav aria-label="Footer account navigation"><Link href="/app">Open Buffer</Link><Link href="/demo">Watch the demo</Link><Link href="/brand-kit">Brand kit</Link><Link href="/auth">Cloud sign in</Link><a href="https://github.com/operatoruplift/buffer" target="_blank" rel="noreferrer">Source on GitHub <Icon name="external" size={11} /></a><a href="#faq">Questions</a></nav><nav aria-label="Footer legal navigation"><Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms of use</Link><a href="#privacy">Privacy by design</a></nav></div><Link className="buffer-footer-wordmark" href="/" aria-label="Buffer home"><Brand large /></Link><div className="buffer-footer-bottom"><span>© 2026 Operator Uplift</span><p>Public price scenarios and a narrow, versioned liquidation estimate. Not trading advice.</p><a href="#privacy">Privacy by design <Icon name="arrow" size={13} /></a></div></footer>
+      <footer className="buffer-footer"><div className="buffer-footer-top"><p data-scroll-reveal="rise">A little more perspective<br />on your perpetual positions.</p><nav aria-label="Footer product navigation"><a href="#features">Features</a><a href="#method">Method</a><a href="#install">Get the app</a></nav><nav aria-label="Footer account navigation"><Link href="/app">Open Buffer</Link><Link href="/demo">Watch the demo</Link><Link href="/brand-kit">Brand kit</Link>{ACCOUNTS_ON && <Link href="/auth">Cloud sign in</Link>}<a href="https://github.com/operatoruplift/buffer" target="_blank" rel="noreferrer">Source on GitHub <Icon name="external" size={11} /></a><a href="#faq">Questions</a></nav><nav aria-label="Footer legal navigation"><Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms of use</Link><a href="#privacy">Privacy by design</a></nav></div><Link className="buffer-footer-wordmark" href="/" aria-label="Buffer home"><Brand large /></Link><div className="buffer-footer-bottom"><span>© 2026 Operator Uplift</span><p>Public price scenarios and a narrow, versioned liquidation estimate. Not trading advice.</p><a href="#privacy">Privacy by design <Icon name="arrow" size={13} /></a></div></footer>
     </div>
   );
 }

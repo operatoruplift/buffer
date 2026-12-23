@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Snapshot } from '@/lib/types';
 import { PROTOCOLS } from '@/lib/protocols';
+import { accountServiceUrl } from '@/lib/account-service';
 import { getSupabase } from '@/lib/supabase';
 import { persistedAuthSession } from '@/lib/auth-storage';
 import { formatUtc } from '@/lib/format';
@@ -16,7 +17,7 @@ import LiveMonitoringPanel from './LiveMonitoringPanel';
 import styles from './AlertsPanel.module.css';
 
 const DEVICE_OWNER = 'demo-local-owner';
-const AUTH_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
+const AUTH_URL = accountServiceUrl();
 
 const FIXTURE_AUTHORITY = 'DemoVelocityAuthority111111111111111111111111';
 
