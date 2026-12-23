@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { accountsConfigured } from '@/lib/account-service';
 import type { createReport } from '@/lib/report';
 import { formatDecimal, formatUtc } from '@/lib/format';
 import { NETWORK_LABELS } from '@/lib/networks';
@@ -64,7 +65,8 @@ export default function DeviceReportsPanel({ report }: { report: Report | null }
         <div className={styles.actions}><button className="button subtle" onClick={() => download(item)}>Download JSON</button><button className="button subtle" onClick={() => remove(item.id)}>Delete</button></div>
       </li>)}</ul>
       <p className={styles.note}>Up to 20 reports on this device. Clearing browser data removes them; download a copy to keep it. Anyone using this browser profile can open this library.</p>
-      <a className="button subtle" href="/auth">Sign in for cloud reports</a>
+      {accountsConfigured() ? <a className="button subtle" href="/auth">Sign in for cloud reports</a>
+        : <p className={styles.note}>Cloud reports are switched off right now. Reports on this device aren’t affected.</p>}
     </dialog>
   </>;
 }

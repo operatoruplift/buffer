@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
+import { accountServiceUrl, accountsConfigured } from '@/lib/account-service';
 import { getSupabase } from '@/lib/supabase';
 import { runAuthOperation } from '@/lib/auth-flow';
 import { AccountDeletionError, accountDeletionMessage, clearAccountDeviceData, deleteOwnAccount, runAccountDeletion } from '@/lib/account-deletion';
@@ -16,8 +17,8 @@ import { AccountDeletedNotice, DeleteAccountSection, type DeletionStage } from '
 type Report = ReturnType<typeof createReport>;
 type Operation = { identity: string; controller: AbortController };
 const REQUEST_TIMEOUT_MS = 15_000;
-const AUTH_CONFIGURED = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
-const AUTH_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+const AUTH_CONFIGURED = accountsConfigured();
+const AUTH_URL = accountServiceUrl();
 
 /** Bound even SDK promises that do not settle promptly after a transport abort. */
 async function bounded<T>(work: PromiseLike<T>, controller: AbortController): Promise<T> {
@@ -271,7 +272,7 @@ export default function AccountPanel({ report }: { report: Report | null }) {
     }
     trigger.current?.focus();
   }
-  if (!user) return <><DeviceReportsPanel report={report} />{authReady ? <a className="button subtle cloud-sign-in" href="/auth">Sign in</a> : authError ? <button className="button subtle" onClick={() => void retryAccount()}>Retry account</button> : <span role="status">Checking account…</span>}{accountDeleted && <AccountDeletedNotice onDismiss={() => setAccountDeleted(false)} />}</>;
+  if (!user) return <><DeviceReportsPanel report={report} />{!AUTH_CONFIGURED ? null : authReady ? <a className="button subtle cloud-sign-in" href="/auth">Sign in</a> : authError ? <button className="button subtle" onClick={() => void retryAccount()}>Retry account</button> : <span role="status">Checking account…</span>}{accountDeleted && <AccountDeletedNotice onDismiss={() => setAccountDeleted(false)} />}</>;
   return <>
     <button className="button subtle" data-report-storage="cloud" data-session-state={authError ? 'error' : 'ready'} ref={trigger} disabled={busy} onClick={() => { dialog.current?.showModal(); void load(); }}>My reports</button>
     <dialog className={styles.dialog} ref={dialog} aria-labelledby="saved-reports-title" onClose={close} onCancel={event => { if (deleting.current) event.preventDefault(); }}>

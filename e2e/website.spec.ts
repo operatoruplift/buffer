@@ -21,10 +21,11 @@ test('website preset uses real scenario arithmetic and leads to the explorer', a
   await expect(page.getByText('Demo mode', { exact: true })).toBeVisible();
 });
 
-test('optional account route gives a working public path when cloud setup is pending', async ({ page }) => {
+test('optional account route gives a working public path when accounts are off or pending', async ({ page }) => {
   await page.goto('/auth?mode=signup');
-  await expect(page.getByRole('heading', { name: 'Create your account' })).toBeVisible();
-  const pending = page.getByText(/Cloud accounts are being configured/);
+  // The same test runs against a build with accounts on and against production while they are off.
+  await expect(page.getByRole('heading', { name: /^(Create your account|Accounts are switched off)$/ })).toBeVisible();
+  const pending = page.getByText(/Cloud accounts are being configured|Nobody can sign in or create an account right now/);
   if (await pending.isVisible()) {
     await expect(page.getByRole('button', { name: 'Create account', exact: true })).toHaveCount(0);
   } else {

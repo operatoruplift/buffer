@@ -8,6 +8,7 @@ import { getWallets } from '@wallet-standard/app';
 import type { Wallet, WalletAccount } from '@wallet-standard/base';
 import { WalletBackpack, WalletPhantom, WalletSolflare } from '@web3icons/react';
 import { toast } from 'sonner';
+import { accountServiceUrl, accountsConfigured } from '@/lib/account-service';
 import { getSupabase } from '@/lib/supabase';
 import { DESIGN_MEDIA } from '@/lib/design-media';
 import { useMotionPreference } from '@/lib/use-motion-preference';
@@ -18,13 +19,14 @@ import './auth-shell.css';
 import { authErrorMessage, AuthOperationError, clearRecovery, inspectAuthCallback, recoveryDeadline, rememberRecovery, runAuthOperation } from '@/lib/auth-flow';
 import { persistedAuthIdentity, persistedAuthSession, sameAuthSession, sessionIdentity, withIdentityBoundAuthSignIn, withIdentityBoundAuthUpdate, type AuthSessionIdentity } from '@/lib/auth-storage';
 
+const AUTH_URL = accountServiceUrl();
+const configured = accountsConfigured();
 type Mode = 'signin' | 'signup' | 'forgot' | 'reset';
 type ConnectFeature = { connect(input?: { silent?: boolean }): Promise<{ accounts: readonly WalletAccount[] }> };
 export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'signin' | 'signup' }) {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>(initialMode);
   const [email, setEmail] = useState('');
-  const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -65,7 +67,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
     const reconciliations = new Set<number>();
     const { data: { subscription } } = db.auth.onAuthStateChange((event, session) => {
       if (!mounted.current) return;
-      if ((event === 'SIGNED_OUT' && persistedAuthIdentity(process.env.NEXT_PUBLIC_SUPABASE_URL!)) || (session && !sameAuthSession(sessionIdentity(session), persistedAuthSession(process.env.NEXT_PUBLIC_SUPABASE_URL!)))) {
+      if ((event === 'SIGNED_OUT' && persistedAuthIdentity(AUTH_URL)) || (session && !sameAuthSession(sessionIdentity(session), persistedAuthSession(AUTH_URL)))) {
         cancelOperation();
         setBusy(false);
         setSessionUser(null);
@@ -89,7 +91,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
       const identity = sessionIdentity(session);
       const ownSignIn = current && ['signin', 'signup'].includes(current.mode) && session?.user.email?.toLowerCase() === current.email.toLowerCase();
       if (event === 'PASSWORD_RECOVERY' && session) {
-        if (!identity || !sameAuthSession(identity, persistedAuthSession(process.env.NEXT_PUBLIC_SUPABASE_URL!))) {
+        if (!identity || !sameAuthSession(identity, persistedAuthSession(AUTH_URL))) {
           changeMode('signin');
           toast.error('This recovery session could not be verified. Open a new recovery link.');
           return;
@@ -99,10 +101,10 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
         recoveryUntil.current = Math.min((session.expires_at || 0) * 1000, Date.now() + 15 * 60_000);
         rememberRecovery(identity, session.expires_at);
       } else if (event === 'INITIAL_SESSION' && session) {
-        const deadline = recoveryDeadline(sameAuthSession(identity, persistedAuthSession(process.env.NEXT_PUBLIC_SUPABASE_URL!)) ? identity : null);
+        const deadline = recoveryDeadline(sameAuthSession(identity, persistedAuthSession(AUTH_URL)) ? identity : null);
         if (deadline) { recoverySession.current = identity; recoveryUntil.current = deadline; changeMode('reset'); }
       } else if (event === 'SIGNED_IN' && session) {
-        const deadline = recoveryDeadline(sameAuthSession(identity, persistedAuthSession(process.env.NEXT_PUBLIC_SUPABASE_URL!)) ? identity : null);
+        const deadline = recoveryDeadline(sameAuthSession(identity, persistedAuthSession(AUTH_URL)) ? identity : null);
         if (ownSignIn) clearRecovery();
         else if (current) changeMode('signin');
         else if (deadline) { recoverySession.current = identity; recoveryUntil.current = deadline; changeMode('reset'); }
@@ -190,7 +192,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
     if (!authReady || busy || operation.current || emailActionUnavailable) return;
     const submittedMode = mode;
     const expectedSession = recoverySession.current;
-    if (submittedMode === 'reset' && (!expectedSession || !sameAuthSession(expectedSession, persistedAuthSession(process.env.NEXT_PUBLIC_SUPABASE_URL!)))) {
+    if (submittedMode === 'reset' && (!expectedSession || !sameAuthSession(expectedSession, persistedAuthSession(AUTH_URL)))) {
       changeMode('signin');
       setSessionUser(null);
       setMessage('Your account session changed. Open the recovery link again before changing a password.');
@@ -213,26 +215,26 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
         if (error) throw error;
         setMessage('If an account exists for this email, a recovery link will arrive shortly.');
       } else if (submittedMode === 'reset') {
-        const { error } = await runAuthOperation('reset', signal => withIdentityBoundAuthUpdate(process.env.NEXT_PUBLIC_SUPABASE_URL!, expectedSession!, () => db.auth.updateUser({ password }), signal), controller.signal, undefined, expectedSession!);
+        const { error } = await runAuthOperation('reset', signal => withIdentityBoundAuthUpdate(AUTH_URL, expectedSession!, () => db.auth.updateUser({ password }), signal), controller.signal, undefined, expectedSession!);
         if (!isCurrent()) return;
         if (error) throw error;
         clearRecovery();
         router.push('/app');
       } else if (submittedMode === 'signup') {
-        const { data, error } = await runAuthOperation('signup', signal => withIdentityBoundAuthSignIn(process.env.NEXT_PUBLIC_SUPABASE_URL!, 'signup', () => db.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: `${location.origin}/auth` } }), signal), controller.signal);
+        const { data, error } = await runAuthOperation('signup', signal => withIdentityBoundAuthSignIn(AUTH_URL, 'signup', () => db.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: `${location.origin}/auth` } }), signal), controller.signal);
         if (!isCurrent()) return;
         if (error) throw error;
         if (data.session) router.push('/app');
         else setMessage('Check your email for a confirmation link, then sign in to save your reports.');
       } else {
-        const { error } = await runAuthOperation('signin', signal => withIdentityBoundAuthSignIn(process.env.NEXT_PUBLIC_SUPABASE_URL!, 'signin', () => db.auth.signInWithPassword({ email: email.trim(), password }), signal), controller.signal);
+        const { error } = await runAuthOperation('signin', signal => withIdentityBoundAuthSignIn(AUTH_URL, 'signin', () => db.auth.signInWithPassword({ email: email.trim(), password }), signal), controller.signal);
         if (!isCurrent()) return;
         if (error) throw error;
         router.push('/app');
       }
     } catch (error) {
       if (isCurrent()) {
-        const sessionChanged = (error instanceof AuthOperationError && error.code === 'session') || (submittedMode === 'reset' && !sameAuthSession(expectedSession, persistedAuthSession(process.env.NEXT_PUBLIC_SUPABASE_URL!)));
+        const sessionChanged = (error instanceof AuthOperationError && error.code === 'session') || (submittedMode === 'reset' && !sameAuthSession(expectedSession, persistedAuthSession(AUTH_URL)));
         if (sessionChanged) { changeMode('signin'); setSessionUser(null); }
         toast.error(authErrorMessage(sessionChanged ? new AuthOperationError('session') : error, submittedMode));
       }
@@ -241,7 +243,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
     }
   }
   const inputClass = 'auth-input h-[50px] w-full border px-3.5 text-base focus:outline-2 focus:outline-offset-[3px] focus:outline-[#315fe8]';
-  const title = mode === 'signup' ? 'Create your account' : mode === 'forgot' ? 'Find your way back' : mode === 'reset' ? 'Choose a new password' : 'Sign in to Buffer';
+  const title = !configured ? 'Accounts are switched off' : mode === 'signup' ? 'Create your account' : mode === 'forgot' ? 'Find your way back' : mode === 'reset' ? 'Choose a new password' : 'Sign in to Buffer';
   const showForm = configured && !emailActionUnavailable;
   return <div className="relative isolate flex h-full flex-col overflow-hidden text-[var(--auth-ink)]">
     <div className="flex min-h-0 flex-1 items-stretch justify-center">
@@ -255,7 +257,7 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
               <div className="mb-5 flex flex-col items-center">
                 <span className="mb-3.5 inline-flex"><Brand /></span>
                 <h1 id="auth-title" className="text-[clamp(26px,4vw,32px)] font-semibold leading-tight text-[var(--auth-ink)]">{title}</h1>
-                <p className="mt-2 max-w-[36ch] text-[15px] leading-[1.5] text-[var(--auth-muted)]">Keep your scenarios close. Save a perspective today, and return to it tomorrow.</p>
+                <p className="mt-2 max-w-[36ch] text-[15px] leading-[1.5] text-[var(--auth-muted)]">{configured ? 'Keep your scenarios close. Save a perspective today, and return to it tomorrow.' : 'Buffer works without one.'}</p>
                 {(mode === 'forgot' || mode === 'reset') && <p className="text-[15px] leading-[1.75] text-[var(--auth-muted)]">{mode === 'forgot' ? 'We’ll send a recovery link to your account’s email address.' : 'Set a new password for your private cloud library.'}</p>}
                 {sessionUser && mode !== 'reset' && <p role="status" className="text-[15px] leading-[1.75] text-[var(--auth-muted)]">Signed in as {sessionUser.email || 'your cloud account'}. <Link href="/app">Open your library</Link></p>}
               </div>
@@ -274,7 +276,10 @@ export default function AuthForm({ initialMode = 'signin' }: { initialMode?: 'si
                 {mode === 'signin' && <div className="flex justify-end"><button type="button" className="min-h-8 border-0! bg-transparent! p-0! text-sm font-medium text-[var(--auth-link)]! underline" disabled={busy} onClick={() => changeMode('forgot')}>Forgot password?</button></div>}
                 <button type="submit" className="auth-submit inline-flex min-h-[50px] w-full items-center justify-center border px-[18px] py-2.5 text-base font-medium disabled:opacity-50" disabled={busy || !authReady}>{busy ? 'One moment…' : mode === 'signup' ? 'Create account' : mode === 'forgot' ? 'Send recovery link' : mode === 'reset' ? 'Update password' : 'Sign in'}</button>
                 <p role="status" aria-live="polite" className="-mt-2 text-sm leading-[1.7] text-[var(--auth-muted)] empty:hidden">{message}</p>
-              </form> : <div role="status" className="text-left text-[15px] leading-[1.8] text-[var(--auth-muted)]">
+              </form> : !configured ? <div role="status" className="text-left text-[15px] leading-[1.8] text-[var(--auth-muted)]">
+                <p>Nobody can sign in or create an account right now, and cloud reports and alert rules saved to one can’t be opened.</p>
+                <p className="mt-4">You can still read live accounts, use the calculator, save reports on this device and download them.</p>
+              </div> : <div role="status" className="text-left text-[15px] leading-[1.8] text-[var(--auth-muted)]">
                 <p>Cloud accounts are being configured. You can explore live accounts, save scenarios on this device, and download reports now. No sign-up is needed.</p>
                 <p className="mt-4">Already have a confirmed cloud account? <button type="button" className="min-h-8 border-0! bg-transparent! p-0! font-semibold text-[var(--auth-link)]! underline" onClick={() => changeMode('signin')}>Sign in</button></p>
                 {message && <p className="mt-3">{message}</p>}

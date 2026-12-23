@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { accountServiceUrl } from './account-service';
 import { alertRehearsalKey, alertStorageKey } from './alerts';
 import { persistedAuthSession, sameAuthSession, sessionIdentity, type AuthSessionIdentity } from './auth-storage';
 import { getSupabase } from './supabase';
@@ -64,7 +65,7 @@ async function readResult(response: Response): Promise<unknown> {
 
 /** Deletes the confirmed account. A replaced or missing session sends nothing. */
 export async function deleteOwnAccount(expected: AuthSessionIdentity, signal: AbortSignal, options: AccountDeletionOptions = {}): Promise<AccountDeletionOutcome> {
-  const projectUrl = (options.projectUrl ?? process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').replace(/\/+$/, '');
+  const projectUrl = (options.projectUrl ?? accountServiceUrl()).replace(/\/+$/, '');
   const publishableKey = options.publishableKey ?? process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
   const client = options.client === undefined ? getSupabase() : options.client;
   const persisted = options.persisted ?? (() => persistedAuthSession(projectUrl));

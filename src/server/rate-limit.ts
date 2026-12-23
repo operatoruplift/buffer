@@ -1,5 +1,6 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
+import { accountServiceUrl } from '@/lib/account-service';
 
 /**
  * Cross-instance rate limiting for live reads.
@@ -37,7 +38,7 @@ export function supabaseOrigin(value: string): string | null {
 }
 
 function config() {
-  const origin = supabaseOrigin((process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').trim());
+  const origin = supabaseOrigin(accountServiceUrl());
   const key = (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '').trim();
   const secret = (process.env.RATE_LIMIT_SECRET ?? '').trim();
   return origin && key && secret ? { origin, key, secret } : null;

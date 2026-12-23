@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import LegalDocument, { LegalClause, LegalList, SupportLink, type LegalSection } from '@/components/legal/LegalDocument';
+import { accountsConfigured } from '@/lib/account-service';
 import { LEGAL_OPERATOR } from '@/lib/legal';
 import { LIQUIDATION_MODEL_VERSION } from '@/lib/risk/liquidation';
 
@@ -9,6 +10,9 @@ export const metadata: Metadata = {
   description: 'The terms for using Buffer, a read-only tool for exploring Solana perpetual positions.',
   alternates: { canonical: '/terms' },
 };
+
+/** False while this deployment runs without accounts. */
+const ACCOUNTS_ON = accountsConfigured();
 
 const summary = [
   'Buffer is a read-only tool. It is not trading advice.',
@@ -38,10 +42,10 @@ const sections: LegalSection[] = [
     <p>If anyone claiming to be Buffer asks for your keys or a signature, do not provide them. You are responsible for your wallets, devices and trades.</p>
   </> },
   { id: 'alerts', title: 'Alerts', body: <>
-    <p>Alerts are optional and need an account. Delivery depends on the protocols, RPC providers and scheduler Buffer uses, on Discord or your webhook receiver, and on the destinations the operator configures.</p>
+    <p>Alerts are optional and need an account.{!ACCOUNTS_ON && ' They are switched off right now.'} Delivery depends on the protocols, RPC providers and scheduler Buffer uses, on Discord or your webhook receiver, and on the destinations the operator configures.</p>
     <p>Alerts can be delayed or fail. They can also arrive twice or not at all, and checks pause when data is unavailable. Do not rely on alerts alone. Watch your positions directly and use your protocol&rsquo;s own tools.</p>
   </> },
-  { id: 'accounts', title: 'Your account', body: <p>Keep your sign-in details secure, and tell us if you think someone else used your account. You can delete your account and its data at any time from My reports in the app. We may suspend or close an account that breaks these terms or puts the service at risk.</p> },
+  { id: 'accounts', title: 'Your account', body: <p>{!ACCOUNTS_ON && 'Accounts are switched off right now, so this section applies only while they are on. '}Keep your sign-in details secure, and tell us if you think someone else used your account. You can delete your account and its data at any time from My reports in the app. We may suspend or close an account that breaks these terms or puts the service at risk.</p> },
   { id: 'acceptable-use', title: 'Acceptable use', body: <>
     <p>Do not misuse Buffer. In particular, do not:</p>
     <LegalList items={[
