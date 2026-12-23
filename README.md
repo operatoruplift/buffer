@@ -39,7 +39,7 @@
   <img src="docs/readme/screens-light.png" alt="Four screens of the Buffer explorer with its sample portfolio. 01, start with a portfolio: the four-market sample needs no account or RPC, with SOL, BTC, ETH and XRP at fixed reference prices and every value editable. 02, move every price at once: pick a shared move from -20% to +20%; at -10% the sample's four contributions add up to +1,000 USDC. 03, read the method: one panel gives the formula, what stays fixed and what is excluded, with the source identity and freshness. 04, keep a dated report: save the scenario on this device with no sign-up, or download precise JSON; saved reports never refresh." width="100%">
 </picture>
 
-<p align="center"><sub>Captured from a local production build on 30 October 2026, using the app's built-in sample portfolio and fixed reference snapshot. No live account was read.</sub></p>
+<p align="center"><sub>Captured from a local production build on 23 December 2026, using the app's built-in sample portfolio and fixed reference snapshot. No live account was read.</sub></p>
 
 **Buffer shows what a market move would do to your perpetual positions on Solana.** Paste a public address or connect a wallet to fill one in, read a Velocity or Pacifica account, and explore one shared price move from -20% to +20% with the arithmetic in the open. Jupiter Perps adds a position inventory with its modeling scope stated, and legacy Drift stays a clearly labeled historical read because that deployment is paused. Buffer explains exposure and never trades or signs.
 
